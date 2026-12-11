@@ -8,6 +8,8 @@ Usage: python pipeline/render.py jobs/TWA-....json --out out/
 Env:   PIXABAY_API_KEY (optional locally; required in CI)
 """
 import urllib.error
+import sys as _s, os as _o
+_s.path.insert(0, _o.path.dirname(_o.path.abspath(__file__)))
 import argparse, datetime, hashlib, json, os, re, shutil, subprocess, sys, urllib.parse, urllib.request
 from pathlib import Path
 
@@ -196,7 +198,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     ev = []
     for s in scenes:
         st, en = s["start"], s["start"] + s["dur"]
-        ev.append(f"Dialogue: 1,{ts(st)},{ts(en)},Head,,0,0,0,,{{\\fad(150,100)}}{s['on_screen'].upper()}")
+        if not s.get("graphic"):
+            ev.append(f"Dialogue: 1,{ts(st)},{ts(en)},Head,,0,0,0,,{{\\fad(150,100)}}{s['on_screen'].upper()}")
         words = s["narration"].replace("A T M", "ATM").replace("E U ", "EU ").split()
         chunks, cur = [], []
         for w_ in words:
@@ -239,7 +242,7 @@ def qc(mp4, job, log):
         "loudness_-14_lufs_pm1.5": bool(i_lufs) and abs(float(i_lufs[-1]) + 14) <= 1.5,
         "true_peak_le_-1": bool(tp) and float(tp[-1]) <= -1.0,
         "real_narration": log.get("tts_engine", "").startswith("kokoro"),
-        "real_footage_all_scenes": all(s.get("rights") for s in log["scenes"]),
+        "visuals_complete": all(s.get("rights") or s.get("graphic") for s in log["scenes"]),
     }
     return {"video_id": job["video_id"], "version": job["version"], "stage": "F_technical (deterministic)",
             "duration_s": round(dur, 2), "integrated_lufs": float(i_lufs[-1]) if i_lufs else None,
@@ -265,11 +268,19 @@ def main():
         tts_scene(s["narration"], job.get("voice", "af_heart"), wav, log)
         speech = probe_duration(wav)
         dur = speech + GAP
-        src, rights = pixabay_pick(s.get("footage_queries") or s["footage_query"], dur, used, cache, log)
+        g = s.get("graphic")
+        src, rights = (None, None)
+        if not g or g.get("footage"):
+            src, rights = pixabay_pick(s.get("footage_queries") or s["footage_query"], dur, used, cache, log)
         clip = work / f"s{s['id']}.mp4"
-        scene_clip(src, s.get("fallback_color", NAVY), dur, clip)
+        if g:
+            import motion
+            motion.render_scene(s, len(scenes), len(job["scenes"]), dur, clip, footage=src)
+        else:
+            scene_clip(src, s.get("fallback_color", NAVY), dur, clip)
         scenes.append({**s, "start": t, "dur": dur, "speech": speech, "wav": wav, "clip": clip})
-        log["scenes"].append({"id": s["id"], "speech_s": round(speech, 2), "rights": rights})
+        log["scenes"].append({"id": s["id"], "speech_s": round(speech, 2), "rights": rights,
+                              "graphic": (g or {}).get("type"), "footage_wanted": bool(not g or g.get("footage"))})
         t += dur
     ec = work / "endcard.mp4"; end_card(ec, END_CARD)
     # concat video

@@ -1,6 +1,6 @@
 {
   "video_id": "TWA-20261211-T1",
-  "version": 1,
+  "version": 2,
   "status": "SCRIPT_READY",
   "pillar": "International Payment Tips",
   "traveler_category": [
@@ -59,7 +59,17 @@
         "credit card payment",
         "pos terminal card",
         "paying card"
-      ]
+      ],
+      "graphic": {
+        "type": "terminal_choice",
+        "prompt": "PAY IN:",
+        "options": [
+          "LOCAL CURRENCY",
+          "YOUR HOME CURRENCY"
+        ],
+        "footage": true,
+        "footage_intro": 1.4
+      }
     },
     {
       "id": 2,
@@ -72,7 +82,30 @@
         "card payment store",
         "shopping payment",
         "cashier payment"
-      ]
+      ],
+      "graphic": {
+        "type": "flow",
+        "highlight": 2,
+        "nodes": [
+          {
+            "icon": "card",
+            "label": "You pay by card abroad"
+          },
+          {
+            "icon": "terminal",
+            "label": "Machine offers your currency"
+          },
+          {
+            "icon": "percent",
+            "label": "Shop or ATM sets the rate",
+            "tag": "DCC"
+          },
+          {
+            "icon": "home",
+            "label": "You pay in home currency"
+          }
+        ]
+      }
     },
     {
       "id": 3,
@@ -85,7 +118,51 @@
         "atm cash",
         "cash machine",
         "bank cash money"
-      ]
+      ],
+      "graphic": {
+        "type": "cost_bars",
+        "note": "Illustrative only. Not real rates.",
+        "rows": [
+          {
+            "label": "PAY IN LOCAL",
+            "segments": [
+              {
+                "label": "Price",
+                "share": 0.52,
+                "color": "#297D87"
+              },
+              {
+                "label": "Bank fee?",
+                "share": 0.17,
+                "color": "#8a99a1",
+                "hatch": true
+              }
+            ]
+          },
+          {
+            "label": "PAY IN HOME (DCC)",
+            "segments": [
+              {
+                "label": "Price",
+                "share": 0.52,
+                "color": "#297D87"
+              },
+              {
+                "label": "Markup",
+                "share": 0.2,
+                "color": "#E0705A"
+              },
+              {
+                "label": "Fees",
+                "share": 0.15,
+                "color": "#b5503f",
+                "hatch": true
+              }
+            ],
+            "callout": "CAN COST MORE"
+          }
+        ]
+      }
     },
     {
       "id": 4,
@@ -98,7 +175,17 @@
         "card payment shop",
         "paying cashier",
         "money currency"
-      ]
+      ],
+      "graphic": {
+        "type": "verdict",
+        "quote": [
+          "Paying in local currency",
+          "is often the cheapest",
+          "choice."
+        ],
+        "source": "Summary of EU consumer guidance (Your Europe)",
+        "stamp": "YOU CAN SAY NO"
+      }
     },
     {
       "id": 5,
@@ -111,7 +198,13 @@
         "travel tourist street",
         "tourist walking old town",
         "travel city"
-      ]
+      ],
+      "graphic": {
+        "type": "cta",
+        "stamp": "TAP LOCAL",
+        "save": "SAVE FOR YOUR TRIP",
+        "footage": true
+      }
     }
   ],
   "publishing": {
@@ -121,5 +214,7 @@
     "disclosures": [
       "Narration is AI-generated (synthetic voice). Footage is real stock footage, not generated."
     ]
-  }
+  },
+  "style": "graphics_first",
+  "disclosure": "Narration is AI-generated (synthetic voice). Graphics are animated illustrations; comparison bars are illustrative, not real rates. Short real stock footage clips are from Pixabay."
 }
