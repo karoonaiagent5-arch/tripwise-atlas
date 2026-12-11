@@ -204,7 +204,10 @@ def check_credentials(platform):
             log(f"Facebook: token length={len(t)} starts_with_EAA={t.startswith('EAA')} has_space={' ' in t}")
             log(f"Facebook: page={r.get('id')} {r.get('name')} err={r.get('error', {}).get('message')}; "
                 f"token type={dbg.get('type')} expires_at={dbg.get('expires_at')} scopes={dbg.get('scopes')}")
-            ok &= "error" not in r
+            me = requests.get(f"{GRAPH}/me", params={"fields": "id,name", "access_token": env("FB_PAGE_TOKEN")}, timeout=30).json()
+            is_page = me.get("id") == env("FB_PAGE_ID")
+            log(f"Facebook: token acts as {'the PAGE' if is_page else 'a USER (need the Page token from me/accounts)'}")
+            ok &= "error" not in r and is_page
     if not ok:
         sys.exit("CHECK FAILED")
     log("CHECK OK")
