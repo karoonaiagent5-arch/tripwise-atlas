@@ -1,0 +1,37 @@
+{
+  "at": "2026-12-11T10:43:08+00:00",
+  "items": {
+    "P-TWA-20261211-T1-YT-v6": {
+      "url": "https://www.youtube.com/shorts/_IF1qgF5NO0",
+      "privacyStatus": "public",
+      "uploadStatus": "processed",
+      "rejectionReason": null,
+      "failureReason": null,
+      "title": "Card machine abroad asks which currency? Choose this one #Shorts"
+    },
+    "P-TWA-20261211-T1-FB-v6": {
+      "permalink_url": "/reel/2489791258219160/",
+      "published": true,
+      "status": {
+        "video_status": "ready",
+        "uploading_phase": {
+          "status": "complete",
+          "bytes_transferred": 7515174
+        },
+        "processing_phase": {
+          "status": "complete"
+        },
+        "publishing_phase": {
+          "status": "complete",
+          "publish_status": "published",
+          "publish_time": "2026-12-11T10:40:38+0000"
+        },
+        "copyright_check_status": {
+          "status": "complete",
+          "matches_found": false
+        }
+      },
+      "error": null
+    }
+  }
+}
