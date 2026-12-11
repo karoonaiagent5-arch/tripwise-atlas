@@ -3,8 +3,8 @@
   "version": 1,
   "stage": "F_technical (deterministic)",
   "duration_s": 43.2,
-  "integrated_lufs": -14.3,
-  "true_peak_dbfs": -2.0,
+  "integrated_lufs": -14.5,
+  "true_peak_dbfs": -1.7,
   "checks": {
     "resolution_1080x1920": true,
     "codec_h264": true,
@@ -21,5 +21,5 @@
   },
   "decision": "PASS",
   "note": "Deterministic checks only. Editorial, factual and rights review (A10) and Director review follow.",
-  "sha256": "f0e6c866d1549c12e2cff68a2a5029bff3374f692f26981d80cc13358f37a492"
+  "sha256": "94f8191ef20ccf921346694c047b5398d2aef1fc010bd8474f6015ce5ab6ba30"
 }

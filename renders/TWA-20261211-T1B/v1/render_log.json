@@ -1,7 +1,7 @@
 {
   "video_id": "TWA-20261211-T1B",
   "version": 1,
-  "started": "2026-12-11T10:01:15.934555+00:00",
+  "started": "2026-12-11T10:44:03.992967+00:00",
   "scenes": [
     {
       "id": 1,
@@ -40,6 +40,10 @@
     }
   ],
   "tts_engine": "kokoro-82m:af_heart",
-  "sha256": "f0e6c866d1549c12e2cff68a2a5029bff3374f692f26981d80cc13358f37a492",
-  "finished": "2026-12-11T10:02:11.250110+00:00"
+  "audio_bed": {
+    "music": "original ukulele loop synthesised in code",
+    "sfx_cues": 20
+  },
+  "sha256": "94f8191ef20ccf921346694c047b5398d2aef1fc010bd8474f6015ce5ab6ba30",
+  "finished": "2026-12-11T10:44:59.645003+00:00"
 }
