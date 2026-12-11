@@ -1,6 +1,6 @@
 {
   "video_id": "TWA-20261211-T1",
-  "version": 5,
+  "version": 6,
   "status": "SCRIPT_READY",
   "pillar": "International Payment Tips",
   "traveler_category": [
@@ -178,7 +178,7 @@
       "Narration is AI-generated (synthetic voice). Footage is real stock footage, not generated."
     ]
   },
-  "style": "toon",
+  "style": "flat",
   "disclosure": "Narration is AI-generated (synthetic voice). Fully animated cartoon; the receipt and rate gauge are illustrative, not real figures. Music and sound effects are original, generated in code.",
   "voice_speed": 1.08,
   "music": true,
