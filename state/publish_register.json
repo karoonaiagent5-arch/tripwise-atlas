@@ -8,6 +8,15 @@
       "platform_id": "4gcjzKn7SDo",
       "privacy": "private",
       "found_existing": false
+    },
+    "P-TWA-20261211-T1-FB-v5-TEST": {
+      "status": "done",
+      "at": "2026-12-11T10:24:49+00:00",
+      "mode": "test",
+      "approval_message_id": null,
+      "platform_id": "1499107318827037",
+      "state": "DRAFT",
+      "found_existing": false
     }
   }
 }
