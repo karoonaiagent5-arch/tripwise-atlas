@@ -157,3 +157,93 @@ def stompclap(total):
 
 
 STYLES = {"tropical": tropical, "futurebass": futurebass, "stompclap": stompclap}
+
+
+# ---------- mysterious / curious styles (owner request 2026-12-11) ----------
+#   sneaky   - tiptoe pizzicato: staccato plucked strings in a minor key, light snaps, playful-suspicious
+#   noir     - detective noir: brushed swing beat, walking bass, vibraphone minor-7 chords
+#   suspense - ticking-clock synth: pulsing 16th arpeggio, low drone, clock ticks, rising tension
+
+def pizz(f, dur=0.22):
+    t = _t(dur)
+    return (np.sin(2 * np.pi * f * t) + 0.35 * np.sin(2 * np.pi * f * 2 * t) + 0.15 * np.sin(2 * np.pi * f * 3 * t)) * np.exp(-t * 18) * np.minimum(1, t * 400)
+
+
+def vibes(f, dur=1.2):
+    t = _t(dur); trem = 0.8 + 0.2 * np.sin(2 * np.pi * 5 * t)
+    return (np.sin(2 * np.pi * f * t) + 0.2 * np.sin(2 * np.pi * f * 4 * t) * np.exp(-t * 8)) * np.exp(-t * 2.2) * trem
+
+
+def sneaky(total):
+    bpm = 104; b = 60 / bpm; tr = Track(total)
+    # A minor tiptoe line in 8ths (scale steps, original)
+    A = [220.0, 246.94, 261.63, 293.66, 329.63, 349.23, 392.0, 415.3, 440.0]
+    line = [0, None, 2, None, 4, 3, 2, None, 0, None, 2, None, 7, 6, 4, None]
+    bass = [110.0, 110.0, 87.31, 82.41]
+    snap = clap(0.08, 60, 31)
+    for bar in range(int(total / (4 * b)) + 2):
+        t0 = bar * 4 * b
+        for k in range(4):
+            tr.add(pizz(bass[bar % 4] if k % 2 == 0 else bass[bar % 4] * 1.5, 0.3), t0 + k * b, 0.55)
+            if k in (1, 3):
+                tr.add(snap, t0 + k * b, 0.35)
+        if bar >= 1:
+            for i in range(8):
+                st = line[(bar % 2) * 8 + i]
+                if st is not None:
+                    tr.add(pizz(A[st] * 2), t0 + i * b / 2, 0.45)
+        if bar % 2 == 1:  # little "uh-oh" bassoon-ish slide down
+            t2 = _t(b); f = np.linspace(196, 146.8, len(t2))
+            tr.add(np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * 0.25 * np.exp(-t2 * 2) * np.minimum(1, t2 * 30), t0 + 3 * b, 0.25)
+    return tr.finish()
+
+
+def noir(total):
+    bpm = 92; b = 60 / bpm; tr = Track(total)
+    chords = [[220.0, 261.63, 329.63, 392.0], [146.83, 174.61, 220.0, 261.63], [164.81, 207.65, 246.94, 293.66], [220.0, 261.63, 329.63, 392.0]]
+    walk = [[55.0, 65.41, 73.42, 77.78], [73.42, 87.31, 98.0, 103.83], [82.41, 98.0, 103.83, 92.5], [55.0, 61.74, 65.41, 51.91]]
+    brush = noise(0.25, 0.2, 41); brush = brush - lowpass(brush, 10); brush *= np.exp(-_t(0.25)[:len(brush)] * 9)
+    K = kick(40, 12)
+    for bar in range(int(total / (4 * b)) + 2):
+        t0 = bar * 4 * b; ci = bar % 4
+        for k in range(4):
+            tr.add(brush, t0 + k * b, 0.2)
+            tr.add(brush, t0 + k * b + b * 0.66, 0.1)  # swing
+            if k in (0, 2):
+                tr.add(K, t0 + k * b, 0.35)
+            t2 = _t(b * 0.9)
+            tr.add(np.sin(2 * np.pi * walk[ci][k] * 2 * t2) * np.exp(-t2 * 3) * np.minimum(1, t2 * 200), t0 + k * b, 0.55)
+        tr.add(sum(vibes(f * 2) for f in chords[ci]) / 4, t0, 0.8)
+        if bar % 2 == 1:
+            tr.add(sum(vibes(f * 2, 0.6) for f in chords[ci][1:]) / 3, t0 + 2.66 * b, 0.55)
+    return tr.finish()
+
+
+def suspense(total):
+    bpm = 120; b = 60 / bpm; tr = Track(total)
+    roots = [110.0, 110.0, 87.31, 98.0]
+    arps = [[220.0, 261.63, 329.63, 261.63], [220.0, 261.63, 311.13, 261.63], [174.61, 220.0, 261.63, 220.0], [196.0, 246.94, 293.66, 246.94]]
+    tick = noise(0.015, 0.01, 51); tick = tick - lowpass(tick, 2); tick *= np.exp(-_t(0.015)[:len(tick)] * 300)
+    tock = pizz(1760, 0.05)
+    K = kick(80, 8)
+    for bar in range(int(total / (4 * b)) + 2):
+        t0 = bar * 4 * b; ci = bar % 4
+        dur = 4 * b; t2 = _t(dur)
+        drone = _lp(_saw(roots[ci] / 2, len(t2), (-0.004, 0.004), bar), 400) * np.minimum(1, t2 * 3)
+        tr.add(drone, t0, 0.45)
+        for k in range(4):
+            tr.add(tick if k % 2 == 0 else tock, t0 + k * b, 0.5 if k % 2 == 0 else 0.25)
+            if bar >= 2:
+                tr.add(K, t0 + k * b, 0.35)
+        if bar >= 1:
+            for i in range(16):
+                f = arps[ci][i % 4] * 2; t3 = _t(b / 4 * 0.9)
+                x = _lp(_saw(f, len(t3), (0.0,), i), 1800) * np.exp(-t3 * 14)
+                tr.add(x, t0 + i * b / 4, 0.25 + 0.1 * (bar >= 2))
+        if bar % 4 == 3:  # rising whoosh into the next phrase
+            n = noise(4 * b, 4 * b, 61 + bar); n = n - lowpass(n, 20)
+            tr.add(n * np.linspace(0, 1, len(n)) ** 2, t0, 0.15)
+    return tr.finish()
+
+
+STYLES.update({"sneaky": sneaky, "noir": noir, "suspense": suspense})
