@@ -24,9 +24,10 @@ caption in the last 14 days). A done key is skipped.
 ## Accounts and secrets
 - Google Cloud project `tripwise-atlas-publisher` (no billing), YouTube Data API v3, OAuth client
   `tripwise-atlas-github-actions` (web, redirect = OAuth Playground). Scopes: youtube.upload, youtube.readonly.
-  Consent screen: External, **Testing** — refresh tokens of Testing apps expire after 7 days.
+  Consent screen: External, **In production** since 2026-12-11 (unverified; home/privacy/terms on
+  https://karoonaiagent5-arch.github.io/). Refresh token must be re-issued once after leaving Testing.
 - Meta app `Tripwise Atlas Publisher` (ID 1147825864712340), use case "Manage everything on your Page",
-  development mode. Page Tripwise Atlas, Page ID 1463084423558157.
+  **Live** since 2026-12-11 (privacy/terms URLs set, category Business and Pages). Page Tripwise Atlas, Page ID 1463084423558157.
 - Repo secrets: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN, FB_PAGE_ID, FB_PAGE_TOKEN.
   FB_PAGE_TOKEN holds a long-lived user token (never expires; data access expires 2027-03-11);
   the script exchanges it for the Page token at run time.
@@ -37,9 +38,6 @@ caption in the last 14 days). A done key is skipped.
 - test: Facebook reel 1499107318827037 DRAFT, processed, no copyright match.
 
 ## Open items
-1. Leave Google "Testing" (needs home page + privacy policy on an authorized domain) so the
-   refresh token stops expiring every 7 days. Draft pages: `site/` (project files).
+1. Done 2026-12-11: Google app In production, Meta app Live, site at karoonaiagent5-arch.github.io.
 2. YouTube API compliance audit, so API uploads can be public.
-3. Meta app is in development mode: reels published by it may be visible only to app roles until the
-   app is switched to Live (needs privacy policy URL).
 4. Re-authorize Facebook before 2027-03-11 (data access expiry).
