@@ -133,6 +133,20 @@ def yt_upload(job, video, key, privacy):
 
 
 # ---------------- Facebook ----------------
+def fb_page_token():
+    """FB_PAGE_TOKEN may hold the Page token itself or a long-lived user token of a Page admin.
+    In the second case, exchange it for the Page token (a Page token got from a long-lived
+    user token does not expire)."""
+    tok, page = env("FB_PAGE_TOKEN"), env("FB_PAGE_ID")
+    me = requests.get(f"{GRAPH}/me", params={"fields": "id", "access_token": tok}, timeout=30).json()
+    if me.get("id") == page:
+        return tok
+    r = requests.get(f"{GRAPH}/{page}", params={"fields": "access_token", "access_token": tok}, timeout=30).json()
+    if "access_token" not in r:
+        sys.exit(f"Facebook: could not get the Page token: {r.get('error', {}).get('message')}")
+    return r["access_token"]
+
+
 def fb_find_existing(page, tok, caption):
     since = int(time.time()) - 14 * 86400
     r = requests.get(f"{GRAPH}/{page}/video_reels", params={
@@ -146,7 +160,7 @@ def fb_find_existing(page, tok, caption):
 
 
 def fb_upload(job, video, key, state):
-    page, tok = env("FB_PAGE_ID"), env("FB_PAGE_TOKEN")
+    page, tok = env("FB_PAGE_ID"), fb_page_token()
     caption = job["publishing"]["facebook_caption"]
     found = fb_find_existing(page, tok, caption)
     if found:
@@ -204,9 +218,12 @@ def check_credentials(platform):
             log(f"Facebook: token length={len(t)} starts_with_EAA={t.startswith('EAA')} has_space={' ' in t}")
             log(f"Facebook: page={r.get('id')} {r.get('name')} err={r.get('error', {}).get('message')}; "
                 f"token type={dbg.get('type')} expires_at={dbg.get('expires_at')} scopes={dbg.get('scopes')}")
-            me = requests.get(f"{GRAPH}/me", params={"fields": "id,name", "access_token": env("FB_PAGE_TOKEN")}, timeout=30).json()
+            ptok = fb_page_token()
+            me = requests.get(f"{GRAPH}/me", params={"fields": "id", "access_token": ptok}, timeout=30).json()
+            pd = requests.get(f"{GRAPH}/debug_token", params={"input_token": ptok, "access_token": ptok}, timeout=30).json().get("data", {})
             is_page = me.get("id") == env("FB_PAGE_ID")
-            log(f"Facebook: token acts as {'the PAGE' if is_page else 'a USER (need the Page token from me/accounts)'}")
+            log(f"Facebook: page token ok={is_page} type={pd.get('type')} expires_at={pd.get('expires_at')} "
+                f"data_access_expires_at={pd.get('data_access_expires_at')}; user token data_access_expires_at={dbg.get('data_access_expires_at')}")
             ok &= "error" not in r and is_page
     if not ok:
         sys.exit("CHECK FAILED")
