@@ -275,7 +275,7 @@ def main():
         clip = work / f"s{s['id']}.mp4"
         if g and g["type"].startswith("skit_"):
             import toon
-            for at, name in toon.render_scene(s, len(scenes), len(job["scenes"]), dur, clip, footage=src):
+            for at, name in toon.render_scene(s, len(scenes), len(job["scenes"]), dur, clip, footage=src, style=job.get("style", "toon")):
                 cues.append((t + at, name))
         elif g:
             import motion
@@ -302,7 +302,7 @@ def main():
     parts.append(sil)
     alst.write_text("".join(f"file '{p.resolve()}'\n" for p in parts))
     run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", alst, "-c:a", "pcm_s16le", work / "voice.wav"])
-    toon_style = job.get("style") == "toon"
+    toon_style = job.get("style") in ("toon", "paper")
     build_ass(scenes, work / "subs.ass", toon_style)
     final = out / f"{vid}.mp4"
     total = t + END_CARD

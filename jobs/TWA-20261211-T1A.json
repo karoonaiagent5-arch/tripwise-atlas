@@ -1,0 +1,186 @@
+{
+  "video_id": "TWA-20261211-T1A",
+  "version": 1,
+  "status": "SCRIPT_READY",
+  "pillar": "International Payment Tips",
+  "traveler_category": [
+    "solo",
+    "couples",
+    "families",
+    "friends"
+  ],
+  "geographic_scope": "Worldwide for card networks; EU guidance quoted as EU-specific",
+  "voice": "af_heart",
+  "research": {
+    "verified_on": "2026-12-11",
+    "revalidate_on": "2027-06-11",
+    "facts": [
+      {
+        "claim": "Merchants and ATMs abroad may offer to convert a card transaction into your home currency (dynamic currency conversion).",
+        "source": "https://www.visa.com/en-us/personal/travel/dynamic-currency-conversion",
+        "source_type": "card network"
+      },
+      {
+        "claim": "The DCC option includes the exchange rate and additional fees, so it can cost more than paying in local currency.",
+        "source": "https://www.visa.com/en-us/personal/travel/dynamic-currency-conversion",
+        "source_type": "card network"
+      },
+      {
+        "claim": "Merchants and ATMs should give you a choice to accept or decline the conversion; declining does not stop you paying or withdrawing.",
+        "source": "https://www.visa.com/en-us/personal/travel/dynamic-currency-conversion",
+        "source_type": "card network"
+      },
+      {
+        "claim": "EU official guidance: paying in the local currency is often the cheapest option; extra fees often make home-currency payment more expensive; you always have the right to say no.",
+        "source": "https://europa.eu/youreurope/citizens/consumers/shopping/pricing-payments/index_en.htm",
+        "source_type": "government (EU)"
+      },
+      {
+        "claim": "Your bank or card provider may still charge its own foreign transaction fee.",
+        "source": "https://europa.eu/youreurope/citizens/consumers/shopping/pricing-payments/index_en.htm",
+        "source_type": "government (EU)"
+      }
+    ],
+    "exceptions": [
+      "Card issuers' own foreign transaction fees still apply when paying in local currency.",
+      "The EU percentage-markup disclosure rule applies to the EU only."
+    ],
+    "risk_notes": "No specific percentages or prices are claimed."
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "Trick question! When you travel abroad and pay by card, the card machine often asks: pay in your home currency, or the local one? Pick wrong, and it can cost you more.",
+      "on_screen": "Trick question!",
+      "footage_query": "card payment terminal",
+      "fallback_color": "#142D3B",
+      "footage_queries": [
+        "card payment terminal",
+        "credit card payment",
+        "pos terminal card",
+        "paying card"
+      ],
+      "graphic": {
+        "type": "skit_hook",
+        "options": [
+          "LOCAL",
+          "HOME"
+        ],
+        "think": "HMM...?",
+        "sticker": "ONE CAN COST MORE!",
+        "context": "WHEN YOU TRAVEL ABROAD...",
+        "context2": "...AND PAY BY CARD"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "Home currency feels safe, right? Nope! That's called dynamic currency conversion, and the shop or A T M sets the exchange rate, not your bank.",
+      "on_screen": "The trap",
+      "footage_query": "credit card shopping",
+      "fallback_color": "#297D87",
+      "footage_queries": [
+        "credit card shopping",
+        "card payment store",
+        "shopping payment",
+        "cashier payment"
+      ],
+      "graphic": {
+        "type": "skit_trap",
+        "options": [
+          "LOCAL",
+          "HOME"
+        ],
+        "happy_line": "OOH, MY CURRENCY!",
+        "stamp": "DCC",
+        "note1": "SHOP / ATM SETS THE RATE",
+        "note2": "NOT YOUR BANK",
+        "gauge": "SHOP'S RATE"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "Visa says that option includes the exchange rate and extra fees. Translation: it can cost you more.",
+      "on_screen": "Plot twist",
+      "footage_query": "atm cash withdrawal",
+      "fallback_color": "#142D3B",
+      "footage_queries": [
+        "atm withdrawal",
+        "atm cash",
+        "cash machine",
+        "bank cash money"
+      ],
+      "graphic": {
+        "type": "skit_receipt",
+        "lines": [
+          "PRICE",
+          "RATE MARKUP",
+          "EXTRA FEES"
+        ],
+        "sticker": "CAN COST MORE",
+        "source": "SOURCE: VISA"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "E U consumer guidance agrees: paying in local currency is often the cheapest choice. And you can always say no.",
+      "on_screen": "Say NOPE",
+      "footage_query": "contactless payment shop",
+      "fallback_color": "#297D87",
+      "footage_queries": [
+        "contactless payment",
+        "card payment shop",
+        "paying cashier",
+        "money currency"
+      ],
+      "graphic": {
+        "type": "skit_nope",
+        "options": [
+          "LOCAL",
+          "HOME"
+        ],
+        "checks": [
+          "LOCAL = OFTEN CHEAPEST",
+          "YOU CAN ALWAYS SAY NO"
+        ],
+        "source": "SOURCE: EU CONSUMER GUIDANCE",
+        "sticker": "NOPE!"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "Your bank may still add a foreign fee, but you skip the extra markup. So tap local, and save this for your next trip!",
+      "on_screen": "Tap LOCAL",
+      "footage_query": "travel tourist city walking",
+      "fallback_color": "#142D3B",
+      "footage_queries": [
+        "tourist city walking",
+        "travel tourist street",
+        "tourist walking old town",
+        "travel city"
+      ],
+      "graphic": {
+        "type": "skit_win",
+        "options": [
+          "LOCAL",
+          "HOME"
+        ],
+        "sticker": "CHOOSE LOCAL!",
+        "note": "YOUR BANK MAY STILL CHARGE A FOREIGN FEE",
+        "save": "SAVE FOR YOUR NEXT TRIP"
+      }
+    }
+  ],
+  "publishing": {
+    "youtube_title": "Card machine abroad asks which currency? Choose this one #Shorts",
+    "youtube_description": "When a card machine or ATM abroad offers your home currency, that's dynamic currency conversion. It can include extra fees. Paying in the local currency is often cheaper, and you can always say no.\n\nBetter Tips. Better Trips.\n\n#travel #traveltips #moneytips #travelhacks",
+    "facebook_caption": "Home currency or local currency? 💳 That one tap abroad can cost you more. Here's which to choose, and why.\n\n#travel #traveltips #moneytips #travelhacks",
+    "disclosures": [
+      "Narration is AI-generated (synthetic voice). Footage is real stock footage, not generated."
+    ]
+  },
+  "style": "paper",
+  "disclosure": "Narration is AI-generated (synthetic voice). Fully animated paper-cut style animation; the receipt and rate gauge are illustrative, not real figures. Music and sound effects are original, generated in code.",
+  "voice_speed": 1.08,
+  "music": true,
+  "bed_volume": 0.3
+}
