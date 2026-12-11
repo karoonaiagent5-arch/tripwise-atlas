@@ -7,6 +7,7 @@ scene clips, subtitles (ASS), end card, mix and loudness, QC.
 Usage: python pipeline/render.py jobs/TWA-....json --out out/
 Env:   PIXABAY_API_KEY (optional locally; required in CI)
 """
+import urllib.error
 import argparse, datetime, hashlib, json, os, re, shutil, subprocess, sys, urllib.parse, urllib.request
 from pathlib import Path
 
@@ -63,8 +64,15 @@ def pixabay_pick(query, need_s, used, cache, log):
         return None, None
     url = "https://pixabay.com/api/videos/?" + urllib.parse.urlencode(
         {"key": key, "q": query, "safesearch": "true", "per_page": 20, "video_type": "film", "order": "popular"})
-    with urllib.request.urlopen(url, timeout=30) as r:
-        data = json.load(r)
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) tripwise-atlas-render/1.0",
+                                               "Accept": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            data = json.load(r)
+    except urllib.error.HTTPError as e:
+        body = e.read(300).decode("utf-8", "replace")
+        print(f"Pixabay API HTTP {e.code}: {body}", file=sys.stderr)
+        raise
     best = None
     for hit in data.get("hits", []):
         if hit["id"] in used or hit.get("duration", 0) < min(need_s, 8):
