@@ -177,79 +177,150 @@ def mascot(c, x, y, s, t, expr="happy", pose="idle", col=None, look=(0, 0), squa
     c.restore()
 
 
+def _ik(sx, sy, tx, ty, a, b, side):
+    """Two-bone arm: returns the elbow for shoulder (sx,sy) reaching (tx,ty); bends away from the body."""
+    dx, dy = tx - sx, ty - sy; d = math.hypot(dx, dy)
+    d = max(1e-3, min(d, a + b - 1e-3)); ux, uy = dx / math.hypot(dx, dy), dy / math.hypot(dx, dy)
+    tx, ty = sx + ux * d, sy + uy * d
+    cosA = (a * a + d * d - b * b) / (2 * a * d); ang = math.acos(max(-1, min(1, cosA)))
+    best = None
+    for sg in (1, -1):
+        ca, sa = math.cos(sg * ang), math.sin(sg * ang)
+        ex, ey = sx + a * (ux * ca - uy * sa), sy + a * (ux * sa + uy * ca)
+        score = ex * side + ey * 0.15
+        if best is None or score > best[0]:
+            best = (score, ex, ey)
+    return best[1], best[2], tx, ty
+
+
 def presenter(c, x, y, s, t, expr="happy", pose="idle", look=(0, 0), squash=0.0, cape=False):
-    """Flat 2D presenter: messy hair, big glasses, white tee with the channel initials, thin dark line art."""
-    L = LINE; skin = "#F3C9A8"; hair = "#4A2C3F"; shirt = "#FFFFFF"
-    bob = math.sin(t * 5) * 4
-    c.save(); c.translate(x, y + bob); c.scale(1 + squash, 1 - squash)
-    def fo(col, w=4):
-        c.set_source_rgba(*rgb(col)); c.fill_preserve(); c.set_source_rgba(*rgb(L)); c.set_line_width(w); c.set_line_join(cairo.LINE_JOIN_ROUND); c.stroke()
+    """Flat 2D presenter with believable proportions (about 4.4 heads tall, stylised):
+    head, neck, shoulders, two-bone arms with elbows, mitten hands, tee, jeans and shoes. Thin dark line art."""
+    L = LINE; skin = "#F3C9A8"; skin_d = "#E2AE8C"; hair = "#4A2C3F"; shirt = "#FFFFFF"; jeans = "#2E3350"
+    hh = s * 0.82                      # head height
+    bob = math.sin(t * 4) * 3
+    c.save(); c.translate(x, y + bob - hh * 0.25); c.scale(1 + squash * 0.5, 1 - squash * 0.5)
+    lw = 3.5
+
+    def fo(col, w=lw):
+        c.set_source_rgba(*rgb(col)); c.fill_preserve(); c.set_source_rgba(*rgb(L)); c.set_line_width(w)
+        c.set_line_join(cairo.LINE_JOIN_ROUND); c.stroke()
+
+    def limb(x1, y1, x2, y2, w, col):
+        c.set_line_cap(cairo.LINE_CAP_ROUND)
+        c.move_to(x1, y1); c.line_to(x2, y2); c.set_source_rgba(*rgb(L)); c.set_line_width(w + lw * 2); c.stroke()
+        c.move_to(x1, y1); c.line_to(x2, y2); c.set_source_rgba(*rgb(col)); c.set_line_width(w); c.stroke()
+
+    sh_y, hip_y, knee_y, foot_y = 0.78 * hh, 2.3 * hh, 3.2 * hh, 4.08 * hh
+    sh_w, hip_w = 0.62 * hh, 0.42 * hh
     if cape:
-        c.move_to(-s * 0.6, s * 0.75); c.curve_to(-s * 1.5, s * 1.8, -s * 0.8 + math.sin(t * 8) * 20, s * 2.4, -s * 0.1, s * 2.3); c.line_to(s * 0.6, s * 0.8); c.close_path(); fo(RED)
-    # legs and shoes
-    step = math.sin(t * 10) * s * 0.06 if pose == "dance" else 0
+        c.move_to(-sh_w * 0.9, sh_y); c.curve_to(-sh_w * 1.8, hip_y, -sh_w * 1.2 + math.sin(t * 8) * 18, knee_y, -sh_w * 0.2, knee_y)
+        c.line_to(sh_w * 0.8, sh_y + 10); c.close_path(); fo(RED)
+    # legs (jeans) with knees, then shoes
+    step = math.sin(t * 9) * hh * 0.12 if pose == "dance" else 0.0
     for side in (-1, 1):
-        c.move_to(side * s * 0.08, s * 2.2); c.line_to(side * s * 0.55, s * 2.2); c.line_to(side * s * 0.42 + side * step, s * 3.35); c.line_to(side * s * 0.12 + side * step, s * 3.35); c.close_path(); fo("#2E3350")
-        c.save(); c.translate(side * s * 0.3 + side * step, s * 3.42); c.scale(1, 0.45); c.arc(side * s * 0.06, 0, s * 0.2, 0, 2 * math.pi); c.restore(); fo(L, 2)
-    # torso (t-shirt)
-    c.move_to(-s * 0.72, s * 0.95); c.curve_to(-s * 0.6, s * 0.7, s * 0.6, s * 0.7, s * 0.72, s * 0.95)
-    c.line_to(s * 0.66, s * 2.3); c.line_to(-s * 0.66, s * 2.3); c.close_path(); fo(shirt)
-    c.move_to(-s * 0.18, s * 0.74); c.curve_to(-s * 0.1, s * 0.9, s * 0.1, s * 0.9, s * 0.18, s * 0.74); c.set_source_rgba(*rgb(L)); c.set_line_width(3); c.stroke()
-    text(c, "TRIP", 0, s * 1.38, s * 0.34, L, "Anton"); text(c, "WISE", 0, s * 1.72, s * 0.34, PINK, "Anton")
-    # arms
-    arms = {"idle": [(-0.9, 1.9), (0.9, 1.9)], "reach": [(-0.9, 1.9), (1.6, 0.75)], "point": [(-0.9, 1.9), (1.55, 0.35)],
-            "cheer": [(-1.25, -0.1), (1.25, -0.1)], "nope": [(-0.9, 1.9), (1.2, 0.2)],
-            "dance": [(-1.2 + math.sin(t * 10) * 0.2, 0.3 + math.sin(t * 10) * 0.4), (1.2, 0.3 - math.sin(t * 10) * 0.4)]}[pose]
-    for (ax, ay), sh in zip(arms, (-0.66, 0.66)):
-        sx_, sy_ = sh * s, s * 1.0
-        c.move_to(sx_, sy_); c.line_to(ax * s, ay * s); c.set_line_cap(cairo.LINE_CAP_ROUND)
-        c.set_source_rgba(*rgb(L)); c.set_line_width(s * 0.24); c.stroke()
-        c.move_to(sx_, sy_); c.line_to(ax * s, ay * s); c.set_source_rgba(*rgb(skin)); c.set_line_width(s * 0.24 - 8); c.stroke()
-        c.move_to(sx_, sy_); c.line_to(sx_ + (ax * s - sx_) * 0.3, sy_ + (ay * s - sy_) * 0.3); c.set_source_rgba(*rgb(shirt)); c.set_line_width(s * 0.3); c.stroke()
-        c.arc(ax * s, ay * s, s * 0.14, 0, 2 * math.pi); fo(skin, 3.5)
-    if pose in ("nope", "point"):
-        a = math.sin(t * 14) * 0.35 if pose == "nope" else 0
-        c.save(); c.translate(arms[1][0] * s, arms[1][1] * s); c.rotate(a + (0 if pose == "nope" else 0.9))
-        rrect(c, -s * 0.05, -s * 0.34, s * 0.1, s * 0.28, s * 0.05); fo(skin, 3); c.restore()
-    # neck + head
-    c.rectangle(-s * 0.13, s * 0.45, s * 0.26, s * 0.35); fo(skin, 3.5)
-    c.save(); c.scale(1, 1.12); c.arc(0, s * 0.02, s * 0.5, 0, 2 * math.pi); c.restore(); fo(skin)
-    c.arc(-s * 0.5, s * 0.1, s * 0.1, 0, 2 * math.pi); fo(skin, 3)
-    # hair: spiky messy top
-    c.move_to(-s * 0.55, s * 0.05)
-    pts = [(-0.62, -0.3), (-0.5, -0.62), (-0.62, -0.75), (-0.25, -0.72), (-0.2, -0.95), (0.05, -0.72), (0.3, -0.9), (0.35, -0.65), (0.62, -0.62), (0.52, -0.38), (0.58, -0.1)]
+        hx = side * hip_w * 0.5
+        kx = side * hip_w * 0.55 + side * step * 0.5
+        fx = side * hip_w * 0.6 + side * step
+        limb(hx, hip_y, kx, knee_y, hh * 0.34, jeans)
+        limb(kx, knee_y, fx, foot_y - hh * 0.05, hh * 0.28, jeans)
+        c.move_to(fx - side * hh * 0.12, foot_y - hh * 0.12)
+        c.curve_to(fx + side * hh * 0.05, foot_y - hh * 0.2, fx + side * hh * 0.42, foot_y - hh * 0.08, fx + side * hh * 0.4, foot_y + hh * 0.02)
+        c.line_to(fx - side * hh * 0.14, foot_y + hh * 0.02); c.close_path(); fo("#F4F4F4")
+        c.move_to(fx - side * hh * 0.14, foot_y - hh * 0.005); c.line_to(fx + side * hh * 0.4, foot_y - hh * 0.005)
+        c.set_source_rgba(*rgb(PINK)); c.set_line_width(5); c.stroke()
+    # belt / waist
+    rrect(c, -hip_w - 4, hip_y - hh * 0.1, hip_w * 2 + 8, hh * 0.22, 8); fo(jeans)
+    # torso: tee with rounded shoulders, gentle taper
+    c.move_to(-hh * 0.16, sh_y - hh * 0.1)
+    c.curve_to(-sh_w * 0.7, sh_y - hh * 0.08, -sh_w, sh_y - hh * 0.02, -sh_w, sh_y + hh * 0.22)
+    c.line_to(-hip_w - 6, hip_y + hh * 0.04); c.line_to(hip_w + 6, hip_y + hh * 0.04)
+    c.line_to(sh_w, sh_y + hh * 0.22)
+    c.curve_to(sh_w, sh_y - hh * 0.02, sh_w * 0.7, sh_y - hh * 0.08, hh * 0.16, sh_y - hh * 0.1)
+    c.close_path(); fo(shirt)
+    text(c, "TRIP", 0, sh_y + hh * 0.62, hh * 0.3, L, "Anton"); text(c, "WISE", 0, sh_y + hh * 0.92, hh * 0.3, PINK, "Anton")
+    # arms: shoulder -> elbow -> hand
+    targets = {"idle": [(-0.66, 2.22), (0.66, 2.22)], "reach": [(-0.66, 2.22), (1.7, 1.05)], "point": [(-0.66, 2.22), (1.25, 0.1)],
+               "cheer": [(-1.05, -0.45), (1.05, -0.45)], "nope": [(-0.66, 2.22), (1.0, 0.35)],
+               "dance": [(-1.0 + math.sin(t * 9) * 0.15, 0.4 + math.sin(t * 9) * 0.35), (1.0, 0.4 - math.sin(t * 9) * 0.35)]}[pose]
+    ua, fa = 0.85 * hh, 0.8 * hh
+    for (tx, ty), side in zip(targets, (-1, 1)):
+        sxp, syp = side * (sh_w - hh * 0.1), sh_y + hh * 0.08
+        ex, ey, hx, hy = _ik(sxp, syp, tx * hh, ty * hh, ua, fa, side)
+        limb(ex, ey, hx, hy, hh * 0.17, skin)
+        limb(sxp, syp, ex, ey, hh * 0.2, skin)
+        # sleeve
+        mx, my = sxp + (ex - sxp) * 0.42, syp + (ey - syp) * 0.42
+        limb(sxp, syp, mx, my, hh * 0.3, shirt)
+        # hand: palm + thumb; pointing finger when needed
+        ang = math.atan2(hy - ey, hx - ex)
+        c.save(); c.translate(hx, hy); c.rotate(ang)
+        if pose in ("point", "nope") and side == 1:
+            wag = math.sin(t * 14) * 0.4 if pose == "nope" else 0
+            c.save(); c.rotate(-math.pi / 2 - ang + wag)
+            rrect(c, -hh * 0.035, -hh * 0.3, hh * 0.07, hh * 0.26, hh * 0.035); fo(skin, 3); c.restore()
+        c.save(); c.scale(1.15, 0.9); c.arc(hh * 0.05, 0, hh * 0.11, 0, 2 * math.pi); c.restore(); fo(skin, 3)
+        c.save(); c.translate(0, -side * hh * 0.08); c.scale(1, 0.6); c.arc(0, 0, hh * 0.05, 0, 2 * math.pi); c.restore(); fo(skin, 2.5)
+        c.restore()
+    # neck with shadow
+    c.rectangle(-hh * 0.11, hh * 0.42, hh * 0.22, sh_y - hh * 0.36); fo(skin)
+    c.rectangle(-hh * 0.11 + 2, hh * 0.46, hh * 0.22 - 4, hh * 0.08); c.set_source_rgba(*rgb(skin_d)); c.fill()
+    c.move_to(-hh * 0.16, sh_y - hh * 0.1); c.curve_to(-hh * 0.08, sh_y + hh * 0.02, hh * 0.08, sh_y + hh * 0.02, hh * 0.16, sh_y - hh * 0.1)
+    c.set_source_rgba(*rgb(L)); c.set_line_width(lw); c.stroke()
+    # head: oval skull, softer jaw, ears
+    hw = hh * 0.39
+    for side in (-1, 1):
+        c.save(); c.translate(side * hw * 0.98, hh * 0.02); c.scale(0.6, 1); c.arc(0, 0, hh * 0.1, 0, 2 * math.pi); c.restore(); fo(skin, 3)
+    c.move_to(0, -hh * 0.5)
+    c.curve_to(hw * 0.75, -hh * 0.5, hw, -hh * 0.28, hw, -hh * 0.02)
+    c.curve_to(hw, hh * 0.25, hw * 0.55, hh * 0.48, 0, hh * 0.5)
+    c.curve_to(-hw * 0.55, hh * 0.48, -hw, hh * 0.25, -hw, -hh * 0.02)
+    c.curve_to(-hw, -hh * 0.28, -hw * 0.75, -hh * 0.5, 0, -hh * 0.5); c.close_path(); fo(skin)
+    # hair: volume on top, short sides
+    c.move_to(-hw * 1.02, -hh * 0.02)
+    pts = [(-1.08, -0.3), (-0.95, -0.55), (-1.1, -0.68), (-0.6, -0.72), (-0.55, -0.92), (-0.2, -0.74), (0.15, -0.95), (0.35, -0.72),
+           (0.75, -0.86), (0.78, -0.62), (1.1, -0.55), (1.02, -0.22), (1.02, -0.02)]
     for px, py in pts:
-        c.line_to(px * s + math.sin(t * 3 + px * 5) * 2, py * s)
-    c.curve_to(s * 0.3, -s * 0.38, -s * 0.1, -s * 0.35, -s * 0.3, -s * 0.2); c.line_to(-s * 0.45, s * 0.1); c.close_path(); fo(hair)
-    # glasses
-    lx, ly = look[0] * s * 0.04, look[1] * s * 0.04
+        c.line_to(px * hw + math.sin(t * 2.5 + px * 4) * 1.5, py * hh)
+    c.curve_to(hw * 0.8, -hh * 0.28, hw * 0.3, -hh * 0.36, -hw * 0.1, -hh * 0.3)
+    c.curve_to(-hw * 0.5, -hh * 0.26, -hw * 0.8, -hh * 0.18, -hw * 1.02, -hh * 0.02); c.close_path(); fo(hair)
+    # glasses, eyes, brows
+    lx, ly = look[0] * hh * 0.025, look[1] * hh * 0.02
     blink = (t % 3.9) < 0.12
+    ey0 = hh * 0.02
     for side in (-1, 1):
-        ex, ey = side * s * 0.21 + lx, s * 0.05 + ly
-        rrect(c, side * s * 0.21 - s * 0.17, s * 0.05 - s * 0.13, s * 0.34, s * 0.26, s * 0.05)
-        c.set_source_rgba(1, 1, 1, 0.5); c.fill_preserve(); c.set_source_rgba(*rgb(L)); c.set_line_width(s * 0.06); c.stroke()
+        gx = side * hw * 0.45
+        rrect(c, gx - hw * 0.36, ey0 - hh * 0.1, hw * 0.72, hh * 0.2, hh * 0.04)
+        c.set_source_rgba(1, 1, 1, 0.55); c.fill_preserve(); c.set_source_rgba(*rgb(L)); c.set_line_width(hh * 0.045); c.stroke()
+        ex, ey = gx + lx, ey0 + ly
         if expr == "shock":
-            c.arc(ex, ey, s * 0.06, 0, 2 * math.pi); c.set_source_rgba(*rgb(L)); c.fill()
+            c.arc(ex, ey, hh * 0.035, 0, 2 * math.pi); c.set_source_rgba(*rgb(L)); c.fill()
         elif expr in ("grin", "smug") or blink:
-            c.move_to(ex - s * 0.07, ey + s * 0.02); c.curve_to(ex - s * 0.03, ey - s * 0.05, ex + s * 0.03, ey - s * 0.05, ex + s * 0.07, ey + s * 0.02)
-            c.set_source_rgba(*rgb(L)); c.set_line_width(4); c.stroke()
+            c.move_to(ex - hh * 0.05, ey + hh * 0.015); c.curve_to(ex - hh * 0.02, ey - hh * 0.035, ex + hh * 0.02, ey - hh * 0.035, ex + hh * 0.05, ey + hh * 0.015)
+            c.set_source_rgba(*rgb(L)); c.set_line_width(3.5); c.stroke()
         else:
-            c.save(); c.translate(ex, ey); c.scale(1, 1.3); c.arc(0, 0, s * 0.045, 0, 2 * math.pi); c.restore(); c.set_source_rgba(*rgb(L)); c.fill()
-        by = -s * 0.14 - (s * 0.06 if expr == "shock" else 0)
-        c.move_to(side * s * 0.12, by + (s * 0.02 if expr == "smug" and side == 1 else 0)); c.line_to(side * s * 0.33, by - s * 0.02)
-        c.set_source_rgba(*rgb(hair)); c.set_line_width(s * 0.05); c.set_line_cap(cairo.LINE_CAP_ROUND); c.stroke()
-    c.move_to(-s * 0.04, s * 0.05); c.line_to(s * 0.04, s * 0.05); c.set_source_rgba(*rgb(L)); c.set_line_width(s * 0.06); c.stroke()
-    my = s * 0.33
+            c.save(); c.translate(ex, ey); c.scale(1, 1.3); c.arc(0, 0, hh * 0.03, 0, 2 * math.pi); c.restore(); c.set_source_rgba(*rgb(L)); c.fill()
+        by = ey0 - hh * 0.17 - (hh * 0.05 if expr == "shock" else 0)
+        c.move_to(gx - side * hw * 0.25, by + (hh * 0.02 if expr == "smug" and side == 1 else 0)); c.line_to(gx + side * hw * 0.25, by - hh * 0.015)
+        c.set_source_rgba(*rgb(hair)); c.set_line_width(hh * 0.035); c.set_line_cap(cairo.LINE_CAP_ROUND); c.stroke()
+    c.move_to(-hw * 0.09, ey0); c.line_to(hw * 0.09, ey0); c.set_source_rgba(*rgb(L)); c.set_line_width(hh * 0.04); c.stroke()
+    # nose and mouth
+    c.move_to(0, hh * 0.1); c.curve_to(hw * 0.08, hh * 0.18, hw * 0.06, hh * 0.21, -hw * 0.02, hh * 0.22)
+    c.set_source_rgba(*rgb(skin_d)); c.set_line_width(3); c.stroke()
+    my = hh * 0.31
     if expr == "shock":
-        c.save(); c.translate(0, my + s * 0.03); c.scale(1, 1.3); c.arc(0, 0, s * 0.07, 0, 2 * math.pi); c.restore(); fo("#8A2E3B", 3)
+        c.save(); c.translate(0, my); c.scale(1, 1.3); c.arc(0, 0, hh * 0.045, 0, 2 * math.pi); c.restore(); fo("#8A2E3B", 3)
     elif expr == "sweat":
-        c.move_to(-s * 0.12, my); c.curve_to(-s * 0.04, my - s * 0.04, s * 0.04, my + s * 0.04, s * 0.12, my); c.set_source_rgba(*rgb(L)); c.set_line_width(4); c.stroke()
-        dy = (t * 90) % (s * 0.4)
-        c.move_to(s * 0.48, -s * 0.2 + dy); c.curve_to(s * 0.42, -s * 0.05 + dy, s * 0.56, -s * 0.05 + dy, s * 0.48, -s * 0.2 + dy); fo("#8FD3F0", 3)
+        c.move_to(-hw * 0.2, my); c.curve_to(-hw * 0.07, my - hh * 0.03, hw * 0.07, my + hh * 0.03, hw * 0.2, my)
+        c.set_source_rgba(*rgb(L)); c.set_line_width(3.5); c.stroke()
+        dy = (t * 70) % (hh * 0.3)
+        c.move_to(hw * 0.95, -hh * 0.2 + dy); c.curve_to(hw * 0.85, -hh * 0.08 + dy, hw * 1.05, -hh * 0.08 + dy, hw * 0.95, -hh * 0.2 + dy); fo("#8FD3F0", 2.5)
     elif expr == "smug":
-        c.move_to(-s * 0.1, my); c.curve_to(0, my + s * 0.06, s * 0.08, my + s * 0.04, s * 0.16, my - s * 0.05); c.set_source_rgba(*rgb(L)); c.set_line_width(4); c.stroke()
+        c.move_to(-hw * 0.18, my); c.curve_to(0, my + hh * 0.04, hw * 0.12, my + hh * 0.03, hw * 0.26, my - hh * 0.04)
+        c.set_source_rgba(*rgb(L)); c.set_line_width(3.5); c.stroke()
     else:
-        c.move_to(-s * 0.16, my - s * 0.03); c.curve_to(-s * 0.08, my + s * 0.14, s * 0.08, my + s * 0.14, s * 0.16, my - s * 0.03); c.close_path(); fo(WHITE, 3.5)
+        c.move_to(-hw * 0.26, my - hh * 0.02); c.curve_to(-hw * 0.12, my + hh * 0.11, hw * 0.12, my + hh * 0.11, hw * 0.26, my - hh * 0.02)
+        c.close_path(); fo(WHITE, 3)
     c.restore()
 
 
@@ -443,7 +514,7 @@ class Toon:
             c.arc(0, 390, 220, 0, 2 * math.pi); c.set_source(g); c.fill(); c.restore()
     def counter(self, c):
         if FLAT:
-            c.save(); c.scale(1, 0.16); c.arc(W / 2, 1352 / 0.16, 520, 0, 2 * math.pi); c.restore()
+            c.save(); c.scale(1, 0.14); c.arc(W / 2, 1340 / 0.14, 520, 0, 2 * math.pi); c.restore()
             c.set_source_rgba(0, 0, 0, 0.10); c.fill()
             return
         if PAPER:
@@ -503,6 +574,7 @@ class Toon:
             text(c, s.upper(), W / 2, y + size * 0.36, size, WHITE, "Anton")
             return
         if PAPER:
+            y = 250 - (1 - back_out(p)) * 220
             font(c, "Anton", size); w = c.text_extents(s.upper()).x_advance + 80
             c.save(); c.translate(W / 2, y); c.rotate(-0.02 + math.sin(t * 1.5) * 0.008)
             c.move_to(-w / 2, -size * 0.75); c.line_to(w / 2, -size * 0.7); c.line_to(w / 2 - 14, size * 0.72); c.line_to(-w / 2 + 10, size * 0.75); c.close_path()

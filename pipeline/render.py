@@ -302,7 +302,7 @@ def main():
     parts.append(sil)
     alst.write_text("".join(f"file '{p.resolve()}'\n" for p in parts))
     run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", alst, "-c:a", "pcm_s16le", work / "voice.wav"])
-    toon_style = job.get("style") in ("toon", "paper")
+    toon_style = job.get("style") in ("toon", "paper", "flat")
     build_ass(scenes, work / "subs.ass", toon_style)
     final = out / f"{vid}.mp4"
     total = t + END_CARD
