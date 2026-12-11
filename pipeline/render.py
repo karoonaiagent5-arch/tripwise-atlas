@@ -149,6 +149,20 @@ def scene_clip(src, color, dur, out):
              "-vf", "noise=alls=6:allf=t", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", out])
 
 
+SNEAKY_SET = ["sneaky", "sneaky_glock", "sneaky_clar", "sneaky_lofi"]  # owner 2026-12-11: rotate all four
+
+
+def pick_music(video_id):
+    """Rotate the four sneaky versions so the 3 clips of a day differ and the set shifts day to day."""
+    import re, zlib
+    m = re.match(r"TWA-(\d{8})-(\d+)$", video_id)
+    if m:
+        from datetime import date
+        d = date(int(m[1][:4]), int(m[1][4:6]), int(m[1][6:]))
+        return SNEAKY_SET[(d.toordinal() * 3 + int(m[2]) - 1) % 4]
+    return SNEAKY_SET[zlib.crc32(video_id.encode()) % 4]
+
+
 def end_card(out, dur):
     from PIL import Image, ImageDraw, ImageFont
     img = Image.new("RGB", (W, H), NAVY)
@@ -309,7 +323,7 @@ def main():
     bed = work / "bed.wav"
     if toon_style:
         import audio_fx
-        audio_fx.build(total, cues, bed, music=job.get("music", True))
+        audio_fx.build(total, cues, bed, music=job.get("music") or pick_music(job["video_id"]))
         log["audio_bed"] = {"music": "original ukulele loop synthesised in code", "sfx_cues": len(cues)}
     else:
         run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", f"anullsrc=r={SR}:cl=stereo", "-t", f"{total:.3f}", bed])
