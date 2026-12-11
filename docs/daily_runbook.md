@@ -33,7 +33,7 @@ Office page DB: artifact `1f435e28-ba74-49fb-9fa3-cee22231bb36` (collections `ag
    (`gh api repos/karoonaiagent5-arch/tripwise-atlas/commits/<sha>/check-runs`), then
    `git fetch origin renders` and read `renders/<ID>/v<N>/qc_technical.json`. Look at 6 frames per video.
    If QC is REVISE or a frame looks wrong, fix and bump `version`, push again.
-6. Make email previews: `ffmpeg -i <mp4> -vf scale=540:960 -c:v libx264 -crf 30 -c:a aac -b:a 96k`
+6. Make email previews (write them under /home/user, not /tmp; the Gmail connector cannot attach from /tmp): `ffmpeg -i <mp4> -vf scale=540:960 -c:v libx264 -crf 30 -c:a aac -b:a 96k`
    (keep the 3 together under 20 MB).
 7. Send ONE email with the Gmail connector (mailbox karoonaiagent@gmail.com) to karoonaiagent5@gmail.com:
    subject `[TRIPWISE ATLAS] DAILY CONTENT APPROVAL — B-YYYYMMDD — YYYY-MM-DD`, Thai body:
