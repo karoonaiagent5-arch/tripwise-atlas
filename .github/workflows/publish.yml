@@ -1,0 +1,64 @@
+name: publish
+# Uploads one rendered video to YouTube and/or the Facebook Page.
+# mode=test  -> YouTube PRIVATE + Facebook DRAFT (never public, no approval needed)
+# mode=live  -> refuses unless approvals/{VIDEO_ID}_v{VERSION}.json holds the owner's email APPROVE
+# Idempotent: keys P-{VIDEO_ID}-{YT|FB}-v{VERSION} are kept on the `publish-state` branch and also
+# checked on each platform before any upload.
+on:
+  workflow_dispatch:
+    inputs:
+      video_id: { description: "e.g. TWA-20261211-T1", required: true }
+      version:  { description: "render version, e.g. 5", required: true }
+      platform: { type: choice, options: [both, youtube, facebook], default: both }
+      mode:     { type: choice, options: [test, live], default: test }
+permissions:
+  contents: write
+concurrency: { group: publish, cancel-in-progress: false }
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -q requests
+      - name: Fetch video and publish register
+        env: { VID: "${{ inputs.video_id }}", VER: "${{ inputs.version }}" }
+        run: |
+          set -e
+          [[ "$VID" =~ ^TWA-[0-9]{8}-[A-Z0-9]+$ && "$VER" =~ ^[0-9]+$ ]] || { echo "bad input"; exit 1; }
+          git fetch --depth 1 origin renders
+          mkdir -p work
+          git show "FETCH_HEAD:renders/$VID/v$VER/${VID}_v$VER.mp4" > work/video.mp4
+          test -f "jobs/$VID.json"
+          python - <<PY
+          import json,sys; j=json.load(open("jobs/$VID.json"))
+          sys.exit(0 if int(j["version"])==int("$VER") else f"job file is v{j['version']}, asked v$VER")
+          PY
+          if git fetch --depth 1 origin publish-state 2>/dev/null; then
+            git worktree add /tmp/state FETCH_HEAD
+          else
+            git worktree add --detach /tmp/state && (cd /tmp/state && git switch --orphan publish-state && git rm -rqf . || true)
+          fi
+          mkdir -p /tmp/state/state
+      - name: Publish
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+        run: >
+          python pipeline/publish.py "jobs/${{ inputs.video_id }}.json" --video work/video.mp4
+          --platform ${{ inputs.platform }} --mode ${{ inputs.mode }}
+          --register /tmp/state/state/publish_register.json --approvals approvals
+      - name: Save publish register
+        if: always()
+        run: |
+          cd /tmp/state
+          [ -f state/publish_register.json ] || exit 0
+          git config user.name "tripwise-atlas-bot"
+          git config user.email "tripwise-atlas-bot@users.noreply.github.com"
+          git add state && git commit -qm "Publish register: ${{ inputs.video_id }} v${{ inputs.version }} ${{ inputs.mode }} (run ${GITHUB_RUN_ID})" || exit 0
+          git push origin HEAD:publish-state

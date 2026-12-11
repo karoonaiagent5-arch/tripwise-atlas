@@ -1,0 +1,210 @@
+"""Publish one rendered video to YouTube and/or a Facebook Page as a Reel.
+
+Idempotent: every upload has a key P-{VIDEO_ID}-{YT|FB}-v{VERSION}. Before uploading, the
+script checks (1) the publish register and (2) the platform itself (recent YouTube uploads
+carrying the key as a tag; recent Page reels with the same caption). A key that is already
+done is skipped, never uploaded twice.
+
+Modes
+  test  YouTube privacy=private, Facebook video_state=DRAFT. No approval needed. Never public.
+  live  Needs approvals/{VIDEO_ID}_v{VERSION}.json with decision APPROVE from the approval
+        mailbox. Without it the script refuses. YouTube privacy comes from the approval file
+        (default "public"); an unaudited API project forces private anyway.
+
+Secrets (environment): YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN, FB_PAGE_ID,
+FB_PAGE_TOKEN. No third-party libraries: only `requests`.
+"""
+import argparse, json, os, sys, time, datetime as dt
+from pathlib import Path
+import requests
+
+GRAPH = "https://graph.facebook.com/v25.0"
+RUPLOAD = "https://rupload.facebook.com/video-upload/v25.0"
+APPROVAL_SENDER = "karoonaiagent5@gmail.com"
+YT_CHANNEL_ID = "UCEEcjQerELhc3jbP90KsrVg"
+
+
+def log(*a):
+    print(*a, flush=True)
+
+
+def now():
+    return dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+
+
+def load_register(path):
+    p = Path(path)
+    return json.loads(p.read_text()) if p.exists() else {"entries": {}}
+
+
+def save_register(path, reg):
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    Path(path).write_text(json.dumps(reg, indent=2, ensure_ascii=False) + "\n")
+
+
+def check_approval(job, approvals_dir):
+    f = Path(approvals_dir) / f"{job['video_id']}_v{job['version']}.json"
+    if not f.exists():
+        sys.exit(f"REFUSED: live mode needs {f} (owner email approval). Nothing was published.")
+    a = json.loads(f.read_text())
+    ok = (a.get("video_id") == job["video_id"] and int(a.get("version", -1)) == int(job["version"])
+          and a.get("decision") == "APPROVE" and a.get("approved_by", "").lower() == APPROVAL_SENDER
+          and a.get("message_id"))
+    if not ok:
+        sys.exit(f"REFUSED: {f} is not a valid APPROVE for this video/version. Nothing was published.")
+    return a
+
+
+# ---------------- YouTube ----------------
+def yt_token():
+    r = requests.post("https://oauth2.googleapis.com/token", data={
+        "client_id": os.environ["YT_CLIENT_ID"], "client_secret": os.environ["YT_CLIENT_SECRET"],
+        "refresh_token": os.environ["YT_REFRESH_TOKEN"], "grant_type": "refresh_token"}, timeout=30)
+    if r.status_code != 200:
+        sys.exit(f"YouTube token refresh failed: {r.status_code} {r.text[:300]}")
+    return r.json()["access_token"]
+
+
+def yt_find_existing(tok, key):
+    """Look through the 50 newest uploads for a video tagged with the idempotency key."""
+    h = {"Authorization": f"Bearer {tok}"}
+    ch = requests.get("https://www.googleapis.com/youtube/v3/channels", headers=h,
+                      params={"part": "id,contentDetails", "mine": "true"}, timeout=30).json()
+    items = ch.get("items") or []
+    if not items:
+        sys.exit(f"YouTube: token has no channel: {json.dumps(ch)[:300]}")
+    if items[0]["id"] != YT_CHANNEL_ID:
+        sys.exit(f"YouTube: token belongs to channel {items[0]['id']}, expected {YT_CHANNEL_ID}. Refusing.")
+    uploads = items[0]["contentDetails"]["relatedPlaylists"]["uploads"]
+    pl = requests.get("https://www.googleapis.com/youtube/v3/playlistItems", headers=h, params={
+        "part": "contentDetails", "playlistId": uploads, "maxResults": 50}, timeout=30).json()
+    ids = [i["contentDetails"]["videoId"] for i in pl.get("items", [])]
+    if not ids:
+        return None
+    vs = requests.get("https://www.googleapis.com/youtube/v3/videos", headers=h, params={
+        "part": "snippet,status", "id": ",".join(ids)}, timeout=30).json()
+    for v in vs.get("items", []):
+        if key.lower() in [t.lower() for t in v["snippet"].get("tags", [])]:
+            return v
+    return None
+
+
+def yt_upload(job, video, key, privacy):
+    tok = yt_token()
+    found = yt_find_existing(tok, key)
+    if found:
+        log(f"YouTube: {key} already uploaded as {found['id']} ({found['status']['privacyStatus']}); skipping.")
+        return {"platform_id": found["id"], "privacy": found["status"]["privacyStatus"], "found_existing": True}
+    pub = job["publishing"]
+    tags = list(pub.get("youtube_tags", [])) + ["tripwise atlas", key.lower()]
+    body = {
+        "snippet": {"title": pub["youtube_title"][:100], "description": pub["youtube_description"][:5000],
+                    "tags": tags, "categoryId": str(pub.get("youtube_category_id", "19")),
+                    "defaultLanguage": "en", "defaultAudioLanguage": "en"},
+        "status": {"privacyStatus": privacy, "selfDeclaredMadeForKids": False,
+                   "containsSyntheticMedia": bool(pub.get("youtube_contains_synthetic_media", False))},
+    }
+    size = Path(video).stat().st_size
+    init = requests.post(
+        "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",
+        headers={"Authorization": f"Bearer {tok}", "Content-Type": "application/json; charset=UTF-8",
+                 "X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": str(size)},
+        data=json.dumps(body), timeout=60)
+    if init.status_code != 200:
+        sys.exit(f"YouTube upload init failed: {init.status_code} {init.text[:500]}")
+    url = init.headers["Location"]
+    for attempt in range(5):
+        with open(video, "rb") as fh:
+            r = requests.put(url, data=fh, headers={"Content-Type": "video/mp4"}, timeout=600)
+        if r.status_code in (200, 201):
+            v = r.json()
+            log(f"YouTube: uploaded {v['id']} privacy={v['status']['privacyStatus']}")
+            return {"platform_id": v["id"], "privacy": v["status"]["privacyStatus"], "found_existing": False}
+        if r.status_code in (500, 502, 503, 504):
+            time.sleep(2 ** attempt * 5)
+            continue
+        sys.exit(f"YouTube upload failed: {r.status_code} {r.text[:500]}")
+    sys.exit("YouTube upload failed after retries")
+
+
+# ---------------- Facebook ----------------
+def fb_find_existing(page, tok, caption):
+    since = int(time.time()) - 14 * 86400
+    r = requests.get(f"{GRAPH}/{page}/video_reels", params={
+        "access_token": tok, "since": since, "fields": "id,description,updated_time"}, timeout=30).json()
+    if "error" in r:
+        sys.exit(f"Facebook list reels failed: {r['error'].get('message')}")
+    for v in r.get("data", []):
+        if (v.get("description") or "").strip() == caption.strip():
+            return v
+    return None
+
+
+def fb_upload(job, video, key, state):
+    page, tok = os.environ["FB_PAGE_ID"], os.environ["FB_PAGE_TOKEN"]
+    caption = job["publishing"]["facebook_caption"]
+    found = fb_find_existing(page, tok, caption)
+    if found:
+        log(f"Facebook: a reel with this caption already exists ({found['id']}); skipping {key}.")
+        return {"platform_id": found["id"], "state": "existing", "found_existing": True}
+    s = requests.post(f"{GRAPH}/{page}/video_reels", data={"upload_phase": "start", "access_token": tok}, timeout=60).json()
+    if "video_id" not in s:
+        sys.exit(f"Facebook start failed: {json.dumps(s)[:500]}")
+    vid = s["video_id"]
+    size = Path(video).stat().st_size
+    with open(video, "rb") as fh:
+        u = requests.post(f"{RUPLOAD}/{vid}", data=fh, timeout=600, headers={
+            "Authorization": f"OAuth {tok}", "offset": "0", "file_size": str(size),
+            "Content-Type": "application/octet-stream"}).json()
+    if not u.get("success"):
+        sys.exit(f"Facebook upload failed: {json.dumps(u)[:500]}")
+    f = requests.post(f"{GRAPH}/{page}/video_reels", data={
+        "access_token": tok, "video_id": vid, "upload_phase": "finish",
+        "video_state": state, "description": caption}, timeout=60).json()
+    if not f.get("success"):
+        sys.exit(f"Facebook finish failed (video {vid}): {json.dumps(f)[:500]}")
+    for _ in range(30):
+        st = requests.get(f"{GRAPH}/{vid}", params={"fields": "status", "access_token": tok}, timeout=30).json()
+        status = st.get("status", {})
+        if status.get("video_status") in ("ready", "error") or status.get("processing_phase", {}).get("status") == "complete":
+            break
+        time.sleep(10)
+    log(f"Facebook: reel {vid} finished with video_state={state}; status={json.dumps(status)[:300]}")
+    return {"platform_id": vid, "state": state, "found_existing": False}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("job")
+    ap.add_argument("--video", required=True)
+    ap.add_argument("--platform", choices=["youtube", "facebook", "both"], default="both")
+    ap.add_argument("--mode", choices=["test", "live"], default="test")
+    ap.add_argument("--register", default="state/publish_register.json")
+    ap.add_argument("--approvals", default="approvals")
+    a = ap.parse_args()
+
+    job = json.loads(Path(a.job).read_text())
+    approval = check_approval(job, a.approvals) if a.mode == "live" else None
+    reg = load_register(a.register)
+    vid, ver = job["video_id"], job["version"]
+    plats = ["youtube", "facebook"] if a.platform == "both" else [a.platform]
+    for p in plats:
+        key = f"P-{vid}-{'YT' if p == 'youtube' else 'FB'}-v{ver}" + ("-TEST" if a.mode == "test" else "")
+        done = reg["entries"].get(key)
+        if done and done.get("status") == "done":
+            log(f"{key}: already done ({done.get('platform_id')}); skipping.")
+            continue
+        if p == "youtube":
+            privacy = "private" if a.mode == "test" else approval.get("youtube_privacy", "public")
+            res = yt_upload(job, a.video, key, privacy)
+        else:
+            state = "DRAFT" if a.mode == "test" else "PUBLISHED"
+            res = fb_upload(job, a.video, key, state)
+        reg["entries"][key] = {"status": "done", "at": now(), "mode": a.mode,
+                               "approval_message_id": approval and approval["message_id"], **res}
+        save_register(a.register, reg)  # saved after each platform, so a failure later keeps this one
+    log(json.dumps(reg["entries"], indent=1))
+
+
+if __name__ == "__main__":
+    main()
