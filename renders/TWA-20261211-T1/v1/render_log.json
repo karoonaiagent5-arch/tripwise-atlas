@@ -1,0 +1,105 @@
+{
+  "video_id": "TWA-20261211-T1",
+  "version": 1,
+  "started": "2026-12-11T08:39:14.279399+00:00",
+  "scenes": [
+    {
+      "id": 1,
+      "speech_s": 7.03,
+      "rights": {
+        "asset_id": "pixabay-14214",
+        "source": "Pixabay",
+        "source_url": "https://pixabay.com/videos/id-14214/",
+        "creator": "voltamax",
+        "license": "Pixabay Content License",
+        "license_url": "https://pixabay.com/service/license-summary/",
+        "commercial_ok": true,
+        "attribution_required": false,
+        "downloaded_on": "2026-12-11",
+        "tags": "programming, source code, computer, screen, software, system, failure, error, debugging, technology, data, terminal, coding, digital, text, scrolling, dark, teal, red, warning",
+        "query": "card payment terminal",
+        "resolution": "1920x1080",
+        "restrictions": "No standalone redistribution; no commercial use of recognisable trademarks; check recognisable people"
+      }
+    },
+    {
+      "id": 2,
+      "speech_s": 7.62,
+      "rights": {
+        "asset_id": "pixabay-29504",
+        "source": "Pixabay",
+        "source_url": "https://pixabay.com/videos/id-29504/",
+        "creator": "pauldaley1977",
+        "license": "Pixabay Content License",
+        "license_url": "https://pixabay.com/service/license-summary/",
+        "commercial_ok": true,
+        "attribution_required": false,
+        "downloaded_on": "2026-12-11",
+        "tags": "Liverpool, England, shopping arcade, shopping centre, Christmas light, pedestrian, walking, night, city, shop, storefront, escalator, stroller, family, street, illumination, architecture, walkway, winter, crowd",
+        "query": "credit card shopping",
+        "resolution": "1920x1080",
+        "restrictions": "No standalone redistribution; no commercial use of recognisable trademarks; check recognisable people"
+      }
+    },
+    {
+      "id": 3,
+      "speech_s": 5.88,
+      "rights": {
+        "asset_id": "pixabay-564",
+        "source": "Pixabay",
+        "source_url": "https://pixabay.com/videos/id-564/",
+        "creator": "geralt",
+        "license": "Pixabay Content License",
+        "license_url": "https://pixabay.com/service/license-summary/",
+        "commercial_ok": true,
+        "attribution_required": false,
+        "downloaded_on": "2026-12-11",
+        "tags": "Alzheimer's disease, dementia, memory loss, confusion, anxiety, depression, social withdrawal, mood swing, irritability, wandering, delusion, man, portrait, facial expression, mental health, neurodegenerative disease, double exposure, crossfade, crowd, public space, black and white, text overlay",
+        "query": "atm cash withdrawal",
+        "resolution": "1920x1080",
+        "restrictions": "No standalone redistribution; no commercial use of recognisable trademarks; check recognisable people"
+      }
+    },
+    {
+      "id": 4,
+      "speech_s": 8.12,
+      "rights": {
+        "asset_id": "pixabay-138315",
+        "source": "Pixabay",
+        "source_url": "https://pixabay.com/videos/id-138315/",
+        "creator": "NickyPe",
+        "license": "Pixabay Content License",
+        "license_url": "https://pixabay.com/service/license-summary/",
+        "commercial_ok": true,
+        "attribution_required": false,
+        "downloaded_on": "2026-12-11",
+        "tags": "coin, euro, currency, money, finance, savings, cash, coin pile, falling coin, payment, economy, wealth, investment, banking, budget, metal, gold color, copper color, close-up, accumulation",
+        "query": "contactless payment shop",
+        "resolution": "1920x1080",
+        "restrictions": "No standalone redistribution; no commercial use of recognisable trademarks; check recognisable people"
+      }
+    },
+    {
+      "id": 5,
+      "speech_s": 8.2,
+      "rights": {
+        "asset_id": "pixabay-99429",
+        "source": "Pixabay",
+        "source_url": "https://pixabay.com/videos/id-99429/",
+        "creator": "Engin_Akyurt",
+        "license": "Pixabay Content License",
+        "license_url": "https://pixabay.com/service/license-summary/",
+        "commercial_ok": true,
+        "attribution_required": false,
+        "downloaded_on": "2026-12-11",
+        "tags": "Antalya, Turkey, mosque, minaret, square, city, architecture, historic, Islamic, urban, palm tree, tree, autumn, person, walking, tourist, tourism, travel, public space, park, urban greenery, overcast sky, landmark, old town",
+        "query": "travel tourist city walking",
+        "resolution": "3840x2160",
+        "restrictions": "No standalone redistribution; no commercial use of recognisable trademarks; check recognisable people"
+      }
+    }
+  ],
+  "tts_engine": "kokoro-82m:af_heart",
+  "sha256": "bf0346de8d75dad9d4808fcf4b56bfde0feade34f33cb0c9874900c4c4d6ccb1",
+  "finished": "2026-12-11T08:40:50.383080+00:00"
+}
