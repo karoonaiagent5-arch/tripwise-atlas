@@ -33,9 +33,9 @@ jobs:
           import json, re, sys
           r = json.load(open(sys.argv[1]))
           mode = r.get("mode", "test"); plat = r.get("platform", "both")
-          assert mode in ("check", "test", "live") and plat in ("youtube", "facebook", "both")
+          assert mode in ("check", "verify", "test", "live") and plat in ("youtube", "facebook", "both")
           vid = r.get("video_id", ""); ver = str(r.get("version", ""))
-          if mode != "check":
+          if mode not in ("check", "verify"):
               assert re.fullmatch(r"TWA-\d{8}-[A-Z0-9]+", vid) and ver.isdigit(), "bad video_id/version"
           print(f"mode={mode}\nplatform={plat}\nvid={vid}\nver={ver}")
           PY
@@ -44,10 +44,12 @@ jobs:
         env: { VID: "${{ steps.req.outputs.vid }}", VER: "${{ steps.req.outputs.ver }}" }
         run: |
           set -e
-          git fetch --depth 1 origin renders
-          mkdir -p work
-          git show "FETCH_HEAD:renders/$VID/v$VER/${VID}_v$VER.mp4" > work/video.mp4
-          python -c "import json,sys; j=json.load(open('jobs/$VID.json')); sys.exit(0 if int(j['version'])==$VER else 'job file is v%s' % j['version'])"
+          if [ -n "$VID" ]; then
+            git fetch --depth 1 origin renders
+            mkdir -p work
+            git show "FETCH_HEAD:renders/$VID/v$VER/${VID}_v$VER.mp4" > work/video.mp4
+            python -c "import json,sys; j=json.load(open('jobs/$VID.json')); sys.exit(0 if int(j['version'])==$VER else 'job file is v%s' % j['version'])"
+          fi
           if git fetch --depth 1 origin publish-state 2>/dev/null; then
             git worktree add /tmp/state FETCH_HEAD
           else

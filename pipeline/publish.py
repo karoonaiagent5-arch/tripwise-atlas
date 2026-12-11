@@ -233,18 +233,47 @@ def check_credentials(platform):
     log("CHECK OK")
 
 
+def verify(register):
+    """Read back the live state of every non-test entry and write it next to the register."""
+    reg = load_register(register)
+    out = {"at": now(), "items": {}}
+    tok = None
+    for key, e in reg["entries"].items():
+        if key.endswith("-TEST"):
+            continue
+        if "-YT-" in key:
+            tok = tok or yt_token()
+            v = requests.get("https://www.googleapis.com/youtube/v3/videos", headers={"Authorization": f"Bearer {tok}"},
+                             params={"part": "status,snippet", "id": e["platform_id"]}, timeout=30).json().get("items", [])
+            st = v[0]["status"] if v else {}
+            out["items"][key] = {"url": f"https://www.youtube.com/shorts/{e['platform_id']}",
+                                 "privacyStatus": st.get("privacyStatus"), "uploadStatus": st.get("uploadStatus"),
+                                 "rejectionReason": st.get("rejectionReason"), "failureReason": st.get("failureReason"),
+                                 "title": v[0]["snippet"]["title"] if v else None}
+        else:
+            ptok = fb_page_token()
+            r = requests.get(f"{GRAPH}/{e['platform_id']}", params={
+                "fields": "status,permalink_url,published,description", "access_token": ptok}, timeout=30).json()
+            out["items"][key] = {"permalink_url": r.get("permalink_url"), "published": r.get("published"),
+                                 "status": r.get("status"), "error": r.get("error", {}).get("message")}
+    log(json.dumps(out, indent=1, ensure_ascii=False))
+    Path(register).with_name("verify.json").write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("job")
     ap.add_argument("--video", required=True)
     ap.add_argument("--platform", choices=["youtube", "facebook", "both"], default="both")
-    ap.add_argument("--mode", choices=["check", "test", "live"], default="test")
+    ap.add_argument("--mode", choices=["check", "verify", "test", "live"], default="test")
     ap.add_argument("--register", default="state/publish_register.json")
     ap.add_argument("--approvals", default="approvals")
     a = ap.parse_args()
 
     if a.mode == "check":
         return check_credentials(a.platform)
+    if a.mode == "verify":
+        return verify(a.register)
     job = json.loads(Path(a.job).read_text())
     approval = check_approval(job, a.approvals) if a.mode == "live" else None
     reg = load_register(a.register)
