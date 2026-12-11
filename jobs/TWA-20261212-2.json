@@ -1,6 +1,6 @@
 {
   "video_id": "TWA-20261212-2",
-  "version": 1,
+  "version": 2,
   "status": "SCRIPT_READY",
   "pillar": "Health & Food Safety",
   "traveler_category": [
@@ -97,7 +97,8 @@
           "BOILED / FILTERED"
         ],
         "sticker": "SAFER PICKS",
-        "source": "SOURCE: CDC"
+        "source": "SOURCE: CDC",
+        "money": false
       }
     },
     {
@@ -134,7 +135,8 @@
         ],
         "sticker": "SEALED WINS!",
         "note": "WHERE TAP WATER MIGHT BE UNSAFE",
-        "save": "SAVE FOR YOUR NEXT TRIP"
+        "save": "SAVE FOR YOUR NEXT TRIP",
+        "money": false
       }
     }
   ],

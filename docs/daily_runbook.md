@@ -22,6 +22,7 @@ Office page DB: artifact `1f435e28-ba74-49fb-9fa3-cee22231bb36` (collections `ag
    voice `af_heart`, `voice_speed` 1.08, `bed_volume` 0.3, music: leave `"music"` unset; render.py rotates the owner's 6 approved beds (4 sneaky versions + tropical + futurebass) by date and clip number, 5 scenes, 38–50 s total, English narration.
    - Scene 1 `skit_hook`: open with context ("Trick question! When you ..."), then the A-or-B choice.
    - Scenes 2–5: `skit_trap`, `skit_receipt`, `skit_nope`, `skit_win`.
+   - For topics that are not about money set `"money": false` on skit_receipt and skit_win (no flying banknotes or coin rain).
    - The device shows `"title"` (e.g. `"PAY IN:"`, `"SEAT:"`, `"BAG:"`) and two `"options"`.
      Keep option labels to 1 word, stickers to about 4 words, all caps.
    - Source stickers (`"source": "SOURCE: ..."`) on the scenes that quote a source.

@@ -1,6 +1,6 @@
 {
   "video_id": "TWA-20261212-3",
-  "version": 1,
+  "version": 2,
   "status": "SCRIPT_READY",
   "pillar": "Health & Comfort",
   "traveler_category": [
@@ -97,7 +97,8 @@
           "LESS CAFFEINE"
         ],
         "sticker": "KEEP IT SHORT",
-        "source": "SOURCE: CDC"
+        "source": "SOURCE: CDC",
+        "money": false
       }
     },
     {
@@ -134,7 +135,8 @@
         ],
         "sticker": "DAYLIGHT WINS!",
         "note": "SHORT TRIP? YOU MAY NOT NEED TO ADAPT",
-        "save": "SAVE FOR YOUR NEXT FLIGHT"
+        "save": "SAVE FOR YOUR NEXT FLIGHT",
+        "money": false
       }
     }
   ],

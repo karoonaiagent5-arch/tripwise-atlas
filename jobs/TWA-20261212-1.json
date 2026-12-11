@@ -1,6 +1,6 @@
 {
   "video_id": "TWA-20261212-1",
-  "version": 1,
+  "version": 2,
   "status": "SCRIPT_READY",
   "pillar": "Flights & Airports",
   "traveler_category": [
@@ -97,7 +97,8 @@
           "NO WARNING"
         ],
         "sticker": "CAN OVERHEAT",
-        "source": "SOURCE: FAA"
+        "source": "SOURCE: FAA",
+        "money": false
       }
     },
     {
@@ -134,7 +135,8 @@
         ],
         "sticker": "CABIN ONLY!",
         "note": "GATE-CHECKED BAG? TAKE IT OUT",
-        "save": "SAVE FOR YOUR NEXT FLIGHT"
+        "save": "SAVE FOR YOUR NEXT FLIGHT",
+        "money": false
       }
     }
   ],

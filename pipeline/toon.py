@@ -684,14 +684,15 @@ def skit_receipt(c, t, d, g, tn, foot, cue):
     for i, r in enumerate(rows):
         ry = py + 110 + i * 120
         if ry < py + 32 + length - 40:
-            col = INK if i == 0 else RED
-            text(c, r, px - 125, ry, 40, col, "Anton", align="l")
-            text(c, "+" if i else "", px + 125, ry, 44, col, "Anton", align="r")
+            money = g.get("money", True)
+            col = INK if (i == 0 or not money) else RED
+            text(c, r, px - 125, ry, min(40, fit_size(c, r, "Anton", 40, 235)), col, "Anton", align="l")
+            text(c, ("+" if i else "") if money else "", px + 125, ry, 44, col, "Anton", align="r")
             c.move_to(px - 125, ry + 30); c.line_to(px + 125, ry + 30); c.set_dash([6, 8]); c.set_line_width(3)
             c.set_source_rgba(*rgb(INK, 0.3)); c.stroke(); c.set_dash([])
     c.restore()
     tn.counter(c)
-    for k_ in range(6):
+    for k_ in (range(6) if g.get("money", True) else ()):  # flying banknotes only for money topics
         st_ = 1.4 + k_ * 0.45; dt = t - st_
         if dt < 0:
             continue
@@ -761,7 +762,8 @@ def skit_win(c, t, d, g, tn, foot, cue):
     for k_, (fx, fy, col) in enumerate([(220, 420, YEL), (860, 380, PINK), (540, 300, GREEN), (180, 650, AQUA), (900, 620, WHITE)]):
         tn.fireworks(c, tap + 0.6 + k_ * 0.55, t, fx, fy, col)
     cue(tap, "pop"); cue(tap + 0.15, "chaching")
-    tn.coin_rain(c, tap + 0.2, t)
+    if g.get("money", True):
+        tn.coin_rain(c, tap + 0.2, t)
     tn.confetti(c, tap + 0.1, t)
     sticker(c, g.get("sticker", "CHOOSE LOCAL!"), W / 2, 1120, 100, GREEN, p=seg(t, tap + 0.4, 0.35))
     if g.get("note"):
