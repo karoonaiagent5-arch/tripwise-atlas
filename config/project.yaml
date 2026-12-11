@@ -34,7 +34,7 @@ accounts:
   connected_google_account_in_claude: karoonaiagent@gmail.com   # NOT the project address; do not use for project mail or storage
   connected_make_account: karoonaiagent@gmail.com               # Pro trial/promo org; NOT dedicated; do not build production on it
   youtube_channel: {status: configured, url: https://www.youtube.com/@tripwiseatlas, channel_id: UCEEcjQerELhc3jbP90KsrVg, owner: Brand Account managed by owner's personal Google account (owner decision 2026-12-11), verified: 2026-12-11, links_to: https://www.facebook.com/tripwiseatlas}
-  facebook_page:   {status: configured, url: https://www.facebook.com/tripwiseatlas, page_id_url: https://www.facebook.com/profile.php?id=61597425541584, verified: 2026-12-11, links_to: https://www.youtube.com/@tripwiseatlas}
+  facebook_page:   {status: configured, url: https://www.facebook.com/tripwiseatlas, page_id_url: "https://www.facebook.com/profile.php?id=61597425541584", verified: 2026-12-11, links_to: https://www.youtube.com/@tripwiseatlas}
 
 content:
   language: en
@@ -69,7 +69,17 @@ approval:
     - ignore messages with Auto-Submitted, Precedence: bulk/auto_reply, or X-Autoreply headers
     - sender must equal approval_email AND reply must be In-Reply-To a batch email Message-ID we sent
     - same-account approval: batch emails carry a per-batch nonce header; a reply counts only if it is a NEW message from the human (not label SENT-by-script, verified by script-sent Message-ID registry)
-  no_response: {reminder_after_h: 12, then: ON_HOLD, publish: never}
+  send_at: "10:00"            # Asia/Bangkok
+  deadline: "15:00"           # owner set 2026-12-11; anything not approved by then is not posted that day
+  no_response: {reminder_at: "13:00", after_deadline: ON_HOLD, publish: never}
+
+schedule:  # Asia/Bangkok, set by owner 2026-12-11
+  research_start: "06:00"
+  production_window: ["07:00", "09:30"]
+  approval_email: "10:00"
+  approval_deadline: "15:00"
+  publish_slots: ["18:00", "18:40", "19:00"]   # slot N carries video N of the day, on YouTube and Facebook together
+  weekly_report: {day: Sunday, time: "20:00"}
 
 budget:
   additional_thb: 0
