@@ -33,13 +33,25 @@ jobs:
         id: pick
         run: |
           if [ "${{ github.event_name }}" = "push" ]; then
-            files=$(git diff --name-only HEAD~1 HEAD -- 'jobs/*.json' || true)
-            [ -z "$files" ] && files=$(ls jobs/*.json)
+            # only jobs changed in this push; a push without job changes renders nothing
+            files=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'jobs/*.json' || true)
           else
             files=$(ls jobs/*.json)
           fi
-          echo "files=$(echo $files | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
+          # never overwrite a version that is already rendered (it may be approved or published)
+          git fetch -q --depth 1 origin renders 2>/dev/null || true
+          keep=""
+          for f in $files; do
+            read vid ver < <(python -c "import json,sys;j=json.load(open('$f'));print(j['video_id'],j['version'])")
+            if git cat-file -e "FETCH_HEAD:renders/$vid/v$ver/${vid}_v$ver.mp4" 2>/dev/null; then
+              echo "skip $vid v$ver: already rendered"
+            else
+              keep="$keep $f"
+            fi
+          done
+          echo "files=$keep" >> "$GITHUB_OUTPUT"
       - name: Render
+        if: steps.pick.outputs.files != ''
         env: { PIXABAY_API_KEY: "${{ secrets.PIXABAY_API_KEY }}" }
         run: |
           for f in ${{ steps.pick.outputs.files }}; do
@@ -47,6 +59,7 @@ jobs:
           done
           rm -rf out/cache
       - name: Publish outputs to renders branch
+        if: steps.pick.outputs.files != ''
         run: |
           git config user.name "tripwise-atlas-bot"
           git config user.email "tripwise-atlas-bot@users.noreply.github.com"

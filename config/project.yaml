@@ -63,12 +63,13 @@ approval:
   channel: email
   cadence: one consolidated email per day, 3 videos
   subject: "[TRIPWISE ATLAS] DAILY CONTENT APPROVAL — {BATCH_ID} — {YYYY-MM-DD}"
-  commands: ["APPROVE ALL", "APPROVE", "อนุมัติ", "APPROVE {VIDEO_ID}", "REVISE {VIDEO_ID} {INSTRUCTIONS}", "REJECT {VIDEO_ID}", "HOLD"]
+  commands: ["APPROVE ALL", "อนุมัติทั้งหมด", "APPROVE", "อนุมัติ", "APPROVE {VIDEO_ID}", "REVISE {VIDEO_ID} {INSTRUCTIONS}", "REJECT {VIDEO_ID}", "HOLD"]
   parse_rules:
     - first non-empty line of the reply body only; ignore quoted text (lines starting ">" or after "On ... wrote:")
     - ignore messages with Auto-Submitted, Precedence: bulk/auto_reply, or X-Autoreply headers
     - sender must equal approval_email AND reply must be In-Reply-To a batch email Message-ID we sent
     - same-account approval: batch emails carry a per-batch nonce header; a reply counts only if it is a NEW message from the human (not label SENT-by-script, verified by script-sent Message-ID registry)
+  send_from: karoonaiagent@gmail.com   # Gmail connector mailbox; replies must come from approval_email
   send_at: "10:00"            # Asia/Bangkok
   deadline: "15:00"           # owner set 2026-12-11; anything not approved by then is not posted that day
   no_response: {reminder_at: "13:00", after_deadline: ON_HOLD, publish: never}

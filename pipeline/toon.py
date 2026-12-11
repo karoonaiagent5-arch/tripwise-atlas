@@ -598,7 +598,7 @@ def skit_hook(c, t, d, g, tn, foot, cue):
     c.save(); c.translate(W / 2, 900); c.scale(k, k); c.translate(-W / 2, -900)
     tp = back_out(seg(t, 0.9, 0.6))
     lit = int((t - 1.5) / 0.45) % 2 if t > 1.5 else None
-    toon_terminal(c, 740 + (1 - tp) * 760, 820, 440, 640, g.get("options", ["LOCAL", "HOME"]), lit=lit)
+    toon_terminal(c, 740 + (1 - tp) * 760, 820, 440, 640, g.get("options", ["LOCAL", "HOME"]), lit=lit, title=g.get("title", "PAY IN:"))
     walk = ease_out(seg(t, 0.0, 1.0)); mx = -220 + walk * 520
     hop = abs(math.sin(t * 12)) * 26 * (1 - walk)
     # suitcase rolling behind
@@ -637,7 +637,7 @@ def skit_hook(c, t, d, g, tn, foot, cue):
 def skit_trap(c, t, d, g, tn, foot, cue):
     reach = ease_in_out(seg(t, 0.4, 1.4))
     freeze = t > d * 0.42
-    toon_terminal(c, 760, 840, 420, 640, g.get("options", ["LOCAL", "HOME"]), lit=1 if not freeze else None, pressed=None)
+    toon_terminal(c, 760, 840, 420, 640, g.get("options", ["LOCAL", "HOME"]), lit=1 if not freeze else None, pressed=None, title=g.get("title", "PAY IN:"))
     mascot(c, 300 + reach * 80, 840, 150, t if not freeze else d * 0.42, expr="grin" if not freeze else "shock",
            pose="reach" if reach > 0.3 else "idle", look=(1, 0))
     tn.counter(c)
@@ -725,7 +725,7 @@ def skit_nope(c, t, d, g, tn, foot, cue):
         a_ = k_ * 0.63 + t * 1.5; rr = 230 + math.sin(t * 3 + k_) * 30
         toon_text(c, "+", 330 + math.cos(a_) * rr, 860 + math.sin(a_) * rr, 40 + 14 * math.sin(t * 6 + k_), WHITE, INK, sw=6)
     mascot(c, 330, 860, 150, t, expr="smug", pose="nope" if t > d * 0.55 else "idle", cape=True)
-    toon_terminal(c, 800, 900, 340, 520, g.get("options", ["LOCAL", "HOME"]), lit=0, dim=1 if t > d * 0.55 else None)
+    toon_terminal(c, 800, 900, 340, 520, g.get("options", ["LOCAL", "HOME"]), lit=0, dim=1 if t > d * 0.55 else None, title=g.get("title", "PAY IN:"))
     tn.counter(c)
     cx, cy = W / 2, 470
     p = back_out(seg(t, 0.2, 0.5))
@@ -750,7 +750,7 @@ def skit_nope(c, t, d, g, tn, foot, cue):
 def skit_win(c, t, d, g, tn, foot, cue):
     tap = 1.0
     pressed = 0 if t > tap else None
-    toon_terminal(c, 760, 760, 400, 600, g.get("options", ["LOCAL", "HOME"]), lit=0 if t < tap else None, pressed=pressed, dim=1)
+    toon_terminal(c, 760, 760, 400, 600, g.get("options", ["LOCAL", "HOME"]), lit=0 if t < tap else None, pressed=pressed, dim=1, title=g.get("title", "PAY IN:"))
     dancing = t > tap + 0.2
     sq = 0.06 * math.sin(t * 12) if dancing else 0
     mascot(c, 300, 820, 150, t, expr="grin" if dancing else "happy", pose="dance" if dancing else "point", squash=sq)
