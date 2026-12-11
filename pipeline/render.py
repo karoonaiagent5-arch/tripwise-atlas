@@ -149,7 +149,7 @@ def scene_clip(src, color, dur, out):
              "-vf", "noise=alls=6:allf=t", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", out])
 
 
-SNEAKY_SET = ["sneaky", "sneaky_glock", "sneaky_clar", "sneaky_lofi"]  # owner 2026-12-11: rotate all four
+SNEAKY_SET = ["sneaky", "tropical", "sneaky_glock", "futurebass", "sneaky_clar", "sneaky_lofi"]  # owner 2026-12-11/12: 4 sneaky + tropical + futurebass
 
 
 def pick_music(video_id):
@@ -159,8 +159,8 @@ def pick_music(video_id):
     if m:
         from datetime import date
         d = date(int(m[1][:4]), int(m[1][4:6]), int(m[1][6:]))
-        return SNEAKY_SET[(d.toordinal() * 3 + int(m[2]) - 1) % 4]
-    return SNEAKY_SET[zlib.crc32(video_id.encode()) % 4]
+        return SNEAKY_SET[(d.toordinal() * 3 + int(m[2]) - 1) % len(SNEAKY_SET)]
+    return SNEAKY_SET[zlib.crc32(video_id.encode()) % len(SNEAKY_SET)]
 
 
 def end_card(out, dur):

@@ -19,7 +19,7 @@ Office page DB: artifact `1f435e28-ba74-49fb-9fa3-cee22231bb36` (collections `ag
    WHO/CDC, official tourism boards). Every on-screen or narrated claim must map to a fact with a URL
    you opened today. No made-up numbers; prefer "can", "often", "check" wording.
 4. Format (locked by owner on 2026-12-11, reference `jobs/TWA-20261211-T1.json` v6): style `"flat"`,
-   voice `af_heart`, `voice_speed` 1.08, `bed_volume` 0.3, music: leave `"music"` unset; render.py rotates the owner's 4 sneaky versions (sneaky, sneaky_glock, sneaky_clar, sneaky_lofi) by date and clip number, 5 scenes, 38–50 s total, English narration.
+   voice `af_heart`, `voice_speed` 1.08, `bed_volume` 0.3, music: leave `"music"` unset; render.py rotates the owner's 6 approved beds (4 sneaky versions + tropical + futurebass) by date and clip number, 5 scenes, 38–50 s total, English narration.
    - Scene 1 `skit_hook`: open with context ("Trick question! When you ..."), then the A-or-B choice.
    - Scenes 2–5: `skit_trap`, `skit_receipt`, `skit_nope`, `skit_win`.
    - The device shows `"title"` (e.g. `"PAY IN:"`, `"SEAT:"`, `"BAG:"`) and two `"options"`.
