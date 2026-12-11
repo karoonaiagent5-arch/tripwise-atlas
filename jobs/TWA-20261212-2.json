@@ -1,0 +1,153 @@
+{
+  "video_id": "TWA-20261212-2",
+  "version": 1,
+  "status": "SCRIPT_READY",
+  "pillar": "Health & Food Safety",
+  "traveler_category": [
+    "solo",
+    "couples",
+    "families",
+    "friends"
+  ],
+  "geographic_scope": "Destinations where tap water might be contaminated (CDC guidance)",
+  "voice": "af_heart",
+  "research": {
+    "verified_on": "2026-12-12",
+    "revalidate_on": "2027-06-12",
+    "facts": [
+      {
+        "claim": "Do not drink the tap water in countries where the tap water might be contaminated.",
+        "source": "https://wwwnc.cdc.gov/travel/page/food-water-safety",
+        "source_type": "government (US CDC)"
+      },
+      {
+        "claim": "Brush your teeth with bottled or disinfected water.",
+        "source": "https://wwwnc.cdc.gov/travel/page/food-water-safety",
+        "source_type": "government (US CDC)"
+      },
+      {
+        "claim": "Drinks from unopened, factory-sealed bottles or cans are safer than tap water; carbonated drinks in bottles or cans are typically safe.",
+        "source": "https://wwwnc.cdc.gov/travel/page/food-water-safety",
+        "source_type": "government (US CDC)"
+      },
+      {
+        "claim": "Tap water can be disinfected by boiling, filtering, or chemically treating it.",
+        "source": "https://wwwnc.cdc.gov/travel/page/food-water-safety",
+        "source_type": "government (US CDC)"
+      },
+      {
+        "claim": "Do not use ice in destinations with limited access to clean water.",
+        "source": "https://wwwnc.cdc.gov/travel/page/food-water-safety",
+        "source_type": "government (US CDC)"
+      }
+    ],
+    "exceptions": [
+      "Applies only where tap water might be contaminated; many destinations have safe tap water."
+    ],
+    "risk_notes": "No disease rates or country lists are claimed."
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "Trick question! You land somewhere the tap water might not be safe, and you're thirsty. Tap water, or a sealed bottle? One choice can ruin your trip.",
+      "on_screen": "Trick question!",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "skit_hook",
+        "title": "DRINK:",
+        "options": [
+          "SEALED",
+          "TAP"
+        ],
+        "think": "SO THIRSTY...",
+        "sticker": "ONE CAN MAKE YOU SICK!",
+        "context": "WHEN TAP WATER...",
+        "context2": "...MIGHT NOT BE SAFE"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "Tap looks clean, right? Careful! The C D C says skip tap water and ice where the water might be contaminated. Brush your teeth with bottled water too.",
+      "on_screen": "The trap",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "skit_trap",
+        "title": "DRINK:",
+        "options": [
+          "TAP",
+          "SEALED"
+        ],
+        "happy_line": "IT LOOKS CLEAN!",
+        "stamp": "ICE TOO",
+        "note1": "SKIP TAP WATER AND ICE",
+        "note2": "TEETH TOO",
+        "gauge": "RISK"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "Safer picks: unopened, factory sealed bottles or cans, fizzy drinks like soda, or water you boil, filter or treat.",
+      "on_screen": "Safer picks",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "skit_receipt",
+        "lines": [
+          "FACTORY-SEALED",
+          "FIZZY IN CANS",
+          "BOILED / FILTERED"
+        ],
+        "sticker": "SAFER PICKS",
+        "source": "SOURCE: CDC"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "So check the cap is still sealed, and say no to ice in those places. You can always ask for a drink without it.",
+      "on_screen": "Say no to ice",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "skit_nope",
+        "title": "DRINK:",
+        "options": [
+          "SEALED",
+          "TAP"
+        ],
+        "checks": [
+          "CAP STILL SEALED",
+          "NO ICE"
+        ],
+        "source": "SOURCE: CDC",
+        "sticker": "NO ICE!"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "Sealed bottle wins. Save this for your next trip!",
+      "on_screen": "Sealed wins",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "skit_win",
+        "title": "DRINK:",
+        "options": [
+          "SEALED",
+          "TAP"
+        ],
+        "sticker": "SEALED WINS!",
+        "note": "WHERE TAP WATER MIGHT BE UNSAFE",
+        "save": "SAVE FOR YOUR NEXT TRIP"
+      }
+    }
+  ],
+  "publishing": {
+    "youtube_title": "Tap water abroad or a sealed bottle? Watch the ice #Shorts",
+    "youtube_description": "Where tap water might be contaminated, the CDC says skip tap water and ice, and brush your teeth with bottled water. Factory-sealed bottles and cans, fizzy drinks, or boiled, filtered or treated water are safer.\n\nSource: CDC Travelers' Health\n\nBetter Tips. Better Trips.\n\n#travel #traveltips #travelhealth #travelhacks",
+    "facebook_caption": "Tap water or a sealed bottle abroad? 💧 And don't forget the ice. Here's what the CDC says.\n\n#travel #traveltips #travelhealth #travelhacks",
+    "disclosures": [
+      "Narration is AI-generated (synthetic voice). Visuals are original animation."
+    ]
+  },
+  "style": "flat",
+  "disclosure": "Narration is AI-generated (synthetic voice). Visuals are original animation.",
+  "voice_speed": 1.08,
+  "bed_volume": 0.3
+}

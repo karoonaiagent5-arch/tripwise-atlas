@@ -1,0 +1,153 @@
+{
+  "video_id": "TWA-20261212-3",
+  "version": 1,
+  "status": "SCRIPT_READY",
+  "pillar": "Health & Comfort",
+  "traveler_category": [
+    "solo",
+    "couples",
+    "families",
+    "friends"
+  ],
+  "geographic_scope": "Worldwide (long-haul flights across time zones)",
+  "voice": "af_heart",
+  "research": {
+    "verified_on": "2026-12-12",
+    "revalidate_on": "2027-06-12",
+    "facts": [
+      {
+        "claim": "Avoid lengthy naps during the day at the destination because this will make it more difficult to sleep at night.",
+        "source": "https://cdc.gov/yellow-book/hcp/travel-air-sea/jet-lag-disorder.html",
+        "source_type": "government (US CDC Yellow Book)"
+      },
+      {
+        "claim": "Short daytime naps (20-30 minutes) may improve alertness.",
+        "source": "https://cdc.gov/yellow-book/hcp/travel-air-sea/jet-lag-disorder.html",
+        "source_type": "government (US CDC Yellow Book)"
+      },
+      {
+        "claim": "Eastward travelers: get bright light in the early morning; maximize natural light exposure at the destination.",
+        "source": "https://cdc.gov/yellow-book/hcp/travel-air-sea/jet-lag-disorder.html",
+        "source_type": "government (US CDC Yellow Book)"
+      },
+      {
+        "claim": "Minimize alcohol and caffeine intake.",
+        "source": "https://cdc.gov/yellow-book/hcp/travel-air-sea/jet-lag-disorder.html",
+        "source_type": "government (US CDC Yellow Book)"
+      },
+      {
+        "claim": "For short trips, the CDC says to avoid adapting to the new time zone.",
+        "source": "https://cdc.gov/yellow-book/hcp/travel-air-sea/jet-lag-disorder.html",
+        "source_type": "government (US CDC Yellow Book)"
+      }
+    ],
+    "exceptions": [
+      "Westward travelers should avoid bright early-morning light at first; the morning-light tip is for eastward flights."
+    ],
+    "risk_notes": "General guidance; no medication advice."
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "Trick question! You just landed after a long flight east, and you're exhausted. Long nap, or step outside into daylight? One of them makes jet lag worse.",
+      "on_screen": "Trick question!",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "skit_hook",
+        "title": "AFTER LANDING:",
+        "options": [
+          "DAYLIGHT",
+          "LONG NAP"
+        ],
+        "think": "SO SLEEPY...",
+        "sticker": "ONE MAKES IT WORSE!",
+        "context": "AFTER A LONG FLIGHT...",
+        "context2": "...ACROSS TIME ZONES"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "A long nap feels amazing, right? But the C D C says long daytime naps make it harder to sleep at night.",
+      "on_screen": "The trap",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "skit_trap",
+        "title": "AFTER LANDING:",
+        "options": [
+          "LONG NAP",
+          "DAYLIGHT"
+        ],
+        "happy_line": "JUST 5 HOURS...",
+        "stamp": "NOPE",
+        "note1": "LONG NAPS = BAD NIGHT",
+        "note2": "SOURCE: CDC",
+        "gauge": "SLEEP TONIGHT"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "If you really need one, keep it short, about twenty to thirty minutes. And go easy on alcohol and caffeine.",
+      "on_screen": "Keep it short",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "skit_receipt",
+        "lines": [
+          "NAP 20-30 MIN",
+          "LESS ALCOHOL",
+          "LESS CAFFEINE"
+        ],
+        "sticker": "KEEP IT SHORT",
+        "source": "SOURCE: CDC"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "Flew east? The C D C says get bright light in the early morning, and soak up natural daylight at your destination.",
+      "on_screen": "Get daylight",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "skit_nope",
+        "title": "AFTER LANDING:",
+        "options": [
+          "DAYLIGHT",
+          "LONG NAP"
+        ],
+        "checks": [
+          "FLEW EAST: MORNING LIGHT",
+          "LOTS OF DAYLIGHT"
+        ],
+        "source": "SOURCE: CDC",
+        "sticker": "GO OUTSIDE!"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "Daylight wins. Save this for your next long flight!",
+      "on_screen": "Daylight wins",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "skit_win",
+        "title": "AFTER LANDING:",
+        "options": [
+          "DAYLIGHT",
+          "LONG NAP"
+        ],
+        "sticker": "DAYLIGHT WINS!",
+        "note": "SHORT TRIP? YOU MAY NOT NEED TO ADAPT",
+        "save": "SAVE FOR YOUR NEXT FLIGHT"
+      }
+    }
+  ],
+  "publishing": {
+    "youtube_title": "Jet lag after landing: long nap or daylight? #Shorts",
+    "youtube_description": "The CDC says long daytime naps make it harder to sleep at night. Keep naps to 20-30 minutes, go easy on alcohol and caffeine, and after flying east get bright morning light and plenty of daylight.\n\nSource: CDC Yellow Book, Jet Lag Disorder\n\nBetter Tips. Better Trips.\n\n#travel #traveltips #jetlag #travelhacks",
+    "facebook_caption": "Just landed and exhausted 😴 Long nap or daylight? One of them makes jet lag worse.\n\n#travel #traveltips #jetlag #travelhacks",
+    "disclosures": [
+      "Narration is AI-generated (synthetic voice). Visuals are original animation."
+    ]
+  },
+  "style": "flat",
+  "disclosure": "Narration is AI-generated (synthetic voice). Visuals are original animation.",
+  "voice_speed": 1.08,
+  "bed_volume": 0.3
+}
