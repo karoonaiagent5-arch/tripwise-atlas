@@ -1,16 +1,15 @@
 name: publish
 # Uploads one rendered video to YouTube and/or the Facebook Page.
+# Triggered by pushing a request file publish/requests/<name>.json:
+#   {"video_id": "TWA-20261211-T1", "version": 5, "platform": "both", "mode": "test"}
+# mode=check -> only verifies secrets (no upload)
 # mode=test  -> YouTube PRIVATE + Facebook DRAFT (never public, no approval needed)
 # mode=live  -> refuses unless approvals/{VIDEO_ID}_v{VERSION}.json holds the owner's email APPROVE
 # Idempotent: keys P-{VIDEO_ID}-{YT|FB}-v{VERSION} are kept on the `publish-state` branch and also
 # checked on each platform before any upload.
 on:
-  workflow_dispatch:
-    inputs:
-      video_id: { description: "e.g. TWA-20261211-T1", required: true }
-      version:  { description: "render version, e.g. 5", required: true }
-      platform: { type: choice, options: [both, youtube, facebook], default: both }
-      mode:     { type: choice, options: [test, live], default: test }
+  push:
+    paths: ["publish/requests/*.json"]
 permissions:
   contents: write
 concurrency: { group: publish, cancel-in-progress: false }
@@ -20,26 +19,39 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
       - run: pip install -q requests
-      - name: Fetch video and publish register
-        env: { VID: "${{ inputs.video_id }}", VER: "${{ inputs.version }}" }
+      - name: Read request
+        id: req
         run: |
           set -e
-          [[ "$VID" =~ ^TWA-[0-9]{8}-[A-Z0-9]+$ && "$VER" =~ ^[0-9]+$ ]] || { echo "bad input"; exit 1; }
+          f=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'publish/requests/*.json' | tail -1)
+          [ -n "$f" ] || { echo "no new request file"; exit 1; }
+          python - "$f" >> "$GITHUB_OUTPUT" <<'PY'
+          import json, re, sys
+          r = json.load(open(sys.argv[1]))
+          mode = r.get("mode", "test"); plat = r.get("platform", "both")
+          assert mode in ("check", "test", "live") and plat in ("youtube", "facebook", "both")
+          vid = r.get("video_id", ""); ver = str(r.get("version", ""))
+          if mode != "check":
+              assert re.fullmatch(r"TWA-\d{8}-[A-Z0-9]+", vid) and ver.isdigit(), "bad video_id/version"
+          print(f"mode={mode}\nplatform={plat}\nvid={vid}\nver={ver}")
+          PY
+      - name: Fetch video and publish register
+        if: steps.req.outputs.mode != 'check'
+        env: { VID: "${{ steps.req.outputs.vid }}", VER: "${{ steps.req.outputs.ver }}" }
+        run: |
+          set -e
           git fetch --depth 1 origin renders
           mkdir -p work
           git show "FETCH_HEAD:renders/$VID/v$VER/${VID}_v$VER.mp4" > work/video.mp4
-          test -f "jobs/$VID.json"
-          python - <<PY
-          import json,sys; j=json.load(open("jobs/$VID.json"))
-          sys.exit(0 if int(j["version"])==int("$VER") else f"job file is v{j['version']}, asked v$VER")
-          PY
+          python -c "import json,sys; j=json.load(open('jobs/$VID.json')); sys.exit(0 if int(j['version'])==$VER else 'job file is v%s' % j['version'])"
           if git fetch --depth 1 origin publish-state 2>/dev/null; then
             git worktree add /tmp/state FETCH_HEAD
           else
-            git worktree add --detach /tmp/state && (cd /tmp/state && git switch --orphan publish-state && git rm -rqf . || true)
+            git worktree add --detach /tmp/state && (cd /tmp/state && git switch --orphan publish-state)
           fi
           mkdir -p /tmp/state/state
       - name: Publish
@@ -50,15 +62,15 @@ jobs:
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
         run: >
-          python pipeline/publish.py "jobs/${{ inputs.video_id }}.json" --video work/video.mp4
-          --platform ${{ inputs.platform }} --mode ${{ inputs.mode }}
+          python pipeline/publish.py "jobs/${{ steps.req.outputs.vid }}.json" --video work/video.mp4
+          --platform ${{ steps.req.outputs.platform }} --mode ${{ steps.req.outputs.mode }}
           --register /tmp/state/state/publish_register.json --approvals approvals
       - name: Save publish register
-        if: always()
+        if: always() && steps.req.outputs.mode != 'check'
         run: |
           cd /tmp/state
           [ -f state/publish_register.json ] || exit 0
           git config user.name "tripwise-atlas-bot"
           git config user.email "tripwise-atlas-bot@users.noreply.github.com"
-          git add state && git commit -qm "Publish register: ${{ inputs.video_id }} v${{ inputs.version }} ${{ inputs.mode }} (run ${GITHUB_RUN_ID})" || exit 0
+          git add state && git commit -qm "Publish register: ${{ steps.req.outputs.vid }} v${{ steps.req.outputs.ver }} ${{ steps.req.outputs.mode }} (run ${GITHUB_RUN_ID})" || exit 0
           git push origin HEAD:publish-state
