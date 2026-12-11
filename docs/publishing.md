@@ -25,7 +25,8 @@ caption in the last 14 days). A done key is skipped.
 - Google Cloud project `tripwise-atlas-publisher` (no billing), YouTube Data API v3, OAuth client
   `tripwise-atlas-github-actions` (web, redirect = OAuth Playground). Scopes: youtube.upload, youtube.readonly.
   Consent screen: External, **In production** since 2026-12-11 (unverified; home/privacy/terms on
-  https://karoonaiagent5-arch.github.io/). Refresh token must be re-issued once after leaving Testing.
+  https://karoonaiagent5-arch.github.io/). Refresh token re-issued after leaving Testing (no 7-day expiry). Client secret rotated
+  2026-12-11 (old ****X0PF disabled; current ****GDa0).
 - Meta app `Tripwise Atlas Publisher` (ID 1147825864712340), use case "Manage everything on your Page",
   **Live** since 2026-12-11 (privacy/terms URLs set, category Business and Pages). Page Tripwise Atlas, Page ID 1463084423558157.
 - Repo secrets: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN, FB_PAGE_ID, FB_PAGE_TOKEN.
@@ -39,5 +40,5 @@ caption in the last 14 days). A done key is skipped.
 
 ## Open items
 1. Done 2026-12-11: Google app In production, Meta app Live, site at karoonaiagent5-arch.github.io.
-2. YouTube API compliance audit, so API uploads can be public.
+2. YouTube API compliance audit, so API uploads can be public. Draft answers: docs/youtube_audit_answers.md.
 4. Re-authorize Facebook before 2027-03-11 (data access expiry).
