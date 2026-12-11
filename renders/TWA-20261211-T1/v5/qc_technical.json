@@ -3,8 +3,8 @@
   "version": 5,
   "stage": "F_technical (deterministic)",
   "duration_s": 43.2,
-  "integrated_lufs": -14.4,
-  "true_peak_dbfs": -0.7,
+  "integrated_lufs": -14.5,
+  "true_peak_dbfs": -1.7,
   "checks": {
     "resolution_1080x1920": true,
     "codec_h264": true,
@@ -15,11 +15,11 @@
     "duration_15_60": true,
     "decodes_cleanly": true,
     "loudness_-14_lufs_pm1.5": true,
-    "true_peak_le_-1": false,
+    "true_peak_le_-1": true,
     "real_narration": true,
     "visuals_complete": true
   },
-  "decision": "REVISE",
+  "decision": "PASS",
   "note": "Deterministic checks only. Editorial, factual and rights review (A10) and Director review follow.",
-  "sha256": "c66d62dcaaea34085356f566068e5cb29325c8133fe66e74f4114093658f8308"
+  "sha256": "f1ff7b4c013169ab566b5cd42fa264f71cc0cb2e58e1d56aff3425d3d1b52475"
 }
