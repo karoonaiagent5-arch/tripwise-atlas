@@ -117,27 +117,23 @@ const fmt=t=>{if(!t)return'—';const d=new Date(t);return isNaN(d)?esc(t):d.toL
 const s=document.getElementById('office');
 function draw(){
  const W=s.parentElement.clientWidth;if(!W)return;
- const cols=W>=1000?5:W>=640?4:3, rows=Math.ceil(SEAT.length/cols);
- const pad=Math.max(12,W*.03), cw=(W-pad*2)/cols, ch=Math.max(215,cw*1.3), wallH=Math.max(130,Math.min(220,W*.2));
- const H=wallH+rows*ch+pad;
+ const avail=Math.max(300,innerHeight-document.querySelector('.top').offsetHeight-80);
+ const pad=Math.max(10,W*.02),wallH=Math.max(40,Math.min(90,W*.07)),R=W<600?1.12:1.25;
+ let cols=3,cw,ch,rows;
+ for(cols=3;cols<=7;cols++){rows=Math.ceil(SEAT.length/cols);cw=(W-pad*2)/cols;ch=cw*R;if(wallH+rows*ch+pad<=avail)break}
+ cols=Math.min(cols,7);rows=Math.ceil(SEAT.length/cols);cw=Math.min((W-pad*2)/cols,(avail-wallH-pad)/rows/R);ch=cw*R;
+ const ox=(W-cw*cols)/2,H=wallH+rows*ch+pad;
  s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.setAttribute('height',H);
  let g=`<defs><linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a6bff"/><stop offset="1" stop-color="#ff7ab8"/></linearGradient><linearGradient id="flr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2f8f"/><stop offset="1" stop-color="#241c66"/></linearGradient><filter id="gl" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="3.5"/></filter></defs>`;
  g+=`<rect width="${W}" height="${wallH}" fill="url(#wall)"/><rect y="${wallH}" width="${W}" height="${H-wallH}" fill="url(#flr)"/><rect y="${wallH-8}" width="${W}" height="8" fill="#ffd23f"/>`;
  // windows
- const nw=Math.max(2,Math.floor(W/260)),ww=Math.min(170,W*.16),wy=wallH*.18,wh=wallH*.52;
- const lr=Math.min(wallH*.36,70), signW=lr*2+Math.min(360,W*.5);
- const wins=[];for(let k=0;k<nw;k++){const x=pad+k*(W-pad*2-ww)/(nw-1||1);if(Math.abs(x+ww/2-W/2)>signW/2+ww/2+10)wins.push(x)}
+ const nw=Math.max(3,Math.floor(W/170)),ww=Math.min(110,W*.12),wy=wallH*.16,wh=wallH*.58;
+  const wins=[];for(let k=0;k<nw;k++){const x=pad+k*(W-pad*2-ww)/(nw-1||1);wins.push(x)}
  wins.forEach(x=>{g+=`<rect x="${x}" y="${wy}" width="${ww}" height="${wh}" rx="12" fill="#ffe7a8" stroke="#fff" stroke-width="4"/><path d="M${x+4} ${wy+wh-4}l${ww*.25} ${-wh*.35}l${ww*.2} ${wh*.15}l${ww*.25} ${-wh*.45}l${ww*.26-8} ${wh*.4}v${wh*.25-8}z" fill="#ff9ac8"/><circle cx="${x+ww*.78}" cy="${wy+wh*.28}" r="${wh*.1}" fill="#fff6c0"/>`});
- // logo sign
- const sx=W/2-signW/2,sy=wallH*.12,sh=wallH*.68;
- g+=`<rect x="${sx}" y="${sy+6}" width="${signW}" height="${sh}" rx="${sh/2}" fill="#22184f"/><rect x="${sx}" y="${sy}" width="${signW}" height="${sh}" rx="${sh/2}" fill="#fff" stroke="#ffd23f" stroke-width="5"/>`;
- g+=`<image href="${LOGO}" x="${sx+sh*.08}" y="${sy+sh*.08}" width="${sh*.84}" height="${sh*.84}"/>`;
- const fs=Math.min(sh*.42,(signW-sh)/7.2);
- g+=`<text x="${sx+sh+(signW-sh)/2-sh*.05}" y="${sy+sh*.52}" text-anchor="middle" style="font:400 ${fs}px Anton,sans-serif;fill:#22184f;letter-spacing:.03em">TRIPWISE ATLAS</text><text x="${sx+sh+(signW-sh)/2-sh*.05}" y="${sy+sh*.52+fs*.85}" text-anchor="middle" style="font:600 ${fs*.42}px Prompt;fill:#ff5fa2">Better Tips. Better Trips.</text>`;
  // seats
- const C=SEAT.map(([id,z],k)=>{const r=Math.floor(k/cols),c=k%cols;const inRow=Math.min(cols,SEAT.length-r*cols);const off=(cols-inRow)*cw/2;return{id,z,x:pad+off+c*cw+cw/2,y:wallH+r*ch+ch*.62}});
+ const C=SEAT.map(([id,z],k)=>{const r=Math.floor(k/cols),c=k%cols;const inRow=Math.min(cols,SEAT.length-r*cols);const off=(cols-inRow)*cw/2;return{id,z,x:ox+off+c*cw+cw/2,y:wallH+r*ch+ch*.62}});
  // neon cables: one path snaking through every desk along the floor
- for(let lane=0;lane<3;lane++){let d='';C.forEach((p,k)=>{const yy=p.y+ch*.36+lane*7;if(k===0)d+=`M${p.x} ${yy}`;else{const q=C[k-1];const qy=q.y+ch*.36+lane*7;if(Math.abs(q.y-p.y)<1)d+=`L${p.x} ${yy}`;else d+=`L${W-pad*.5-lane*6} ${qy}L${W-pad*.5-lane*6} ${yy}L${p.x} ${yy}`}});
+ for(let lane=0;lane<3;lane++){let d='';C.forEach((p,k)=>{const yy=p.y+ch*.36+lane*7;if(k===0)d+=`M${p.x} ${yy}`;else{const q=C[k-1];const qy=q.y+ch*.36+lane*7;if(Math.abs(q.y-p.y)<1)d+=`L${p.x} ${yy}`;else d+=`L${W-ox+pad*.3-lane*6} ${qy}L${W-ox+pad*.3-lane*6} ${yy}L${p.x} ${yy}`}});
   const c=NEON[lane];g+=`<path d="${d}" fill="none" stroke="${c}" stroke-width="8" stroke-opacity=".35" filter="url(#gl)" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width="2.5" stroke-linejoin="round"/><path class="cable" d="${d}" stroke="#fff" stroke-width="3" style="animation-delay:-${lane*.6}s;animation-duration:${1.6+lane*.5}s"/>`}
  const u=Math.min(cw,ch)*.42;
  g+=C.map(({id,z,x,y},k)=>{const a=agents[id]||{},st=a.status||'IDLE',c=COL[st]||GREY,zc=ZC[z],hr=u*.42,sad=st==='BLOCKED'||st==='ERROR';
@@ -159,12 +155,12 @@ function draw(){
    <rect x="${x-dw/2}" y="${y-dh*.12}" width="${dw}" height="${dh*.3}" rx="6" fill="#fff" stroke="#22184f" stroke-width="3"/>
    <rect x="${x-dw*.44}" y="${y+dh*.18}" width="${dw*.88}" height="${dh*.95}" rx="8" fill="${zc}" stroke="#22184f" stroke-width="3"/>
    <g transform="translate(${x+hr*1.15} ${hy-hr*1.05})"><rect x="${-u*.19}" y="${-u*.16}" width="${u*.38}" height="${u*.32}" rx="${u*.12}" fill="${c}" stroke="#22184f" stroke-width="3"/><text y="${u*.07}" text-anchor="middle" style="font:700 ${Math.max(12,u*.22)}px Prompt;fill:#22184f">${bub}</text></g>
-   <text class="lbl" x="${x}" y="${y+ch*.24}" text-anchor="middle">${esc(a.short||id)}</text>
-   <text class="dl" x="${x}" y="${y+ch*.31}" text-anchor="middle">${esc(DEPT_TH[z])} · ${esc(ST_TH[st]||st)}</text></g>`}).join('');
+   <text class="lbl" x="${x}" y="${y+ch*.24}" style="font-size:${Math.max(11,Math.min(15,cw*.13))}px" text-anchor="middle">${esc(a.short||id)}</text>
+   ${cw>=120?`<text class="dl" x="${x}" y="${y+ch*.31}" text-anchor="middle">${esc(DEPT_TH[z])} · ${esc(ST_TH[st]||st)}</text>`:''}</g>`}).join('');
  s.innerHTML=g;
  s.querySelectorAll('.desk').forEach(el=>{el.onclick=()=>pick(el.dataset.id);el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(el.dataset.id)}}});
 }
-const ro=new ResizeObserver(draw);ro.observe(s.parentElement);
+const ro=new ResizeObserver(draw);ro.observe(s.parentElement);addEventListener('resize',draw);
 function pick(id){const ch=sel!==id;sel=id;if(ch)draw();const a=agents[id],el=document.getElementById('agent');
  if(!a){el.innerHTML='<h3>ยังไม่มีข้อมูล</h3>';return}const st=a.status||'IDLE';
  const row=(k,v)=>`<div><dt>${k}</dt><dd>${v}</dd></div>`;
