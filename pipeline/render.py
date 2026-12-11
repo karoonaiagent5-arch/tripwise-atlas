@@ -161,11 +161,8 @@ def end_card(out, dur):
     except Exception:
         pass
     t = "Better Tips. Better Trips."
-    # draw glyph by glyph so the font's "tt" ligature can never replace the two letters
-    tw = sum(d.textlength(ch, font=f) for ch in t)
-    x = (W - tw) / 2
-    for ch in t:
-        d.text((x, 1200), ch, font=f, fill=GOLD); x += d.textlength(ch, font=f)
+    tw = d.textlength(t, font=f)
+    d.text(((W - tw) / 2, 1200), t, font=f, fill=GOLD)
     png = Path(out).with_suffix(".png")
     img.save(png)
     run(["ffmpeg", "-y", "-v", "error", "-loop", "1", "-i", png, "-t", f"{dur:.3f}", "-r", str(FPS),
