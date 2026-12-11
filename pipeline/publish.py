@@ -24,6 +24,11 @@ APPROVAL_SENDER = "karoonaiagent5@gmail.com"
 YT_CHANNEL_ID = "UCEEcjQerELhc3jbP90KsrVg"
 
 
+def env(name):
+    """Read a secret, tolerating pasted whitespace or surrounding quotes."""
+    return os.environ.get(name, "").strip().strip('"').strip("'").strip()
+
+
 def log(*a):
     print(*a, flush=True)
 
@@ -58,8 +63,8 @@ def check_approval(job, approvals_dir):
 # ---------------- YouTube ----------------
 def yt_token():
     r = requests.post("https://oauth2.googleapis.com/token", data={
-        "client_id": os.environ["YT_CLIENT_ID"], "client_secret": os.environ["YT_CLIENT_SECRET"],
-        "refresh_token": os.environ["YT_REFRESH_TOKEN"], "grant_type": "refresh_token"}, timeout=30)
+        "client_id": env("YT_CLIENT_ID"), "client_secret": env("YT_CLIENT_SECRET"),
+        "refresh_token": env("YT_REFRESH_TOKEN"), "grant_type": "refresh_token"}, timeout=30)
     if r.status_code != 200:
         sys.exit(f"YouTube token refresh failed: {r.status_code} {r.text[:300]}")
     return r.json()["access_token"]
@@ -141,7 +146,7 @@ def fb_find_existing(page, tok, caption):
 
 
 def fb_upload(job, video, key, state):
-    page, tok = os.environ["FB_PAGE_ID"], os.environ["FB_PAGE_TOKEN"]
+    page, tok = env("FB_PAGE_ID"), env("FB_PAGE_TOKEN")
     caption = job["publishing"]["facebook_caption"]
     found = fb_find_existing(page, tok, caption)
     if found:
@@ -191,10 +196,12 @@ def check_credentials(platform):
         if not os.environ.get("FB_PAGE_TOKEN"):
             log("Facebook: secrets missing"); ok = False
         else:
-            r = requests.get(f"{GRAPH}/{os.environ['FB_PAGE_ID']}", params={
-                "fields": "id,name", "access_token": os.environ["FB_PAGE_TOKEN"]}, timeout=30).json()
-            dbg = requests.get(f"{GRAPH}/debug_token", params={"input_token": os.environ["FB_PAGE_TOKEN"],
-                               "access_token": os.environ["FB_PAGE_TOKEN"]}, timeout=30).json().get("data", {})
+            r = requests.get(f"{GRAPH}/{env('FB_PAGE_ID')}", params={
+                "fields": "id,name", "access_token": env("FB_PAGE_TOKEN")}, timeout=30).json()
+            dbg = requests.get(f"{GRAPH}/debug_token", params={"input_token": env("FB_PAGE_TOKEN"),
+                               "access_token": env("FB_PAGE_TOKEN")}, timeout=30).json().get("data", {})
+            t = env("FB_PAGE_TOKEN")
+            log(f"Facebook: token length={len(t)} starts_with_EAA={t.startswith('EAA')} has_space={' ' in t}")
             log(f"Facebook: page={r.get('id')} {r.get('name')} err={r.get('error', {}).get('message')}; "
                 f"token type={dbg.get('type')} expires_at={dbg.get('expires_at')} scopes={dbg.get('scopes')}")
             ok &= "error" not in r
