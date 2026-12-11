@@ -1,0 +1,13 @@
+# Production style standard (locked 2026-12-11)
+
+Owner approved TWA-20261211-T1 v6 as the design standard for all production videos.
+
+- Job field `"style": "flat"` (style B, flat 2D) for every new job.
+- Presenter: flat line-art man drawn by `toon.presenter()` with realistic proportions
+  (about 4.5 heads tall, neck, shoulders, two-bone arms with elbows, hands, knees, shoes).
+- Background: `flat_bg` (#6CC3D5) with floating UI icons; ground shadow under the presenter.
+- Structure: context hook ("When you travel abroad...") then skit scenes, title panel per scene,
+  sticker callouts, on-screen source labels, CTA at the end.
+- Audio: Kokoro af_heart at 1.08, original synthesized music bed (0.3) and SFX,
+  loudnorm -14 LUFS, true peak <= -1 dBFS.
+- Reference render: renders branch `renders/TWA-20261211-T1/v6/`.
