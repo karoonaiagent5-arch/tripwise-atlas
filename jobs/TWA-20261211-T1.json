@@ -1,6 +1,6 @@
 {
   "video_id": "TWA-20261211-T1",
-  "version": 4,
+  "version": 5,
   "status": "SCRIPT_READY",
   "pillar": "International Payment Tips",
   "traveler_category": [
@@ -50,7 +50,7 @@
   "scenes": [
     {
       "id": 1,
-      "narration": "Paying by card abroad? The machine asks a trick question: your home currency, or the local one? One of them can cost you more.",
+      "narration": "Trick question! When you travel abroad and pay by card, the card machine often asks: pay in your home currency, or the local one? Pick wrong, and it can cost you more.",
       "on_screen": "Trick question!",
       "footage_query": "card payment terminal",
       "fallback_color": "#142D3B",
@@ -67,7 +67,9 @@
           "HOME"
         ],
         "think": "HMM...?",
-        "sticker": "ONE CAN COST MORE!"
+        "sticker": "ONE CAN COST MORE!",
+        "context": "WHEN YOU TRAVEL ABROAD...",
+        "context2": "...AND PAY BY CARD"
       }
     },
     {

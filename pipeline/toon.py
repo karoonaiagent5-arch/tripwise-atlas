@@ -309,17 +309,25 @@ def skit_hook(c, t, d, g, tn, foot, cue):
         for k_ in range(3):
             pr = (t * 3 + k_ * 0.33) % 1
             c.arc(mx - 140 - pr * 60, 1090 - pr * 30, 18 * (1 - pr), 0, 2 * math.pi); c.set_source_rgba(1, 1, 1, 0.7 * (1 - pr)); c.fill()
-    mascot(c, mx, 820 - hop, 150, t, expr="sweat" if t > 2.2 else "happy", look=(1, 0), pose="idle")
+    mascot(c, mx, 820 - hop, 150, t, expr="sweat" if t > d * 0.45 else "happy", look=(1, 0), pose="idle")
     tn.counter(c)
     # orbiting question marks
-    if t > 1.8:
+    if t > d * 0.45:
         for k_ in range(3):
             a_ = t * 2 + k_ * 2.1
             toon_text(c, "?", mx + math.cos(a_) * 200, 560 + math.sin(a_) * 60, 70, YEL, INK)
-    bubble(c, g.get("think", "HMM...?"), 270, 500, 60, seg(t, 1.6, 0.35), tail=(1, 1))
-    sticker(c, g.get("sticker", "ONE IS A TRAP!"), W / 2, 1200, 84, RED, rot=-0.05, p=seg(t, 3.2, 0.4))
+    ctx_end = d * 0.42
+    if g.get("context") and t < ctx_end + 0.3:
+        out_ = 1 - seg(t, ctx_end, 0.3)
+        sticker(c, g["context"], W / 2, 430, 64, "#6C4BFF", rot=-0.04, p=seg(t, 0.5, 0.35) * out_)
+        if g.get("context2"):
+            sticker(c, g["context2"], W / 2 + 60, 545, 60, YEL, fg=INK, rot=0.03, p=seg(t, 1.7, 0.35) * out_)
+            cue(1.7, "pop")
+        cue(0.5, "pop")
+    bubble(c, g.get("think", "HMM...?"), 270, 500, 60, seg(t, ctx_end + 0.2, 0.35), tail=(1, 1))
+    sticker(c, g.get("sticker", "ONE IS A TRAP!"), W / 2, 1200, 84, RED, rot=-0.05, p=seg(t, d * 0.68, 0.4))
     c.restore()
-    cue(0.05, "whoosh"); cue(0.9, "pop"); cue(1.6, "pop"); cue(3.2, "buzz")
+    cue(0.05, "whoosh"); cue(0.9, "pop"); cue(ctx_end + 0.2, "pop"); cue(d * 0.68, "buzz")
 
 
 def skit_trap(c, t, d, g, tn, foot, cue):
