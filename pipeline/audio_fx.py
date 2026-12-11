@@ -192,8 +192,11 @@ def build(total, cues, path, music=True):
     elif music in ("tropical", "futurebass", "stompclap", "sneaky", "noir", "suspense"):
         import music2010
         mix = music2010.STYLES[music](total) * 0.55
-    elif music:
+    elif music == "modern":
         mix = music_bed_modern(total) * 0.55
+    elif music:  # default: "sneaky", chosen by the owner on 2026-12-11
+        import music2010
+        mix = music2010.sneaky(total) * 0.55
     else:
         mix = np.zeros(int(total * SR))
     for at, name in cues:
