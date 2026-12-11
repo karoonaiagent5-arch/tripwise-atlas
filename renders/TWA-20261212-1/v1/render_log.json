@@ -1,0 +1,49 @@
+{
+  "video_id": "TWA-20261212-1",
+  "version": 1,
+  "started": "2026-12-11T22:48:26.214559+00:00",
+  "scenes": [
+    {
+      "id": 1,
+      "speech_s": 7.97,
+      "rights": null,
+      "graphic": "skit_hook",
+      "footage_wanted": false
+    },
+    {
+      "id": 2,
+      "speech_s": 8.1,
+      "rights": null,
+      "graphic": "skit_trap",
+      "footage_wanted": false
+    },
+    {
+      "id": 3,
+      "speech_s": 7.15,
+      "rights": null,
+      "graphic": "skit_receipt",
+      "footage_wanted": false
+    },
+    {
+      "id": 4,
+      "speech_s": 7.85,
+      "rights": null,
+      "graphic": "skit_nope",
+      "footage_wanted": false
+    },
+    {
+      "id": 5,
+      "speech_s": 5.72,
+      "rights": null,
+      "graphic": "skit_win",
+      "footage_wanted": false
+    }
+  ],
+  "tts_engine": "kokoro-82m:af_heart",
+  "audio_bed": {
+    "music": "original ukulele loop synthesised in code",
+    "sfx_cues": 20
+  },
+  "sha256": "92a392c6aeb21510f03473bb98d66a320b0a1a86e3b7ba725c372453c21540a6",
+  "finished": "2026-12-11T22:49:34.907783+00:00"
+}
