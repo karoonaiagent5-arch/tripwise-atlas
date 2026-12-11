@@ -52,9 +52,12 @@ def check_approval(job, approvals_dir):
     if not f.exists():
         sys.exit(f"REFUSED: live mode needs {f} (owner email approval). Nothing was published.")
     a = json.loads(f.read_text())
+    # channel "email" (default): reply from the approval mailbox; channel "chat": the owner's own
+    # message in the Claude project chat, recorded with its message id.
+    by = a.get("approved_by", "").lower()
+    src_ok = by == APPROVAL_SENDER if a.get("channel", "email") == "email" else (a.get("channel") == "chat" and by == "owner")
     ok = (a.get("video_id") == job["video_id"] and int(a.get("version", -1)) == int(job["version"])
-          and a.get("decision") == "APPROVE" and a.get("approved_by", "").lower() == APPROVAL_SENDER
-          and a.get("message_id"))
+          and a.get("decision") == "APPROVE" and src_ok and a.get("message_id"))
     if not ok:
         sys.exit(f"REFUSED: {f} is not a valid APPROVE for this video/version. Nothing was published.")
     return a
@@ -147,22 +150,22 @@ def fb_page_token():
     return r["access_token"]
 
 
-def fb_find_existing(page, tok, caption):
+def fb_find_existing(page, tok, caption, exclude=()):
     since = int(time.time()) - 14 * 86400
     r = requests.get(f"{GRAPH}/{page}/video_reels", params={
         "access_token": tok, "since": since, "fields": "id,description,updated_time"}, timeout=30).json()
     if "error" in r:
         sys.exit(f"Facebook list reels failed: {r['error'].get('message')}")
     for v in r.get("data", []):
-        if (v.get("description") or "").strip() == caption.strip():
+        if v["id"] not in exclude and (v.get("description") or "").strip() == caption.strip():
             return v
     return None
 
 
-def fb_upload(job, video, key, state):
+def fb_upload(job, video, key, state, exclude=()):
     page, tok = env("FB_PAGE_ID"), fb_page_token()
     caption = job["publishing"]["facebook_caption"]
-    found = fb_find_existing(page, tok, caption)
+    found = fb_find_existing(page, tok, caption, exclude)
     if found:
         log(f"Facebook: a reel with this caption already exists ({found['id']}); skipping {key}.")
         return {"platform_id": found["id"], "state": "existing", "found_existing": True}
@@ -258,7 +261,8 @@ def main():
             res = yt_upload(job, a.video, key, privacy)
         else:
             state = "DRAFT" if a.mode == "test" else "PUBLISHED"
-            res = fb_upload(job, a.video, key, state)
+            test_ids = {e.get("platform_id") for k, e in reg["entries"].items() if k.endswith("-TEST")}
+            res = fb_upload(job, a.video, key, state, test_ids)
         reg["entries"][key] = {"status": "done", "at": now(), "mode": a.mode,
                                "approval_message_id": approval and approval["message_id"], **res}
         save_register(a.register, reg)  # saved after each platform, so a failure later keeps this one
