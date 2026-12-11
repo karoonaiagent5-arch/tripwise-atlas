@@ -1,0 +1,377 @@
+"""Tripwise Atlas 'toon' style: a cute mascot acts out each tip in bright comic scenes.
+
+Scene types (job scene.graphic.type): skit_hook, skit_trap, skit_receipt, skit_nope, skit_win.
+Each renderer draws one frame; render_scene() returns sound cues [(t, name)] for audio_fx.
+Texts come from the job so the same skits can carry other tips. No invented figures.
+"""
+import math, random, subprocess
+
+import cairo
+
+from motion import (W, H, FPS, rgb, clamp, seg, ease_out, ease_in_out, back_out, rrect, font, text, fit_size,
+                    Footage, icon, draw_check)
+
+INK = "#22184F"
+PALETTES = [("#14C8D4", "#6C4BFF"), ("#FF5FA2", "#FF9A3D"), ("#6C4BFF", "#FF5FA2"), ("#2BD67B", "#14C8D4"),
+            ("#FFB020", "#FF5FA2")]
+BODY = "#14C8D4"
+YEL, PINK, RED, GREEN, WHITE = "#FFD23F", "#FF5FA2", "#FF4D4D", "#2BD67B", "#FFFFFF"
+
+
+def outline(c, w=7):
+    c.set_source_rgba(*rgb(INK)); c.set_line_width(w); c.set_line_join(cairo.LINE_JOIN_ROUND); c.stroke()
+
+
+def fill_out(c, col, w=7):
+    c.set_source_rgba(*rgb(col)); c.fill_preserve(); outline(c, w)
+
+
+def toon_text(c, s, x, y, size, col=WHITE, stroke=INK, sw=None, rot=0.0, face="Anton"):
+    c.save(); c.translate(x, y); c.rotate(rot)
+    font(c, face, size); ext = c.text_extents(s)
+    c.move_to(-ext.x_advance / 2, size * 0.36); c.text_path(s)
+    c.set_line_width(sw or size * 0.16); c.set_line_join(cairo.LINE_JOIN_ROUND); c.set_source_rgba(*rgb(stroke)); c.stroke_preserve()
+    c.set_source_rgba(*rgb(col)); c.fill(); c.restore()
+
+
+def sticker(c, s, x, y, size, bg, fg=WHITE, rot=-0.06, p=1.0):
+    if p <= 0:
+        return
+    c.save(); c.translate(x, y); c.rotate(rot); k = back_out(clamp(p)); c.scale(k, k)
+    font(c, "Anton", size); w = c.text_extents(s).x_advance + size * 0.9; h = size * 1.45
+    rrect(c, -w / 2 + 8, -h / 2 + 10, w, h, h * 0.3); c.set_source_rgba(*rgb(INK)); c.fill()
+    rrect(c, -w / 2, -h / 2, w, h, h * 0.3); fill_out(c, bg, 6)
+    text(c, s, 0, size * 0.36, size, fg, "Anton"); c.restore()
+
+
+def bubble(c, s, x, y, size, p, tail=(-1, 1)):
+    if p <= 0:
+        return
+    c.save(); c.translate(x, y); k = back_out(clamp(p)); c.scale(k, k)
+    font(c, "Anton", size); w = c.text_extents(s).x_advance + size * 1.1; h = size * 1.6
+    rrect(c, -w / 2, -h / 2, w, h, h * 0.45)
+    c.move_to(tail[0] * w * 0.15, h / 2 - 2); c.line_to(tail[0] * w * 0.32, h / 2 + 40); c.line_to(tail[0] * w * 0.02, h / 2 - 2)
+    fill_out(c, WHITE, 6)
+    text(c, s, 0, size * 0.36, size, INK, "Anton"); c.restore()
+
+
+def mascot(c, x, y, s, t, expr="happy", pose="idle", col=BODY, look=(0, 0), squash=0.0, cape=False):
+    """Round travel robot. s = head radius. expr: happy, shock, sweat, wink, smug, grin. pose: idle, reach, point, cheer, nope, dance."""
+    bob = math.sin(t * 6) * s * 0.03
+    c.save(); c.translate(x, y + bob); c.scale(1 + squash, 1 - squash)
+    if cape:
+        c.move_to(-s * 0.7, s * 0.9); c.curve_to(-s * 1.6, s * 2.0, -s * 0.9 + math.sin(t * 8) * 20, s * 2.6, -s * 0.2, s * 2.4)
+        c.line_to(s * 0.6, s * 1.0); c.close_path(); fill_out(c, RED)
+    # body
+    rrect(c, -s * 0.78, s * 0.72, s * 1.56, s * 1.25, s * 0.5); fill_out(c, col)
+    rrect(c, -s * 0.42, s * 1.0, s * 0.84, s * 0.55, s * 0.18); fill_out(c, INK, 4)
+    c.arc(0, s * 1.27, s * 0.12, 0, 2 * math.pi); c.set_source_rgba(*rgb(YEL)); c.fill()
+    # backpack strap
+    c.move_to(-s * 0.55, s * 0.8); c.line_to(-s * 0.35, s * 1.9); c.set_line_width(s * 0.1); c.set_source_rgba(*rgb(PINK)); c.stroke()
+    # arms by pose
+    arms = {"idle": [(-1.05, 1.35), (1.05, 1.35)], "reach": [(-1.05, 1.35), (1.55, 0.55)], "point": [(-1.05, 1.35), (1.7, 0.2)],
+            "cheer": [(-1.3, -0.2), (1.3, -0.2)], "nope": [(-1.05, 1.35), (1.25, 0.1)],
+            "dance": [(-1.3 + math.sin(t * 10) * 0.2, 0.2 + math.sin(t * 10) * 0.5), (1.3 + math.sin(t * 10 + 3) * 0.2, 0.2 - math.sin(t * 10) * 0.5)]}[pose]
+    for (ax, ay), sh in zip(arms, (-0.7, 0.7)):
+        c.move_to(sh * s, s * 1.0); c.line_to(ax * s, ay * s); c.set_line_width(s * 0.2); c.set_line_cap(cairo.LINE_CAP_ROUND)
+        c.set_source_rgba(*rgb(INK)); c.stroke()
+        c.move_to(sh * s, s * 1.0); c.line_to(ax * s, ay * s); c.set_line_width(s * 0.11); c.set_source_rgba(*rgb(col)); c.stroke()
+        c.arc(ax * s, ay * s, s * 0.2, 0, 2 * math.pi); fill_out(c, WHITE, 5)
+    if pose == "nope":  # wagging finger
+        a = math.sin(t * 14) * 0.35
+        c.save(); c.translate(1.25 * s, 0.1 * s); c.rotate(a)
+        rrect(c, -s * 0.06, -s * 0.42, s * 0.12, s * 0.36, s * 0.06); fill_out(c, WHITE, 4); c.restore()
+    # antenna
+    c.move_to(0, -s); c.line_to(0, -s * 1.38); c.set_line_width(6); c.set_source_rgba(*rgb(INK)); c.stroke()
+    c.arc(0, -s * 1.45, s * 0.15, 0, 2 * math.pi); fill_out(c, YEL if expr != "shock" else RED, 5)
+    # head
+    c.arc(0, 0, s, 0, 2 * math.pi); fill_out(c, WHITE, 8)
+    # travel cap
+    c.save(); c.arc(0, 0, s, 0, 2 * math.pi); c.clip()
+    c.move_to(-s * 1.1, -s * 0.32); c.curve_to(-s * 0.6, -s * 0.52, s * 0.6, -s * 0.52, s * 1.1, -s * 0.32); c.line_to(s * 1.1, -s * 1.2); c.line_to(-s * 1.1, -s * 1.2)
+    c.close_path(); c.set_source_rgba(*rgb(col)); c.fill(); c.restore()
+    c.move_to(s * 0.2, -s * 0.42); c.curve_to(s * 0.8, -s * 0.48, s * 1.2, -s * 0.36, s * 1.35, -s * 0.22); c.curve_to(s * 0.9, -s * 0.26, s * 0.5, -s * 0.3, s * 0.2, -s * 0.3)
+    c.close_path(); fill_out(c, col, 5)
+    c.arc(0, 0, s, 0, 2 * math.pi); outline(c, 8)
+    lx, ly = look[0] * s * 0.08, look[1] * s * 0.08
+    blink = (t % 3.7) < 0.12
+    for side in (-1, 1):
+        ex, ey = side * s * 0.36 + lx, s * 0.08 + ly
+        if expr == "shock":
+            c.arc(ex, ey, s * 0.22, 0, 2 * math.pi); fill_out(c, WHITE, 5)
+            c.arc(ex, ey, s * 0.07, 0, 2 * math.pi); c.set_source_rgba(*rgb(INK)); c.fill()
+        elif expr in ("grin", "smug") or (expr == "wink" and side == 1) or blink:
+            c.move_to(ex - s * 0.13, ey + s * 0.04); c.curve_to(ex - s * 0.05, ey - s * 0.12, ex + s * 0.05, ey - s * 0.12, ex + s * 0.13, ey + s * 0.04)
+            c.set_line_width(s * 0.07); c.set_line_cap(cairo.LINE_CAP_ROUND); c.set_source_rgba(*rgb(INK)); c.stroke()
+        else:
+            c.save(); c.translate(ex, ey); c.scale(1, 1.4); c.arc(0, 0, s * 0.11, 0, 2 * math.pi); c.restore()
+            c.set_source_rgba(*rgb(INK)); c.fill()
+            c.arc(ex + s * 0.04, ey - s * 0.07, s * 0.04, 0, 2 * math.pi); c.set_source_rgba(1, 1, 1, 1); c.fill()
+        c.save(); c.translate(side * s * 0.62, s * 0.38); c.scale(1, 0.6); c.arc(0, 0, s * 0.14, 0, 2 * math.pi); c.restore()
+        c.set_source_rgba(*rgb("#FF8FB8", 0.9)); c.fill()
+    my = s * 0.48
+    if expr == "shock":
+        c.save(); c.translate(0, my + s * 0.06); c.scale(1, 1.3); c.arc(0, 0, s * 0.11, 0, 2 * math.pi); c.restore(); fill_out(c, INK, 3)
+    elif expr in ("grin", "happy", "wink"):
+        c.move_to(-s * 0.2, my - s * 0.02); c.curve_to(-s * 0.1, my + s * 0.2, s * 0.1, my + s * 0.2, s * 0.2, my - s * 0.02); c.close_path()
+        fill_out(c, PINK, 5)
+    elif expr == "sweat":
+        c.move_to(-s * 0.18, my + s * 0.04)
+        for k in range(1, 5):
+            c.line_to(-s * 0.18 + k * s * 0.09, my + (s * 0.05 if k % 2 else -s * 0.03))
+        c.set_line_width(5); c.set_source_rgba(*rgb(INK)); c.stroke()
+        dy = (t * 120) % (s * 0.6)
+        c.move_to(s * 0.85, -s * 0.2 + dy); c.curve_to(s * 0.75, -s * 0.0 + dy, s * 0.95, -s * 0.0 + dy, s * 0.85, -s * 0.2 + dy)
+        c.arc(s * 0.85, -s * 0.03 + dy, s * 0.08, 0, math.pi); fill_out(c, "#7FD8FF", 3)
+    else:  # smug
+        c.move_to(-s * 0.15, my); c.curve_to(0, my + s * 0.1, s * 0.12, my + s * 0.06, s * 0.22, my - s * 0.06)
+        c.set_line_width(6); c.set_line_cap(cairo.LINE_CAP_ROUND); c.set_source_rgba(*rgb(INK)); c.stroke()
+    c.restore()
+
+
+def toon_terminal(c, cx, cy, w, h, labels, lit=None, pressed=None, dim=None, t=0.0, title="PAY IN:"):
+    x, y = cx - w / 2, cy - h / 2
+    rrect(c, x + 10, y + 14, w, h, 46); c.set_source_rgba(*rgb(INK)); c.fill()
+    rrect(c, x, y, w, h, 46); fill_out(c, "#3B3F8F", 7)
+    sx, sy, sw, sh = x + w * 0.1, y + h * 0.08, w * 0.8, h * 0.5
+    rrect(c, sx, sy, sw, sh, 22); fill_out(c, "#F7F2FF", 5)
+    size = fit_size(c, title, "Anton", sh * 0.15, sw * 0.8)
+    text(c, title, cx, sy + sh * 0.2, size, INK, "Anton")
+    for i, lab in enumerate(labels):
+        by = sy + sh * (0.3 + i * 0.36); bh = sh * 0.3
+        on = lit == i; prs = pressed == i; off = dim == i
+        col = (GREEN if i == 0 else PINK) if (on or prs) else "#DCD6F7"
+        if off:
+            col = "#C9C6D9"
+        k = 0.94 if prs else 1.0
+        c.save(); c.translate(cx, by + bh / 2); c.scale(k, k)
+        rrect(c, -sw * 0.42, -bh / 2, sw * 0.84, bh, bh * 0.3); fill_out(c, col, 5)
+        sz = fit_size(c, lab, "Anton", bh * 0.48, sw * 0.72)
+        text(c, lab, 0, sz * 0.36, sz, INK if not (on or prs) else WHITE, "Anton", alpha=0.45 if off else 1)
+        c.restore()
+    kx, ky, kw, kh = x + w * 0.16, y + h * 0.64, w * 0.68 / 3, h * 0.3 / 3
+    for r in range(3):
+        for k in range(3):
+            col = [RED, YEL, GREEN][k] if r == 2 else "#5A5FB8"
+            rrect(c, kx + k * kw + 8, ky + r * kh + 6, kw - 16, kh - 12, 12); fill_out(c, col, 4)
+
+
+class Toon:
+    def __init__(self, idx, seed=11):
+        rnd = random.Random(seed + idx)
+        self.pal = PALETTES[idx % len(PALETTES)]
+        self.shapes = [(rnd.random() * W, rnd.random() * H, rnd.uniform(14, 34), rnd.choice("sco"), rnd.uniform(0.5, 1.5), rnd.random() * 6)
+                       for _ in range(26)]
+        self.conf = [(rnd.uniform(-1, 1), rnd.uniform(-1.6, -0.6), rnd.choice([YEL, PINK, GREEN, "#14C8D4", "#6C4BFF", WHITE]),
+                      rnd.uniform(10, 22), rnd.uniform(0, 6)) for _ in range(140)]
+        self.coins = [(rnd.uniform(80, W - 80), rnd.uniform(-1600, -100), rnd.uniform(300, 700), rnd.choice("€$£¥")) for _ in range(22)]
+
+    def bg(self, c, t, shake=0.0):
+        a, b = self.pal
+        g = cairo.LinearGradient(0, 0, W, H); g.add_color_stop_rgb(0, *rgb(a)[:3]); g.add_color_stop_rgb(1, *rgb(b)[:3])
+        c.set_source(g); c.paint()
+        c.save(); c.translate(W / 2, 900); c.rotate(t * 0.15)
+        for k in range(18):
+            c.move_to(0, 0); c.arc(0, 0, 2000, k * math.pi / 9, k * math.pi / 9 + math.pi / 18); c.close_path()
+            c.set_source_rgba(1, 1, 1, 0.09); c.fill()
+        c.restore()
+        for gx in range(0, W + 60, 60):
+            for gy in range(0, 420, 60):
+                r = 7 * (1 - gy / 420)
+                if r > 0.5:
+                    c.arc(gx + (gy // 60 % 2) * 30, H - gy, r, 0, 2 * math.pi); c.set_source_rgba(1, 1, 1, 0.16); c.fill()
+        for (x, y, r, kind, sp, ph) in self.shapes:
+            yy = (y - t * 40 * sp) % (H + 100) - 50; xx = x + math.sin(t * sp + ph) * 20
+            c.save(); c.translate(xx, yy); c.rotate(t * sp + ph); c.set_source_rgba(1, 1, 1, 0.22); c.set_line_width(5)
+            if kind == "s":
+                for k in range(5):
+                    a1 = k * 2 * math.pi / 5 - math.pi / 2; a2 = a1 + math.pi / 5
+                    c.line_to(math.cos(a1) * r, math.sin(a1) * r); c.line_to(math.cos(a2) * r * 0.45, math.sin(a2) * r * 0.45)
+                c.close_path(); c.fill()
+            elif kind == "c":
+                c.arc(0, 0, r * 0.6, 0, 2 * math.pi); c.stroke()
+            else:
+                c.move_to(-r * 0.6, 0); c.line_to(r * 0.6, 0); c.move_to(0, -r * 0.6); c.line_to(0, r * 0.6); c.stroke()
+            c.restore()
+        # floor
+        c.save(); c.move_to(0, 1210); c.curve_to(W * 0.3, 1170, W * 0.7, 1170, W, 1210); c.line_to(W, H); c.line_to(0, H); c.close_path()
+        c.set_source_rgba(*rgb(INK, 0.28)); c.fill(); c.restore()
+
+    def confetti(self, c, t0, t):
+        dt = t - t0
+        if dt < 0:
+            return
+        for (vx, vy, col, sz, sp) in self.conf:
+            x = W / 2 + vx * 900 * dt; y = 900 + vy * 1400 * dt + 1500 * dt * dt
+            if y > H + 40:
+                continue
+            c.save(); c.translate(x, y); c.rotate(sp + dt * 8); c.scale(1, abs(math.cos(dt * 9 + sp)))
+            c.rectangle(-sz / 2, -sz / 4, sz, sz / 2); c.set_source_rgba(*rgb(col)); c.fill(); c.restore()
+
+    def coin_rain(self, c, t0, t):
+        dt = t - t0
+        if dt < 0:
+            return
+        for (x, y0, v, sym) in self.coins:
+            y = y0 + v * dt * 2.2
+            if -80 < y < H + 80:
+                c.save(); c.translate(x, y); sx = abs(math.cos(dt * 6 + x)) * 0.8 + 0.2; c.scale(sx, 1)
+                c.arc(0, 0, 44, 0, 2 * math.pi); fill_out(c, YEL, 5)
+                c.arc(0, 0, 32, 0, 2 * math.pi); c.set_source_rgba(*rgb("#E8A600")); c.set_line_width(4); c.stroke()
+                text(c, sym, 0, 16, 44, INK, "Outfit"); c.restore()
+
+    def title(self, c, t, s):
+        p = seg(t, 0.05, 0.4); size = fit_size(c, s.upper(), "Anton", 104, W - 140)
+        toon_text(c, s.upper(), W / 2, 250 - (1 - back_out(p)) * 220, size, YEL, INK, rot=-0.035 + math.sin(t * 2) * 0.01)
+
+    def progress(self, c, idx, n):
+        x0, wseg = 170, (W - 340 - 12 * (n - 1)) / n
+        for i in range(n):
+            rrect(c, x0 + i * (wseg + 12), 92, wseg, 12, 6); c.set_source_rgba(1, 1, 1, 0.95 if i < idx else 0.35); c.fill()
+
+
+# ---------- skits ----------
+def skit_hook(c, t, d, g, tn, foot, cue):
+    intro = g.get("footage_intro", 1.2) if foot else 0.0
+    if t >= intro - 0.25:
+        k = 1 + 0.06 * ease_in_out(seg(t, intro, d - intro))
+        c.save(); c.translate(W / 2, 900); c.scale(k, k); c.translate(-W / 2, -900)
+        tp = back_out(seg(t, intro, 0.6))
+        lit = int((t - intro) / 0.45) % 2 if t > intro + 0.6 else None
+        toon_terminal(c, 720, 830 + (1 - tp) * 1000, 470, 700, g.get("options", ["LOCAL", "HOME"]), lit=lit)
+        mascot(c, 300, 820, 150, t, expr="sweat" if t > intro + 1.4 else "happy", look=(1, 0))
+        bubble(c, g.get("think", "HMM...?"), 250, 520, 60, seg(t, intro + 0.8, 0.35), tail=(1, 1))
+        sticker(c, g.get("sticker", "ONE IS A TRAP!"), W / 2, 1140, 84, RED, rot=-0.05, p=seg(t, intro + 2.4, 0.4))
+        c.restore()
+        cue(intro, "whoosh"); cue(intro + 0.3, "pop"); cue(intro + 0.8, "pop"); cue(intro + 2.4, "buzz")
+    if foot and t < intro + 0.25:
+        fr = foot.frame()
+        off = ease_in_out(seg(t, intro - 0.25, 0.5)) * W * 1.2
+        if fr:
+            c.save(); c.translate(-off, 0); c.set_source_surface(fr, 0, 0); c.paint(); c.restore()
+            sticker(c, "IRL", 140 - off, 400, 64, PINK, rot=-0.1, p=seg(t, 0.15, 0.3))
+
+
+def skit_trap(c, t, d, g, tn, foot, cue):
+    reach = ease_in_out(seg(t, 0.4, 1.4))
+    freeze = t > d * 0.42
+    toon_terminal(c, 760, 840, 420, 640, g.get("options", ["LOCAL", "HOME"]), lit=1 if not freeze else None, pressed=None)
+    mascot(c, 300 + reach * 80, 840, 150, t if not freeze else d * 0.42, expr="grin" if not freeze else "shock",
+           pose="reach" if reach > 0.3 else "idle", look=(1, 0))
+    bubble(c, g.get("happy_line", "OOH, MY CURRENCY!"), 330, 520, 56, seg(t, 0.5, 0.3) * (0 if freeze else 1), tail=(-1, 1))
+    cue(0.5, "pop")
+    if freeze:
+        f = seg(t, d * 0.42, 0.25)
+        c.set_source_rgba(*rgb(RED, 0.35 * (1 - f) + 0.08)); c.paint()
+        toon_text(c, g.get("stamp", "DCC"), W / 2, 640, 230 * (1 + (1 - back_out(f)) * 0.8), WHITE, RED, rot=-0.12)
+        cue(d * 0.42, "record_scratch")
+        lp = seg(t, d * 0.6, 0.35)
+        sticker(c, g.get("note1", "SHOP / ATM SETS THE RATE"), W / 2, 1010, 58, "#6C4BFF", p=lp)
+        sticker(c, g.get("note2", "NOT YOUR BANK"), W / 2 + 120, 1130, 54, YEL, fg=INK, rot=0.05, p=seg(t, d * 0.75, 0.35))
+        cue(d * 0.6, "pop"); cue(d * 0.75, "pop")
+
+
+def skit_receipt(c, t, d, g, tn, foot, cue):
+    mascot(c, 280, 900, 140, t, expr="shock" if t > 1.6 else "happy", look=(1, -1))
+    px, py, pw = 700, 380, 400
+    rrect(c, px - pw / 2, py - 70, pw, 140, 30); fill_out(c, "#3B3F8F", 7)
+    rrect(c, px - pw / 2 + 40, py + 20, pw - 80, 24, 10); fill_out(c, INK, 4)
+    length = 120 + 900 * ease_out(seg(t, 0.3, d * 0.6))
+    c.save(); c.rectangle(0, py + 30, W, H); c.clip()
+    c.move_to(px - 150, py + 32); c.line_to(px + 150, py + 32); c.line_to(px + 150, py + 32 + length)
+    for k in range(12):
+        c.line_to(px + 150 - (k + 0.5) * 25, py + 32 + length + (14 if k % 2 == 0 else 0))
+    c.line_to(px - 150, py + 32 + length); c.close_path(); fill_out(c, WHITE, 6)
+    rows = g.get("lines", ["PRICE", "RATE MARKUP", "EXTRA FEES"])
+    for i, r in enumerate(rows):
+        ry = py + 110 + i * 120
+        if ry < py + 32 + length - 40:
+            col = INK if i == 0 else RED
+            text(c, r, px - 125, ry, 40, col, "Anton", align="l")
+            text(c, "+" if i else "", px + 125, ry, 44, col, "Anton", align="r")
+            c.move_to(px - 125, ry + 30); c.line_to(px + 125, ry + 30); c.set_dash([6, 8]); c.set_line_width(3)
+            c.set_source_rgba(*rgb(INK, 0.3)); c.stroke(); c.set_dash([])
+    c.restore()
+    cue(0.3, "printer")
+    sticker(c, g.get("sticker", "CAN COST MORE"), 380, 1140, 76, RED, p=seg(t, d * 0.62, 0.35)); cue(d * 0.62, "boing")
+    if g.get("source"):
+        sticker(c, g["source"], 270, 560, 36, WHITE, fg=INK, rot=0.04, p=seg(t, 1.0, 0.3))
+
+
+def skit_nope(c, t, d, g, tn, foot, cue):
+    mascot(c, 330, 860, 150, t, expr="smug", pose="nope" if t > d * 0.55 else "idle", cape=True)
+    toon_terminal(c, 800, 900, 340, 520, g.get("options", ["LOCAL", "HOME"]), lit=0, dim=1 if t > d * 0.55 else None)
+    cx, cy = W / 2, 470
+    p = back_out(seg(t, 0.2, 0.5))
+    if p > 0:
+        c.save(); c.translate(cx, cy); c.scale(p, p); c.rotate(0.02)
+        rrect(c, -440 + 10, -150 + 12, 880, 300, 40); c.set_source_rgba(*rgb(INK)); c.fill()
+        rrect(c, -440, -150, 880, 300, 40); fill_out(c, WHITE, 7)
+        for i, ln in enumerate(g.get("checks", ["LOCAL = OFTEN CHEAPEST", "YOU CAN ALWAYS SAY NO"])):
+            yy = -60 + i * 110; q = seg(t, 0.9 + i * 0.9, 0.4)
+            c.arc(-360, yy, 38, 0, 2 * math.pi); fill_out(c, GREEN if q > 0 else "#DCD6F7", 5)
+            if q > 0:
+                draw_check(c, -358, yy + 2, 44, q, WHITE, 10)
+            sz = fit_size(c, ln, "Anton", 58, 660)
+            text(c, ln, -300, yy + sz * 0.36, sz, INK, "Anton", align="l", alpha=0.35 + 0.65 * min(1, q * 3))
+        c.restore()
+    cue(0.2, "whoosh"); cue(0.9, "ding"); cue(1.8, "ding")
+    if g.get("source"):
+        sticker(c, g["source"], W / 2, 660, 34, YEL, fg=INK, rot=-0.02, p=seg(t, 1.2, 0.3))
+    sticker(c, g.get("sticker", "NOPE!"), 330, 1150, 92, PINK, p=seg(t, d * 0.55, 0.35)); cue(d * 0.55, "boing")
+
+
+def skit_win(c, t, d, g, tn, foot, cue):
+    tap = 1.0
+    pressed = 0 if t > tap else None
+    toon_terminal(c, 760, 760, 400, 600, g.get("options", ["LOCAL", "HOME"]), lit=0 if t < tap else None, pressed=pressed, dim=1)
+    dancing = t > tap + 0.2
+    sq = 0.06 * math.sin(t * 12) if dancing else 0
+    mascot(c, 300, 820, 150, t, expr="grin" if dancing else "happy", pose="dance" if dancing else "point", squash=sq)
+    if tap <= t < tap + 0.5:
+        r = 40 + 200 * seg(t, tap, 0.5)
+        c.arc(760, 700, r, 0, 2 * math.pi); c.set_source_rgba(1, 1, 1, 1 - seg(t, tap, 0.5)); c.set_line_width(10); c.stroke()
+    cue(tap, "pop"); cue(tap + 0.15, "chaching")
+    tn.coin_rain(c, tap + 0.2, t)
+    tn.confetti(c, tap + 0.1, t)
+    sticker(c, g.get("sticker", "CHOOSE LOCAL!"), W / 2, 1120, 100, GREEN, p=seg(t, tap + 0.4, 0.35))
+    if g.get("note"):
+        sticker(c, g["note"], W / 2, 470, 34, WHITE, fg=INK, rot=0.02, p=seg(t, 2.2, 0.3))
+    sticker(c, g.get("save", "SAVE FOR YOUR NEXT TRIP"), W / 2, 1270, 50, YEL, fg=INK, rot=0.03, p=seg(t, d - 2.8, 0.35))
+    cue(d - 2.8, "ding")
+
+
+SKITS = {"skit_hook": skit_hook, "skit_trap": skit_trap, "skit_receipt": skit_receipt, "skit_nope": skit_nope, "skit_win": skit_win}
+
+
+def render_scene(scene, idx, n, dur, out, footage=None):
+    g = scene["graphic"]
+    tn = Toon(idx)
+    foot = Footage(footage, W, H, dur, g.get("footage_start", 0.0)) if footage else None
+    frames = int(round(dur * FPS))
+    enc = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "bgra", "-s", f"{W}x{H}",
+                            "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "17",
+                            "-pix_fmt", "yuv420p", str(out)], stdin=subprocess.PIPE)
+    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); c = cairo.Context(surf)
+    cues = {}
+
+    def cue(at, name):
+        if 0 <= at < dur:
+            cues[(round(at, 2), name)] = True
+    fn = SKITS[g["type"]]
+    for f in range(frames):
+        t = f / FPS
+        c.save(); tn.bg(c, t + idx * 5)
+        fn(c, t, dur, g, tn, foot, cue)
+        tn.progress(c, idx + 1, n); tn.title(c, t, scene["on_screen"])
+        fade = min(seg(t, 0, 0.12), 1 - seg(t, dur - 0.08, 0.08))
+        if fade < 1:
+            c.set_source_rgba(1, 1, 1, 1 - fade); c.paint()
+        c.restore(); surf.flush()
+        enc.stdin.write(bytes(surf.get_data()))
+    enc.stdin.close(); enc.wait()
+    if foot:
+        foot.close()
+    if enc.returncode:
+        raise RuntimeError(f"ffmpeg encode failed for scene {idx + 1}")
+    return sorted(cues)

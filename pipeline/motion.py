@@ -72,6 +72,7 @@ def text(c, s, x, y, size, color=SAND, face="Anton", align="c", alpha=1.0, bold=
             c.move_to(x0, y); c.show_text(ch); x0 += c.text_extents(ch).x_advance + spacing
     else:
         c.move_to(x0, y); c.show_text(s)
+    c.new_path()
     return width
 
 

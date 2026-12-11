@@ -34,7 +34,7 @@ def probe_duration(path):
 
 
 # ---------- narration ----------
-def tts_scene(text, voice, wav, log):
+def tts_scene(text, voice, wav, log, speed=1.0):
     """Kokoro (Apache-2.0). Fallback: espeak-ng. Last resort (local only): silent placeholder."""
     try:
         from kokoro import KPipeline  # type: ignore
@@ -42,7 +42,7 @@ def tts_scene(text, voice, wav, log):
         global _KP
         if "_KP" not in globals():
             _KP = KPipeline(lang_code=voice[0])
-        parts = [a for _, _, a in _KP(text, voice=voice, speed=1.0)]
+        parts = [a for _, _, a in _KP(text, voice=voice, speed=speed)]
         audio = np.concatenate([p.numpy() if hasattr(p, "numpy") else p for p in parts])
         sf.write(wav, audio, 24000)
         log["tts_engine"] = "kokoro-82m:" + voice
@@ -180,7 +180,7 @@ def ts(t):
     return f"{h}:{m:02d}:{t % 60:05.2f}"
 
 
-def build_ass(scenes, path):
+def build_ass(scenes, path, toon_style=False):
     head = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {W}
@@ -189,7 +189,7 @@ WrapStyle: 0
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Sub,Anton,100,{ass_color(SAND)},{ass_color(GOLD)},{ass_color(NAVY)},{ass_color('#000000',128)},0,0,0,0,100,100,1,0,1,7,0,2,90,90,600,1
+Style: Sub,Anton,{96 if toon_style else 100},{ass_color('#FFFFFF' if toon_style else SAND)},{ass_color(GOLD)},{ass_color('#22184F' if toon_style else NAVY)},{ass_color('#000000',128)},0,0,0,0,100,100,1,0,1,{9 if toon_style else 7},0,2,90,90,{540 if toon_style else 600},1
 Style: Head,Anton,92,{ass_color(NAVY)},{ass_color(NAVY)},{ass_color(GOLD)},{ass_color(GOLD)},0,0,0,0,100,100,1,0,3,22,0,8,80,80,300,1
 
 [Events]
@@ -262,10 +262,10 @@ def main():
     for d in (work, cache):
         d.mkdir(parents=True, exist_ok=True)
     log = {"video_id": job["video_id"], "version": job["version"], "started": datetime.datetime.now(datetime.timezone.utc).isoformat(), "scenes": []}
-    used, t, scenes = set(), 0.0, []
+    used, t, scenes, cues = set(), 0.0, [], []
     for s in job["scenes"]:
         wav = work / f"s{s['id']}.wav"
-        tts_scene(s["narration"], job.get("voice", "af_heart"), wav, log)
+        tts_scene(s["narration"], job.get("voice", "af_heart"), wav, log, job.get("voice_speed", 1.0))
         speech = probe_duration(wav)
         dur = speech + GAP
         g = s.get("graphic")
@@ -273,7 +273,11 @@ def main():
         if not g or g.get("footage"):
             src, rights = pixabay_pick(s.get("footage_queries") or s["footage_query"], dur, used, cache, log)
         clip = work / f"s{s['id']}.mp4"
-        if g:
+        if g and g["type"].startswith("skit_"):
+            import toon
+            for at, name in toon.render_scene(s, len(scenes), len(job["scenes"]), dur, clip, footage=src):
+                cues.append((t + at, name))
+        elif g:
             import motion
             motion.render_scene(s, len(scenes), len(job["scenes"]), dur, clip, footage=src)
         else:
@@ -298,12 +302,23 @@ def main():
     parts.append(sil)
     alst.write_text("".join(f"file '{p.resolve()}'\n" for p in parts))
     run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", alst, "-c:a", "pcm_s16le", work / "voice.wav"])
-    build_ass(scenes, work / "subs.ass")
+    toon_style = job.get("style") == "toon"
+    build_ass(scenes, work / "subs.ass", toon_style)
     final = out / f"{vid}.mp4"
-    run(["ffmpeg", "-y", "-v", "error", "-i", work / "video.mp4", "-i", work / "voice.wav",
-         "-vf", f"ass={work / 'subs.ass'}:fontsdir={FONTS}",
-         "-af", "loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000",
-         "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
+    total = t + END_CARD
+    bed = work / "bed.wav"
+    if toon_style:
+        import audio_fx
+        audio_fx.build(total, cues, bed, music=job.get("music", True))
+        log["audio_bed"] = {"music": "original ukulele loop synthesised in code", "sfx_cues": len(cues)}
+    else:
+        run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", f"anullsrc=r={SR}:cl=stereo", "-t", f"{total:.3f}", bed])
+    fc = (f"[0:v]ass={work / 'subs.ass'}:fontsdir={FONTS}[vo];"
+          f"[1:a]aresample={SR}[va];[2:a]aresample={SR},volume={job.get('bed_volume', 0.3)}[ba];"
+          f"[va][ba]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,aresample={SR}[ao]")
+    run(["ffmpeg", "-y", "-v", "error", "-i", work / "video.mp4", "-i", work / "voice.wav", "-i", bed,
+         "-filter_complex", fc,
+         "-map", "[vo]", "-map", "[ao]", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
          "-r", str(FPS), "-c:a", "aac", "-b:a", "192k", "-ar", str(SR), "-ac", "2", "-movflags", "+faststart", "-shortest", final])
     report = qc(final, job, log)
     sha = hashlib.sha256(final.read_bytes()).hexdigest()

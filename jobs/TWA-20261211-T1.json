@@ -1,6 +1,6 @@
 {
   "video_id": "TWA-20261211-T1",
-  "version": 2,
+  "version": 3,
   "status": "SCRIPT_READY",
   "pillar": "International Payment Tips",
   "traveler_category": [
@@ -50,8 +50,8 @@
   "scenes": [
     {
       "id": 1,
-      "narration": "Paying by card abroad? The machine asks: your home currency, or the local one. Pick wrong and you can pay more.",
-      "on_screen": "HOME or LOCAL currency?",
+      "narration": "Paying by card abroad? The machine asks a trick question: your home currency, or the local one? One of them can cost you more.",
+      "on_screen": "Trick question!",
       "footage_query": "card payment terminal",
       "fallback_color": "#142D3B",
       "footage_queries": [
@@ -61,20 +61,21 @@
         "paying card"
       ],
       "graphic": {
-        "type": "terminal_choice",
-        "prompt": "PAY IN:",
+        "type": "skit_hook",
         "options": [
-          "LOCAL CURRENCY",
-          "YOUR HOME CURRENCY"
+          "LOCAL",
+          "HOME"
         ],
+        "think": "HMM...?",
+        "sticker": "ONE CAN COST MORE!",
         "footage": true,
-        "footage_intro": 1.4
+        "footage_intro": 1.2
       }
     },
     {
       "id": 2,
-      "narration": "Choosing your home currency is called dynamic currency conversion. The shop or A T M sets the exchange rate.",
-      "on_screen": "Dynamic currency conversion",
+      "narration": "Home currency feels safe, right? Nope! That's called dynamic currency conversion, and the shop or A T M sets the exchange rate, not your bank.",
+      "on_screen": "The trap",
       "footage_query": "credit card shopping",
       "fallback_color": "#297D87",
       "footage_queries": [
@@ -84,33 +85,21 @@
         "cashier payment"
       ],
       "graphic": {
-        "type": "flow",
-        "highlight": 2,
-        "nodes": [
-          {
-            "icon": "card",
-            "label": "You pay by card abroad"
-          },
-          {
-            "icon": "terminal",
-            "label": "Machine offers your currency"
-          },
-          {
-            "icon": "percent",
-            "label": "Shop or ATM sets the rate",
-            "tag": "DCC"
-          },
-          {
-            "icon": "home",
-            "label": "You pay in home currency"
-          }
-        ]
+        "type": "skit_trap",
+        "options": [
+          "LOCAL",
+          "HOME"
+        ],
+        "happy_line": "OOH, MY CURRENCY!",
+        "stamp": "DCC",
+        "note1": "SHOP / ATM SETS THE RATE",
+        "note2": "NOT YOUR BANK"
       }
     },
     {
       "id": 3,
-      "narration": "Visa says that option includes the exchange rate and extra fees, so it can cost more.",
-      "on_screen": "Rate + extra fees",
+      "narration": "Visa says that option includes the exchange rate and extra fees. Translation: it can cost you more.",
+      "on_screen": "Plot twist",
       "footage_query": "atm cash withdrawal",
       "fallback_color": "#142D3B",
       "footage_queries": [
@@ -120,54 +109,20 @@
         "bank cash money"
       ],
       "graphic": {
-        "type": "cost_bars",
-        "note": "Illustrative only. Not real rates.",
-        "rows": [
-          {
-            "label": "PAY IN LOCAL",
-            "segments": [
-              {
-                "label": "Price",
-                "share": 0.52,
-                "color": "#297D87"
-              },
-              {
-                "label": "Bank fee?",
-                "share": 0.17,
-                "color": "#8a99a1",
-                "hatch": true
-              }
-            ]
-          },
-          {
-            "label": "PAY IN HOME (DCC)",
-            "segments": [
-              {
-                "label": "Price",
-                "share": 0.52,
-                "color": "#297D87"
-              },
-              {
-                "label": "Markup",
-                "share": 0.2,
-                "color": "#E0705A"
-              },
-              {
-                "label": "Fees",
-                "share": 0.15,
-                "color": "#b5503f",
-                "hatch": true
-              }
-            ],
-            "callout": "CAN COST MORE"
-          }
-        ]
+        "type": "skit_receipt",
+        "lines": [
+          "PRICE",
+          "RATE MARKUP",
+          "EXTRA FEES"
+        ],
+        "sticker": "CAN COST MORE",
+        "source": "SOURCE: VISA"
       }
     },
     {
       "id": 4,
-      "narration": "E U consumer guidance agrees: paying in local currency is often the cheapest choice, and you always have the right to say no.",
-      "on_screen": "Local = often cheapest",
+      "narration": "E U consumer guidance agrees: paying in local currency is often the cheapest choice. And you can always say no.",
+      "on_screen": "Say NOPE",
       "footage_query": "contactless payment shop",
       "fallback_color": "#297D87",
       "footage_queries": [
@@ -177,20 +132,23 @@
         "money currency"
       ],
       "graphic": {
-        "type": "verdict",
-        "quote": [
-          "Paying in local currency",
-          "is often the cheapest",
-          "choice."
+        "type": "skit_nope",
+        "options": [
+          "LOCAL",
+          "HOME"
         ],
-        "source": "Summary of EU consumer guidance (Your Europe)",
-        "stamp": "YOU CAN SAY NO"
+        "checks": [
+          "LOCAL = OFTEN CHEAPEST",
+          "YOU CAN ALWAYS SAY NO"
+        ],
+        "source": "SOURCE: EU CONSUMER GUIDANCE",
+        "sticker": "NOPE!"
       }
     },
     {
       "id": 5,
-      "narration": "Your own bank may still add a foreign fee. But you skip the extra conversion markup. Choose local. Save this for your next trip.",
-      "on_screen": "Choose LOCAL",
+      "narration": "Your bank may still add a foreign fee, but you skip the extra markup. So tap local, and save this for your next trip!",
+      "on_screen": "Tap LOCAL",
       "footage_query": "travel tourist city walking",
       "fallback_color": "#142D3B",
       "footage_queries": [
@@ -200,10 +158,14 @@
         "travel city"
       ],
       "graphic": {
-        "type": "cta",
-        "stamp": "TAP LOCAL",
-        "save": "SAVE FOR YOUR TRIP",
-        "footage": true
+        "type": "skit_win",
+        "options": [
+          "LOCAL",
+          "HOME"
+        ],
+        "sticker": "CHOOSE LOCAL!",
+        "note": "YOUR BANK MAY STILL CHARGE A FOREIGN FEE",
+        "save": "SAVE FOR YOUR NEXT TRIP"
       }
     }
   ],
@@ -215,6 +177,9 @@
       "Narration is AI-generated (synthetic voice). Footage is real stock footage, not generated."
     ]
   },
-  "style": "graphics_first",
-  "disclosure": "Narration is AI-generated (synthetic voice). Graphics are animated illustrations; comparison bars are illustrative, not real rates. Short real stock footage clips are from Pixabay."
+  "style": "toon",
+  "disclosure": "Narration is AI-generated (synthetic voice). Animated cartoon illustrations; the receipt is illustrative, not a real bill. Music and sound effects are original, generated in code. One short real clip from Pixabay.",
+  "voice_speed": 1.08,
+  "music": true,
+  "bed_volume": 0.3
 }
