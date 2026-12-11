@@ -57,37 +57,67 @@ def tts_scene(text, voice, wav, log):
 
 
 # ---------- footage ----------
-def pixabay_pick(query, need_s, used, cache, log):
+BANNED_TAGS = {"text", "text overlay", "typography", "disease", "dementia", "alzheimer's disease", "depression",
+               "anxiety", "mental health", "programming", "source code", "coding", "terminal", "error", "death",
+               "funeral", "war", "weapon", "blood", "accident", "protest", "politics", "religion", "nude", "bikini",
+               "logo", "brand", "advertisement", "animation", "cartoon", "3d", "render", "abstract"}
+
+
+def _relevance(query, tags):
+    words = {w for w in re.findall(r"[a-z]+", query.lower()) if len(w) > 2}
+    tagset = {t.strip().lower() for t in tags.split(",")}
+    tagwords = set(re.findall(r"[a-z]+", " ".join(tagset)))
+    if tagset & BANNED_TAGS:
+        return -1
+    return sum(1 for w in words if w in tagwords or w.rstrip("s") in tagwords)
+
+
+def pixabay_pick(queries, need_s, used, cache, log):
+    """Search each query in order; keep only hits whose tags share words with the query
+    and carry no banned tag. Pinned 'pixabay:ID' entries are fetched by id."""
     key = os.environ.get("PIXABAY_API_KEY")
     if not key:
         log.setdefault("warnings", []).append("PIXABAY_API_KEY not set: using brand colour background")
         return None, None
-    url = "https://pixabay.com/api/videos/?" + urllib.parse.urlencode(
-        {"key": key, "q": query, "safesearch": "true", "per_page": 20, "video_type": "film", "order": "popular"})
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) tripwise-atlas-render/1.0",
-                                               "Accept": "application/json"})
-    try:
-        with urllib.request.urlopen(req, timeout=30) as r:
-            data = json.load(r)
-    except urllib.error.HTTPError as e:
-        body = e.read(300).decode("utf-8", "replace")
-        print(f"Pixabay API HTTP {e.code}: {body}", file=sys.stderr)
-        raise
-    best = None
-    for hit in data.get("hits", []):
-        if hit["id"] in used or hit.get("duration", 0) < min(need_s, 8):
-            continue
-        for size in ("large", "medium"):
-            v = hit["videos"].get(size) or {}
-            if v.get("url") and v.get("height", 0) >= 720:
-                score = (v["height"] >= 1080) * 2 + (v["height"] > v["width"]) * 3 + min(hit.get("duration", 0), 30) / 30
-                if not best or score > best[0]:
-                    best = (score, hit, v)
-                break
+    if isinstance(queries, str):
+        queries = [queries]
+    best, considered = None, []
+    for query in queries:
+        params = {"key": key, "safesearch": "true", "per_page": 50, "video_type": "film", "order": "popular"}
+        pinned = query.startswith("pixabay:")
+        if pinned:
+            params["id"] = query.split(":", 1)[1]
+        else:
+            params["q"] = query
+        url = "https://pixabay.com/api/videos/?" + urllib.parse.urlencode(params)
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) tripwise-atlas-render/1.0",
+                                                   "Accept": "application/json"})
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                data = json.load(r)
+        except urllib.error.HTTPError as e:
+            body = e.read(300).decode("utf-8", "replace")
+            print(f"Pixabay API HTTP {e.code}: {body}", file=sys.stderr)
+            raise
+        for hit in data.get("hits", []):
+            rel = 99 if pinned else _relevance(query, hit.get("tags", ""))
+            considered.append({"id": hit["id"], "query": query, "rel": rel, "tags": hit.get("tags", "")[:120]})
+            if hit["id"] in used or rel < 1 or hit.get("duration", 0) < min(need_s, 6):
+                continue
+            for size in ("large", "medium"):
+                v = hit["videos"].get(size) or {}
+                if v.get("url") and v.get("height", 0) >= 720:
+                    score = rel * 4 + (v["height"] >= 1080) + (v["height"] > v["width"]) * 3 + min(hit.get("duration", 0), 30) / 30
+                    if not best or score > best[0]:
+                        best = (score, hit, v, query)
+                    break
+        if best:
+            break
+    log.setdefault("footage_candidates", []).append(considered[:15])
     if not best:
-        log.setdefault("warnings", []).append(f"no Pixabay result for '{query}'")
+        log.setdefault("warnings", []).append(f"no relevant Pixabay result for {queries}")
         return None, None
-    _, hit, v = best
+    _, hit, v, query = best
     used.add(hit["id"])
     dest = cache / f"pixabay_{hit['id']}.mp4"
     if not dest.exists():
@@ -235,7 +265,7 @@ def main():
         tts_scene(s["narration"], job.get("voice", "af_heart"), wav, log)
         speech = probe_duration(wav)
         dur = speech + GAP
-        src, rights = pixabay_pick(s["footage_query"], dur, used, cache, log)
+        src, rights = pixabay_pick(s.get("footage_queries") or s["footage_query"], dur, used, cache, log)
         clip = work / f"s{s['id']}.mp4"
         scene_clip(src, s.get("fallback_color", NAVY), dur, clip)
         scenes.append({**s, "start": t, "dur": dur, "speech": speech, "wav": wav, "clip": clip})
