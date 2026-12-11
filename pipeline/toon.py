@@ -173,7 +173,7 @@ class Toon:
         c.save(); c.translate(W / 2, 900); c.rotate(t * 0.15)
         for k in range(18):
             c.move_to(0, 0); c.arc(0, 0, 2000, k * math.pi / 9, k * math.pi / 9 + math.pi / 18); c.close_path()
-            c.set_source_rgba(1, 1, 1, 0.09); c.fill()
+            c.set_source_rgba(1, 1, 1, 0.06); c.fill()
         c.restore()
         for gx in range(0, W + 60, 60):
             for gy in range(0, 420, 60):
@@ -193,9 +193,67 @@ class Toon:
             else:
                 c.move_to(-r * 0.6, 0); c.line_to(r * 0.6, 0); c.move_to(0, -r * 0.6); c.line_to(0, r * 0.6); c.stroke()
             c.restore()
-        # floor
-        c.save(); c.move_to(0, 1210); c.curve_to(W * 0.3, 1170, W * 0.7, 1170, W, 1210); c.line_to(W, H); c.line_to(0, H); c.close_path()
-        c.set_source_rgba(*rgb(INK, 0.28)); c.fill(); c.restore()
+        self.shop(c, t)
+
+    def shop(self, c, t):
+        # window with skyline, clouds and a plane
+        wx, wy, ww, wh = 70, 360, 330, 300
+        rrect(c, wx, wy, ww, wh, 26); c.set_source_rgba(*rgb("#BFEFFF", 0.9)); c.fill()
+        c.save(); rrect(c, wx, wy, ww, wh, 26); c.clip()
+        for k in range(3):
+            cx_ = wx + ((t * 25 + k * 140) % (ww + 160)) - 80
+            for dx, r in ((0, 26), (26, 34), (56, 24)):
+                c.arc(cx_ + dx, wy + 60 + k * 50, r * 0.8, 0, 2 * math.pi); c.set_source_rgba(1, 1, 1, 0.95); c.fill()
+        for k, (bw, bh, col) in enumerate([(60, 120, "#7C6CF0"), (44, 170, "#9C8CFF"), (70, 100, "#6C4BFF"), (50, 150, "#8E7DFF"), (66, 90, "#5B3FE0")]):
+            bx = wx + 10 + k * 66
+            c.rectangle(bx, wy + wh - bh, bw, bh); c.set_source_rgba(*rgb(col)); c.fill()
+            for wy2 in range(int(wy + wh - bh + 14), int(wy + wh - 10), 26):
+                for wx2 in range(int(bx + 8), int(bx + bw - 10), 16):
+                    c.rectangle(wx2, wy2, 8, 12); c.set_source_rgba(*rgb(YEL, 0.85 if (wx2 + wy2) % 3 else 0.3)); c.fill()
+        px = wx + ((t * 90) % (ww + 200)) - 100; py = wy + 120 + math.sin(t * 2) * 8
+        c.move_to(px, py); c.line_to(px - 46, py - 6); c.line_to(px - 46, py + 6); c.close_path(); c.set_source_rgba(1, 1, 1, 1); c.fill()
+        c.move_to(px - 20, py); c.line_to(px - 34, py - 22); c.line_to(px - 28, py); c.close_path(); c.fill()
+        c.restore()
+        rrect(c, wx, wy, ww, wh, 26); outline(c, 8)
+        c.move_to(wx + ww / 2, wy); c.line_to(wx + ww / 2, wy + wh); c.move_to(wx, wy + wh / 2); c.line_to(wx + ww, wy + wh / 2)
+        c.set_source_rgba(*rgb(INK, 0.5)); c.set_line_width(6); c.stroke()
+        # shelves with colourful goods on the right
+        for row, sy in enumerate((420, 600)):
+            c.rectangle(560, sy, 460, 16); fill_out(c, "#FFB86B", 5)
+            x = 580
+            for k in range(6):
+                bw = 46 + ((k * 37 + row * 13) % 30); bh = 70 + ((k * 23 + row * 7) % 60)
+                col = [PINK, YEL, GREEN, "#14C8D4", "#C08BFF", "#FF8A5C"][(k + row * 2) % 6]
+                if x + bw > 1000:
+                    break
+                rrect(c, x, sy - bh, bw, bh, 8); fill_out(c, col, 4)
+                c.rectangle(x + 6, sy - bh * 0.6, bw - 12, bh * 0.18); c.set_source_rgba(1, 1, 1, 0.75); c.fill()
+                x += bw + 12
+        # hanging lamps
+        for lx in (300, 780):
+            sw = math.sin(t * 1.6 + lx) * 0.06
+            c.save(); c.translate(lx, 0); c.rotate(sw)
+            c.move_to(0, 0); c.line_to(0, 330); c.set_source_rgba(*rgb(INK)); c.set_line_width(4); c.stroke()
+            c.move_to(-50, 380); c.curve_to(-50, 320, 50, 320, 50, 380); c.close_path(); fill_out(c, YEL, 5)
+            g = cairo.RadialGradient(0, 390, 5, 0, 390, 220); g.add_color_stop_rgba(0, 1, 1, 0.8, 0.35); g.add_color_stop_rgba(1, 1, 1, 0.8, 0)
+            c.arc(0, 390, 220, 0, 2 * math.pi); c.set_source(g); c.fill(); c.restore()
+    def counter(self, c):
+        c.rectangle(0, 1095, W, 40); fill_out(c, "#FFD9A8", 7)
+        c.rectangle(-10, 1135, W + 20, 200); fill_out(c, "#FF9F5A", 7)
+        for k in range(8):
+            c.rectangle(k * 140 + 20, 1160, 90, 150); c.set_source_rgba(1, 1, 1, 0.16); c.fill()
+        # floor dots
+        c.rectangle(0, 1335, W, H - 1335); c.set_source_rgba(*rgb(INK, 0.35)); c.fill()
+
+
+    def fireworks(self, c, t0, t, x, y, col):
+        dt = t - t0
+        if dt < 0 or dt > 1.4:
+            return
+        for k in range(16):
+            a = k * math.pi / 8; r = 260 * ease_out(clamp(dt / 0.9))
+            c.arc(x + math.cos(a) * r, y + math.sin(a) * r + 80 * dt * dt, 10 * (1 - dt / 1.4) + 2, 0, 2 * math.pi)
+            c.set_source_rgba(*rgb(col, 1 - dt / 1.4)); c.fill()
 
     def confetti(self, c, t0, t):
         dt = t - t0
@@ -232,24 +290,36 @@ class Toon:
 
 # ---------- skits ----------
 def skit_hook(c, t, d, g, tn, foot, cue):
-    intro = g.get("footage_intro", 1.2) if foot else 0.0
-    if t >= intro - 0.25:
-        k = 1 + 0.06 * ease_in_out(seg(t, intro, d - intro))
-        c.save(); c.translate(W / 2, 900); c.scale(k, k); c.translate(-W / 2, -900)
-        tp = back_out(seg(t, intro, 0.6))
-        lit = int((t - intro) / 0.45) % 2 if t > intro + 0.6 else None
-        toon_terminal(c, 720, 830 + (1 - tp) * 1000, 470, 700, g.get("options", ["LOCAL", "HOME"]), lit=lit)
-        mascot(c, 300, 820, 150, t, expr="sweat" if t > intro + 1.4 else "happy", look=(1, 0))
-        bubble(c, g.get("think", "HMM...?"), 250, 520, 60, seg(t, intro + 0.8, 0.35), tail=(1, 1))
-        sticker(c, g.get("sticker", "ONE IS A TRAP!"), W / 2, 1140, 84, RED, rot=-0.05, p=seg(t, intro + 2.4, 0.4))
-        c.restore()
-        cue(intro, "whoosh"); cue(intro + 0.3, "pop"); cue(intro + 0.8, "pop"); cue(intro + 2.4, "buzz")
-    if foot and t < intro + 0.25:
-        fr = foot.frame()
-        off = ease_in_out(seg(t, intro - 0.25, 0.5)) * W * 1.2
-        if fr:
-            c.save(); c.translate(-off, 0); c.set_source_surface(fr, 0, 0); c.paint(); c.restore()
-            sticker(c, "IRL", 140 - off, 400, 64, PINK, rot=-0.1, p=seg(t, 0.15, 0.3))
+    k = 1 + 0.05 * ease_in_out(seg(t, 1.2, d - 1.2))
+    c.save(); c.translate(W / 2, 900); c.scale(k, k); c.translate(-W / 2, -900)
+    tp = back_out(seg(t, 0.9, 0.6))
+    lit = int((t - 1.5) / 0.45) % 2 if t > 1.5 else None
+    toon_terminal(c, 740 + (1 - tp) * 760, 820, 440, 640, g.get("options", ["LOCAL", "HOME"]), lit=lit)
+    walk = ease_out(seg(t, 0.0, 1.0)); mx = -220 + walk * 520
+    hop = abs(math.sin(t * 12)) * 26 * (1 - walk)
+    # suitcase rolling behind
+    sx = mx - 210
+    rrect(c, sx - 70, 900 - hop * 0.3, 140, 170, 22); fill_out(c, PINK, 6)
+    rrect(c, sx - 30, 870 - hop * 0.3, 60, 36, 12); outline(c, 6)
+    for dx in (-40, 40):
+        c.arc(sx + dx, 1080 - hop * 0.3, 14, 0, 2 * math.pi); fill_out(c, INK, 3)
+    for k_, (sx2, col) in enumerate([(-30, YEL), (30, "#14C8D4")]):
+        c.arc(sx + sx2, 960 - hop * 0.3, 20, 0, 2 * math.pi); c.set_source_rgba(*rgb(col)); c.fill()
+    if walk < 1:
+        for k_ in range(3):
+            pr = (t * 3 + k_ * 0.33) % 1
+            c.arc(mx - 140 - pr * 60, 1090 - pr * 30, 18 * (1 - pr), 0, 2 * math.pi); c.set_source_rgba(1, 1, 1, 0.7 * (1 - pr)); c.fill()
+    mascot(c, mx, 820 - hop, 150, t, expr="sweat" if t > 2.2 else "happy", look=(1, 0), pose="idle")
+    tn.counter(c)
+    # orbiting question marks
+    if t > 1.8:
+        for k_ in range(3):
+            a_ = t * 2 + k_ * 2.1
+            toon_text(c, "?", mx + math.cos(a_) * 200, 560 + math.sin(a_) * 60, 70, YEL, INK)
+    bubble(c, g.get("think", "HMM...?"), 270, 500, 60, seg(t, 1.6, 0.35), tail=(1, 1))
+    sticker(c, g.get("sticker", "ONE IS A TRAP!"), W / 2, 1200, 84, RED, rot=-0.05, p=seg(t, 3.2, 0.4))
+    c.restore()
+    cue(0.05, "whoosh"); cue(0.9, "pop"); cue(1.6, "pop"); cue(3.2, "buzz")
 
 
 def skit_trap(c, t, d, g, tn, foot, cue):
@@ -258,12 +328,28 @@ def skit_trap(c, t, d, g, tn, foot, cue):
     toon_terminal(c, 760, 840, 420, 640, g.get("options", ["LOCAL", "HOME"]), lit=1 if not freeze else None, pressed=None)
     mascot(c, 300 + reach * 80, 840, 150, t if not freeze else d * 0.42, expr="grin" if not freeze else "shock",
            pose="reach" if reach > 0.3 else "idle", look=(1, 0))
+    tn.counter(c)
     bubble(c, g.get("happy_line", "OOH, MY CURRENCY!"), 330, 520, 56, seg(t, 0.5, 0.3) * (0 if freeze else 1), tail=(-1, 1))
     cue(0.5, "pop")
     if freeze:
         f = seg(t, d * 0.42, 0.25)
         c.set_source_rgba(*rgb(RED, 0.35 * (1 - f) + 0.08)); c.paint()
-        toon_text(c, g.get("stamp", "DCC"), W / 2, 640, 230 * (1 + (1 - back_out(f)) * 0.8), WHITE, RED, rot=-0.12)
+        # rate gauge swinging into the red
+        gx, gy, gr = 300, 560, 150
+        gp = back_out(seg(t, d * 0.45, 0.4))
+        if gp > 0:
+            c.save(); c.translate(gx, gy); c.scale(gp, gp)
+            c.arc(0, 0, gr + 18, math.pi, 2 * math.pi); c.close_path(); fill_out(c, WHITE, 7)
+            for k_, col in enumerate([GREEN, YEL, RED]):
+                c.arc(0, 0, gr, math.pi + k_ * math.pi / 3, math.pi + (k_ + 1) * math.pi / 3); c.arc_negative(0, 0, gr - 34, math.pi + (k_ + 1) * math.pi / 3, math.pi + k_ * math.pi / 3)
+                c.close_path(); c.set_source_rgba(*rgb(col)); c.fill()
+            ang = math.pi + math.pi * (0.15 + 0.78 * ease_out(seg(t, d * 0.5, 0.8))) + math.sin(t * 30) * 0.03 * seg(t, d * 0.5, 0.8)
+            c.move_to(0, 0); c.line_to(math.cos(ang) * (gr - 20), math.sin(ang) * (gr - 20)); c.set_line_width(12); c.set_line_cap(cairo.LINE_CAP_ROUND)
+            c.set_source_rgba(*rgb(INK)); c.stroke()
+            c.arc(0, 0, 18, 0, 2 * math.pi); fill_out(c, YEL, 5)
+            text(c, g.get("gauge", "SHOP'S RATE"), 0, 50, 40, INK, "Anton")
+            c.restore()
+        toon_text(c, g.get("stamp", "DCC"), 760, 470, 200 * (1 + (1 - back_out(f)) * 0.8), WHITE, RED, rot=-0.12)
         cue(d * 0.42, "record_scratch")
         lp = seg(t, d * 0.6, 0.35)
         sticker(c, g.get("note1", "SHOP / ATM SETS THE RATE"), W / 2, 1010, 58, "#6C4BFF", p=lp)
@@ -277,7 +363,7 @@ def skit_receipt(c, t, d, g, tn, foot, cue):
     rrect(c, px - pw / 2, py - 70, pw, 140, 30); fill_out(c, "#3B3F8F", 7)
     rrect(c, px - pw / 2 + 40, py + 20, pw - 80, 24, 10); fill_out(c, INK, 4)
     length = 120 + 900 * ease_out(seg(t, 0.3, d * 0.6))
-    c.save(); c.rectangle(0, py + 30, W, H); c.clip()
+    c.save(); c.rectangle(0, py + 30, W, 1095 - py - 30); c.clip()
     c.move_to(px - 150, py + 32); c.line_to(px + 150, py + 32); c.line_to(px + 150, py + 32 + length)
     for k in range(12):
         c.line_to(px + 150 - (k + 0.5) * 25, py + 32 + length + (14 if k % 2 == 0 else 0))
@@ -292,6 +378,24 @@ def skit_receipt(c, t, d, g, tn, foot, cue):
             c.move_to(px - 125, ry + 30); c.line_to(px + 125, ry + 30); c.set_dash([6, 8]); c.set_line_width(3)
             c.set_source_rgba(*rgb(INK, 0.3)); c.stroke(); c.set_dash([])
     c.restore()
+    tn.counter(c)
+    for k_ in range(6):
+        st_ = 1.4 + k_ * 0.45; dt = t - st_
+        if dt < 0:
+            continue
+        bx = 300 + dt * 260 + k_ * 20; by = 1000 - dt * 420 + math.sin(dt * 5 + k_) * 30
+        if by < -100:
+            continue
+        flap = math.sin(t * 18 + k_) * 0.6
+        c.save(); c.translate(bx, by); c.rotate(-0.25 + math.sin(dt * 3) * 0.15)
+        for side in (-1, 1):
+            c.save(); c.translate(side * 30, -26); c.scale(side, 1); c.rotate(-flap)
+            c.move_to(0, 0); c.curve_to(30, -50, 80, -40, 90, -10); c.curve_to(60, -16, 30, 0, 0, 0); fill_out(c, WHITE, 4); c.restore()
+        rrect(c, -60, -32, 120, 64, 8); fill_out(c, "#7CD992", 5)
+        c.arc(0, 0, 18, 0, 2 * math.pi); outline(c, 4)
+        c.restore()
+        if k_ == 0:
+            cue(st_, "whoosh")
     cue(0.3, "printer")
     sticker(c, g.get("sticker", "CAN COST MORE"), 380, 1140, 76, RED, p=seg(t, d * 0.62, 0.35)); cue(d * 0.62, "boing")
     if g.get("source"):
@@ -299,8 +403,18 @@ def skit_receipt(c, t, d, g, tn, foot, cue):
 
 
 def skit_nope(c, t, d, g, tn, foot, cue):
+    c.save(); c.translate(330, 880); c.rotate(t * 0.8)
+    for k_ in range(12):
+        a_ = k_ * math.pi / 6
+        c.move_to(math.cos(a_) * 200, math.sin(a_) * 200); c.line_to(math.cos(a_ + 0.12) * 380, math.sin(a_ + 0.12) * 380)
+        c.line_to(math.cos(a_ - 0.12) * 380, math.sin(a_ - 0.12) * 380); c.close_path(); c.set_source_rgba(*rgb(YEL, 0.35)); c.fill()
+    c.restore()
+    for k_ in range(10):
+        a_ = k_ * 0.63 + t * 1.5; rr = 230 + math.sin(t * 3 + k_) * 30
+        toon_text(c, "+", 330 + math.cos(a_) * rr, 860 + math.sin(a_) * rr, 40 + 14 * math.sin(t * 6 + k_), WHITE, INK, sw=6)
     mascot(c, 330, 860, 150, t, expr="smug", pose="nope" if t > d * 0.55 else "idle", cape=True)
     toon_terminal(c, 800, 900, 340, 520, g.get("options", ["LOCAL", "HOME"]), lit=0, dim=1 if t > d * 0.55 else None)
+    tn.counter(c)
     cx, cy = W / 2, 470
     p = back_out(seg(t, 0.2, 0.5))
     if p > 0:
@@ -331,6 +445,9 @@ def skit_win(c, t, d, g, tn, foot, cue):
     if tap <= t < tap + 0.5:
         r = 40 + 200 * seg(t, tap, 0.5)
         c.arc(760, 700, r, 0, 2 * math.pi); c.set_source_rgba(1, 1, 1, 1 - seg(t, tap, 0.5)); c.set_line_width(10); c.stroke()
+    tn.counter(c)
+    for k_, (fx, fy, col) in enumerate([(220, 420, YEL), (860, 380, PINK), (540, 300, GREEN), (180, 650, "#14C8D4"), (900, 620, WHITE)]):
+        tn.fireworks(c, tap + 0.6 + k_ * 0.55, t, fx, fy, col)
     cue(tap, "pop"); cue(tap + 0.15, "chaching")
     tn.coin_rain(c, tap + 0.2, t)
     tn.confetti(c, tap + 0.1, t)

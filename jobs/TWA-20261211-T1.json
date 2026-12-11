@@ -1,6 +1,6 @@
 {
   "video_id": "TWA-20261211-T1",
-  "version": 3,
+  "version": 4,
   "status": "SCRIPT_READY",
   "pillar": "International Payment Tips",
   "traveler_category": [
@@ -67,9 +67,7 @@
           "HOME"
         ],
         "think": "HMM...?",
-        "sticker": "ONE CAN COST MORE!",
-        "footage": true,
-        "footage_intro": 1.2
+        "sticker": "ONE CAN COST MORE!"
       }
     },
     {
@@ -93,7 +91,8 @@
         "happy_line": "OOH, MY CURRENCY!",
         "stamp": "DCC",
         "note1": "SHOP / ATM SETS THE RATE",
-        "note2": "NOT YOUR BANK"
+        "note2": "NOT YOUR BANK",
+        "gauge": "SHOP'S RATE"
       }
     },
     {
@@ -178,7 +177,7 @@
     ]
   },
   "style": "toon",
-  "disclosure": "Narration is AI-generated (synthetic voice). Animated cartoon illustrations; the receipt is illustrative, not a real bill. Music and sound effects are original, generated in code. One short real clip from Pixabay.",
+  "disclosure": "Narration is AI-generated (synthetic voice). Fully animated cartoon; the receipt and rate gauge are illustrative, not real figures. Music and sound effects are original, generated in code.",
   "voice_speed": 1.08,
   "music": true,
   "bed_volume": 0.3
