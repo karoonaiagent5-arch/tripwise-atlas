@@ -503,6 +503,7 @@ class Toon:
             text(c, s.upper(), W / 2, y + size * 0.36, size, WHITE, "Anton")
             return
         if PAPER:
+            y = 250 - (1 - back_out(p)) * 220
             font(c, "Anton", size); w = c.text_extents(s.upper()).x_advance + 80
             c.save(); c.translate(W / 2, y); c.rotate(-0.02 + math.sin(t * 1.5) * 0.008)
             c.move_to(-w / 2, -size * 0.75); c.line_to(w / 2, -size * 0.7); c.line_to(w / 2 - 14, size * 0.72); c.line_to(-w / 2 + 10, size * 0.75); c.close_path()
