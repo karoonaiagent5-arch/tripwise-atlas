@@ -42,3 +42,13 @@ caption in the last 14 days). A done key is skipped.
 1. Done 2026-12-11: Google app In production, Meta app Live, site at karoonaiagent5-arch.github.io.
 2. YouTube API compliance audit, so API uploads can be public. Draft answers: docs/youtube_audit_answers.md.
 4. Re-authorize Facebook before 2027-03-11 (data access expiry).
+
+## Daily schedule (owner, 2026-12-11)
+- Approval deadline 15:00 Bangkok; posts at 18:00, 18:40, 19:00 Bangkok (slot N = video N of the day, both platforms).
+- Slots are read from `config/project.yaml` `schedule.publish_slots` / `approval_deadline`.
+- A live request carries the slot, for example:
+  `{"video_id": "TWA-20261212-1", "version": 1, "platform": "both", "mode": "live", "slot": 1, "date": "2026-12-12"}`
+- The workflow uploads right away and schedules the post on each platform: YouTube `privacyStatus=private` + `publishAt`,
+  Facebook Reel `video_state=SCHEDULED` + `scheduled_publish_time`. This is exact to the minute (GitHub cron can lag).
+- Refused, nothing uploaded: approval file `approved_at` later than 15:00 on that date, or the slot is less than 20 minutes away.
+- `verify` mode now also reports YouTube `publishAt` and Facebook `scheduled_publish_time`.

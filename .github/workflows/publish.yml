@@ -5,6 +5,9 @@ name: publish
 # mode=check -> only verifies secrets (no upload)
 # mode=test  -> YouTube PRIVATE + Facebook DRAFT (never public, no approval needed)
 # mode=live  -> refuses unless approvals/{VIDEO_ID}_v{VERSION}.json holds the owner's email APPROVE
+#   optional scheduling (live only): "slot": 1|2|3 (+ "date": "YYYY-MM-DD", Bangkok) -> 18:00 / 18:40 / 19:00
+#   from config/project.yaml schedule.publish_slots, or "publish_at": "2026-12-12T18:00:00+07:00".
+#   Uploads now and lets YouTube (publishAt) and Facebook (SCHEDULED) go public at that time.
 # Idempotent: keys P-{VIDEO_ID}-{YT|FB}-v{VERSION} are kept on the `publish-state` branch and also
 # checked on each platform before any upload.
 on:
@@ -37,7 +40,10 @@ jobs:
           vid = r.get("video_id", ""); ver = str(r.get("version", ""))
           if mode not in ("check", "verify"):
               assert re.fullmatch(r"TWA-\d{8}-[A-Z0-9]+", vid) and ver.isdigit(), "bad video_id/version"
-          print(f"mode={mode}\nplatform={plat}\nvid={vid}\nver={ver}")
+          slot = str(r.get("slot", "")); date = r.get("date", ""); pat = r.get("publish_at", "")
+          assert slot in ("", "1", "2", "3") and re.fullmatch(r"(\d{4}-\d{2}-\d{2})?", date)
+          assert re.fullmatch(r"[0-9T:+\-.Z]*", pat), "bad publish_at"
+          print(f"mode={mode}\nplatform={plat}\nvid={vid}\nver={ver}\nslot={slot}\ndate={date}\npublish_at={pat}")
           PY
       - name: Fetch video and publish register
         if: steps.req.outputs.mode != 'check'
@@ -67,6 +73,8 @@ jobs:
           python pipeline/publish.py "jobs/${{ steps.req.outputs.vid }}.json" --video work/video.mp4
           --platform ${{ steps.req.outputs.platform }} --mode ${{ steps.req.outputs.mode }}
           --register /tmp/state/state/publish_register.json --approvals approvals
+          --slot "${{ steps.req.outputs.slot }}" --date "${{ steps.req.outputs.date }}"
+          --publish-at "${{ steps.req.outputs.publish_at }}"
       - name: Save publish register
         if: always() && steps.req.outputs.mode != 'check'
         run: |

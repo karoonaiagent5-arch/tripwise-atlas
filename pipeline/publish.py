@@ -14,7 +14,8 @@ Modes
 Secrets (environment): YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN, FB_PAGE_ID,
 FB_PAGE_TOKEN. No third-party libraries: only `requests`.
 """
-import argparse, json, os, sys, time, datetime as dt
+import argparse, json, os, re, sys, time, datetime as dt
+from datetime import datetime, timezone, timedelta
 from pathlib import Path
 import requests
 
@@ -97,7 +98,49 @@ def yt_find_existing(tok, key):
     return None
 
 
-def yt_upload(job, video, key, privacy):
+# Daily posting slots (owner, 2026-12-11): approve by 15:00, post at 18:00, 18:40, 19:00 Bangkok time.
+BKK = timezone(timedelta(hours=7))
+SLOTS = {1: (18, 0), 2: (18, 40), 3: (19, 0)}
+DEADLINE = (15, 0)
+_cfg = Path(__file__).resolve().parent.parent / "config" / "project.yaml"
+if _cfg.exists():  # config/project.yaml schedule wins over the defaults above
+    _t = _cfg.read_text()
+    _m = re.search(r"publish_slots:\s*\[([^\]]*)\]", _t)
+    if _m:
+        SLOTS = {i + 1: tuple(int(x) for x in v.strip().strip('"\'').split(":"))
+                 for i, v in enumerate(_m.group(1).split(","))}
+    _m = re.search(r"approval_deadline:\s*\"?(\d\d):(\d\d)", _t)
+    if _m:
+        DEADLINE = (int(_m.group(1)), int(_m.group(2)))
+MIN_LEAD_MIN = 20  # a scheduled time must be at least this far ahead when the upload runs
+
+
+def resolve_publish_at(publish_at="", date="", slot=None, approved_at=""):
+    """Return the scheduled publish time as an aware datetime, or None to publish at once."""
+    if slot not in (None, ""):
+        h, m = SLOTS[int(slot)]
+        d = datetime.strptime(date, "%Y-%m-%d") if date else datetime.now(BKK)
+        t = datetime(d.year, d.month, d.day, h, m, tzinfo=BKK)
+        if approved_at:  # approvals after the day's deadline are not posted that day
+            ap = datetime.fromisoformat(approved_at.replace("Z", "+00:00"))
+            dl = datetime(d.year, d.month, d.day, *DEADLINE, tzinfo=BKK)
+            if ap > dl:
+                sys.exit(f"Approved at {ap.isoformat()}, after the {dl.isoformat()} deadline for this slot; "
+                         "nothing uploaded. Use a slot on a later day.")
+    elif publish_at:
+        t = datetime.fromisoformat(publish_at)
+        if t.tzinfo is None:
+            t = t.replace(tzinfo=BKK)
+    else:
+        return None
+    lead = (t - datetime.now(timezone.utc)).total_seconds() / 60
+    if lead < MIN_LEAD_MIN:
+        sys.exit(f"Scheduled time {t.isoformat()} is only {lead:.0f} min away (need >= {MIN_LEAD_MIN}); "
+                 "nothing uploaded. Choose a later slot.")
+    return t
+
+
+def yt_upload(job, video, key, privacy, publish_at=None):
     tok = yt_token()
     found = yt_find_existing(tok, key)
     if found:
@@ -112,6 +155,9 @@ def yt_upload(job, video, key, privacy):
         "status": {"privacyStatus": privacy, "selfDeclaredMadeForKids": False,
                    "containsSyntheticMedia": bool(pub.get("youtube_contains_synthetic_media", False))},
     }
+    if publish_at is not None:  # YouTube needs privacy=private with publishAt; it turns public at that time
+        body["status"]["privacyStatus"] = "private"
+        body["status"]["publishAt"] = publish_at.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
     size = Path(video).stat().st_size
     init = requests.post(
         "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",
@@ -126,8 +172,9 @@ def yt_upload(job, video, key, privacy):
             r = requests.put(url, data=fh, headers={"Content-Type": "video/mp4"}, timeout=600)
         if r.status_code in (200, 201):
             v = r.json()
-            log(f"YouTube: uploaded {v['id']} privacy={v['status']['privacyStatus']}")
-            return {"platform_id": v["id"], "privacy": v["status"]["privacyStatus"], "found_existing": False}
+            log(f"YouTube: uploaded {v['id']} privacy={v['status']['privacyStatus']} publishAt={v['status'].get('publishAt')}")
+            return {"platform_id": v["id"], "privacy": v["status"]["privacyStatus"],
+                    "publish_at": v["status"].get("publishAt"), "found_existing": False}
         if r.status_code in (500, 502, 503, 504):
             time.sleep(2 ** attempt * 5)
             continue
@@ -162,7 +209,7 @@ def fb_find_existing(page, tok, caption, exclude=()):
     return None
 
 
-def fb_upload(job, video, key, state, exclude=()):
+def fb_upload(job, video, key, state, exclude=(), publish_at=None):
     page, tok = env("FB_PAGE_ID"), fb_page_token()
     caption = job["publishing"]["facebook_caption"]
     found = fb_find_existing(page, tok, caption, exclude)
@@ -180,9 +227,12 @@ def fb_upload(job, video, key, state, exclude=()):
             "Content-Type": "application/octet-stream"}).json()
     if not u.get("success"):
         sys.exit(f"Facebook upload failed: {json.dumps(u)[:500]}")
-    f = requests.post(f"{GRAPH}/{page}/video_reels", data={
-        "access_token": tok, "video_id": vid, "upload_phase": "finish",
-        "video_state": state, "description": caption}, timeout=60).json()
+    finish = {"access_token": tok, "video_id": vid, "upload_phase": "finish",
+              "video_state": state, "description": caption}
+    if publish_at is not None and state == "PUBLISHED":
+        state = finish["video_state"] = "SCHEDULED"
+        finish["scheduled_publish_time"] = str(int(publish_at.timestamp()))
+    f = requests.post(f"{GRAPH}/{page}/video_reels", data=finish, timeout=60).json()
     if not f.get("success"):
         sys.exit(f"Facebook finish failed (video {vid}): {json.dumps(f)[:500]}")
     for _ in range(30):
@@ -192,7 +242,8 @@ def fb_upload(job, video, key, state, exclude=()):
             break
         time.sleep(10)
     log(f"Facebook: reel {vid} finished with video_state={state}; status={json.dumps(status)[:300]}")
-    return {"platform_id": vid, "state": state, "found_existing": False}
+    return {"platform_id": vid, "state": state, "found_existing": False,
+            "publish_at": publish_at.isoformat() if publish_at is not None else None}
 
 
 def check_credentials(platform):
@@ -247,14 +298,16 @@ def verify(register):
                              params={"part": "status,snippet", "id": e["platform_id"]}, timeout=30).json().get("items", [])
             st = v[0]["status"] if v else {}
             out["items"][key] = {"url": f"https://www.youtube.com/shorts/{e['platform_id']}",
-                                 "privacyStatus": st.get("privacyStatus"), "uploadStatus": st.get("uploadStatus"),
+                                 "privacyStatus": st.get("privacyStatus"), "publishAt": st.get("publishAt"),
+                                 "uploadStatus": st.get("uploadStatus"),
                                  "rejectionReason": st.get("rejectionReason"), "failureReason": st.get("failureReason"),
                                  "title": v[0]["snippet"]["title"] if v else None}
         else:
             ptok = fb_page_token()
             r = requests.get(f"{GRAPH}/{e['platform_id']}", params={
-                "fields": "status,permalink_url,published,description", "access_token": ptok}, timeout=30).json()
+                "fields": "status,permalink_url,published,description,scheduled_publish_time", "access_token": ptok}, timeout=30).json()
             out["items"][key] = {"permalink_url": r.get("permalink_url"), "published": r.get("published"),
+                                 "scheduled_publish_time": r.get("scheduled_publish_time"),
                                  "status": r.get("status"), "error": r.get("error", {}).get("message")}
     log(json.dumps(out, indent=1, ensure_ascii=False))
     Path(register).with_name("verify.json").write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n")
@@ -268,6 +321,9 @@ def main():
     ap.add_argument("--mode", choices=["check", "verify", "test", "live"], default="test")
     ap.add_argument("--register", default="state/publish_register.json")
     ap.add_argument("--approvals", default="approvals")
+    ap.add_argument("--publish-at", default="", help="ISO time; Bangkok time if no offset")
+    ap.add_argument("--date", default="", help="YYYY-MM-DD (Bangkok) for --slot; default today")
+    ap.add_argument("--slot", default="", help="daily slot 1=18:00, 2=18:40, 3=19:00 Bangkok")
     a = ap.parse_args()
 
     if a.mode == "check":
@@ -276,6 +332,10 @@ def main():
         return verify(a.register)
     job = json.loads(Path(a.job).read_text())
     approval = check_approval(job, a.approvals) if a.mode == "live" else None
+    publish_at = resolve_publish_at(a.publish_at, a.date, a.slot or None,
+                                    (approval or {}).get("approved_at", "")) if a.mode == "live" else None
+    if publish_at is not None:
+        log(f"Scheduled for {publish_at.astimezone(BKK).isoformat()} (Bangkok)")
     reg = load_register(a.register)
     vid, ver = job["video_id"], job["version"]
     plats = ["youtube", "facebook"] if a.platform == "both" else [a.platform]
@@ -287,11 +347,11 @@ def main():
             continue
         if p == "youtube":
             privacy = "private" if a.mode == "test" else approval.get("youtube_privacy", "public")
-            res = yt_upload(job, a.video, key, privacy)
+            res = yt_upload(job, a.video, key, privacy, publish_at)
         else:
             state = "DRAFT" if a.mode == "test" else "PUBLISHED"
             test_ids = {e.get("platform_id") for k, e in reg["entries"].items() if k.endswith("-TEST")}
-            res = fb_upload(job, a.video, key, state, test_ids)
+            res = fb_upload(job, a.video, key, state, test_ids, publish_at)
         reg["entries"][key] = {"status": "done", "at": now(), "mode": a.mode,
                                "approval_message_id": approval and approval["message_id"], **res}
         save_register(a.register, reg)  # saved after each platform, so a failure later keeps this one
