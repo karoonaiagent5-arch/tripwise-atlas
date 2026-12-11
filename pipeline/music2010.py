@@ -247,3 +247,94 @@ def suspense(total):
 
 
 STYLES.update({"sneaky": sneaky, "noir": noir, "suspense": suspense})
+
+
+# ---------- sneaky variations (owner request 2026-12-11) ----------
+#   sneaky_glock - brighter and a little faster: pizzicato bass plus a glockenspiel tiptoe melody
+#   sneaky_clar  - woodwind: clarinet-like lead over pizzicato bass with light brushed drums
+#   sneaky_lofi  - lo-fi hip-hop beat under the pizzicato line, warm and laid-back
+
+SNEAK_A = [220.0, 246.94, 261.63, 293.66, 329.63, 349.23, 392.0, 415.3, 440.0]
+SNEAK_LINE = [0, None, 2, None, 4, 3, 2, None, 0, None, 2, None, 7, 6, 4, None]
+SNEAK_BASS = [110.0, 110.0, 87.31, 82.41]
+
+
+def glock(f, dur=0.6):
+    t = _t(dur)
+    return (np.sin(2 * np.pi * f * t) + 0.3 * np.sin(2 * np.pi * f * 2.76 * t) * np.exp(-t * 20)) * np.exp(-t * 5)
+
+
+def clarinet(f, dur):
+    t = _t(dur); vib = 1 + 0.004 * np.sin(2 * np.pi * 5 * t) * np.minimum(1, t * 3)
+    ph = 2 * np.pi * np.cumsum(f * vib) / SR
+    x = np.sin(ph) + 0.45 * np.sin(3 * ph) + 0.2 * np.sin(5 * ph) + 0.08 * np.sin(7 * ph)  # odd harmonics
+    return _lp(x, 3000) * np.minimum(1, t * 30) * np.minimum(1, (dur - t) * 25)
+
+
+def _sneak_bed(tr, b, bars, bass_g=0.55, snap_g=0.35):
+    snap = clap(0.08, 60, 31)
+    for bar in range(bars):
+        t0 = bar * 4 * b
+        for k in range(4):
+            tr.add(pizz(SNEAK_BASS[bar % 4] if k % 2 == 0 else SNEAK_BASS[bar % 4] * 1.5, 0.3), t0 + k * b, bass_g)
+            if k in (1, 3) and snap_g:
+                tr.add(snap, t0 + k * b, snap_g)
+
+
+def sneaky_glock(total):
+    bpm = 112; b = 60 / bpm; tr = Track(total); bars = int(total / (4 * b)) + 2
+    _sneak_bed(tr, b, bars, 0.5, 0.3)
+    H = hat(71, 90)
+    for bar in range(bars):
+        t0 = bar * 4 * b
+        for i in range(8):
+            tr.add(H, t0 + i * b / 2, 0.1 if i % 2 else 0.05)
+            st = SNEAK_LINE[(bar % 2) * 8 + i]
+            if st is not None and bar >= 1:
+                tr.add(glock(SNEAK_A[st] * 4), t0 + i * b / 2, 0.35)
+                tr.add(pizz(SNEAK_A[st] * 2), t0 + i * b / 2, 0.25)
+    return tr.finish()
+
+
+def sneaky_clar(total):
+    bpm = 100; b = 60 / bpm; tr = Track(total); bars = int(total / (4 * b)) + 2
+    _sneak_bed(tr, b, bars, 0.55, 0.0)
+    brush = noise(0.2, 0.15, 81); brush = brush - lowpass(brush, 10); brush *= np.exp(-_t(0.2)[:len(brush)] * 12)
+    K = kick(45, 12)
+    for bar in range(bars):
+        t0 = bar * 4 * b
+        for k in range(4):
+            tr.add(brush, t0 + k * b + b / 2, 0.18)
+            if k == 0:
+                tr.add(K, t0, 0.3)
+        if bar >= 1:
+            for i in range(8):
+                st = SNEAK_LINE[(bar % 2) * 8 + i]
+                if st is not None:
+                    nxt = SNEAK_LINE[(bar % 2) * 8 + i + 1] if i < 7 else 0
+                    dur = b / 2 * (1.9 if nxt is None else 0.85)  # hold over rests, staccato otherwise
+                    tr.add(clarinet(SNEAK_A[st], dur), t0 + i * b / 2, 0.3)
+    return tr.finish()
+
+
+def sneaky_lofi(total):
+    bpm = 88; b = 60 / bpm; tr = Track(total); bars = int(total / (4 * b)) + 2
+    _sneak_bed(tr, b, bars, 0.5, 0.0)
+    K = kick(70, 9); S = clap(0.2, 18, 91); H = hat(93, 60)
+    crackle = noise(total + 2, total + 2, 99); crackle = (np.abs(crackle) > 2.6) * crackle * 0.3
+    tr.add(crackle, 0, 0.15)
+    for bar in range(bars):
+        t0 = bar * 4 * b
+        for pos in (0, 1.75, 2.5):
+            tr.add(K, t0 + pos * b, 0.5)
+        for pos in (1, 3):
+            tr.add(S, t0 + pos * b + 0.02, 0.45)  # laid-back snare
+        for i in range(8):
+            tr.add(H, t0 + i * b / 2 + (0.03 if i % 2 else 0), 0.14 if i % 2 else 0.09)  # swung hats
+            st = SNEAK_LINE[(bar % 2) * 8 + i]
+            if st is not None and bar >= 1:
+                tr.add(_lp(pizz(SNEAK_A[st] * 2, 0.3), 2500), t0 + i * b / 2 + (0.03 if i % 2 else 0), 0.45)
+    return tr.finish()
+
+
+STYLES.update({"sneaky_glock": sneaky_glock, "sneaky_clar": sneaky_clar, "sneaky_lofi": sneaky_lofi})

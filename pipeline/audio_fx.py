@@ -185,11 +185,14 @@ def music_bed_modern(total, bpm=122):
     return out / (np.max(np.abs(out)) or 1)
 
 
+STYLE_NAMES = ("tropical", "futurebass", "stompclap", "sneaky", "noir", "suspense", "sneaky_glock", "sneaky_clar", "sneaky_lofi")
+
+
 def build(total, cues, path, music=True):
     """cues: list of (time_s, name). Writes the bed (music + effects) as stereo WAV."""
     if music == "ukulele":
         mix = music_bed(total) * 0.55
-    elif music in ("tropical", "futurebass", "stompclap", "sneaky", "noir", "suspense"):
+    elif music in STYLE_NAMES:
         import music2010
         mix = music2010.STYLES[music](total) * 0.55
     elif music == "modern":
