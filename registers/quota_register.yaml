@@ -33,11 +33,19 @@ services:
     fit: no — not selected
     source: https://www.make.com/en/pricing
   pexels_api:
+    status: unavailable — 'New API key issuance is currently paused' (owner screenshot 2026-12-11)
     limit: "200 req/hour, 20,000 req/month default"
     need: "~30 searches/day (EST)"
     fit: yes
     caveat: "API guidelines ask apps to show a Pexels link and credit when possible; content licence itself is free for commercial use. Credits kept internally; public credit policy to confirm with owner."
     source: https://www.pexels.com/api/documentation/
+  pixabay_api:
+    status: selected as primary footage source (2026-12-11)
+    limit: "100 requests per 60 s per key; results must be cached 24 h; no systematic mass downloads; videos available via /api/videos/"
+    licence: "Pixabay Content License: free, attribution not required; no standalone redistribution; no commercial use of recognisable trademarks; care with recognisable people"
+    need: "~30 searches/day (EST)"
+    fit: yes
+    source: https://pixabay.com/api/docs/ , https://pixabay.com/service/license-summary/
   tts_kokoro_82m:
     limit: "Open weights, Apache-2.0; runs in CI, no API quota"
     fit: yes (CPU speed to measure in pilot)

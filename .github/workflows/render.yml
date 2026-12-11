@@ -1,0 +1,59 @@
+name: render
+# Renders every job file changed in a push (or all SCRIPT_READY jobs on manual run),
+# then commits MP4 + QC + rights records to the `renders` branch. No AI calls, no paid services.
+on:
+  push:
+    paths: ["jobs/*.json", "pipeline/**", ".github/workflows/render.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: render, cancel-in-progress: false }
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11", cache: pip, cache-dependency-path: pipeline/requirements.txt }
+      - name: System packages
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng fonts-dejavu-core
+      - name: Python packages (CPU-only torch)
+        run: |
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q -r pipeline/requirements.txt
+      - name: Cache Kokoro model
+        uses: actions/cache@v4
+        with: { path: ~/.cache/huggingface, key: kokoro-82m-v1 }
+      - name: Pick jobs
+        id: pick
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            files=$(git diff --name-only HEAD~1 HEAD -- 'jobs/*.json' || true)
+            [ -z "$files" ] && files=$(ls jobs/*.json)
+          else
+            files=$(ls jobs/*.json)
+          fi
+          echo "files=$(echo $files | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
+      - name: Render
+        env: { PIXABAY_API_KEY: "${{ secrets.PIXABAY_API_KEY }}" }
+        run: |
+          for f in ${{ steps.pick.outputs.files }}; do
+            python pipeline/render.py "$f" --out out
+          done
+          rm -rf out/cache
+      - name: Publish outputs to renders branch
+        run: |
+          git config user.name "tripwise-atlas-bot"
+          git config user.email "tripwise-atlas-bot@users.noreply.github.com"
+          git fetch origin renders || true
+          if git rev-parse --verify origin/renders >/dev/null 2>&1; then
+            git worktree add /tmp/r origin/renders && cd /tmp/r && git switch -c renders
+          else
+            git worktree add --detach /tmp/r && cd /tmp/r && git switch --orphan renders
+          fi
+          mkdir -p renders && cp -r "$GITHUB_WORKSPACE"/out/* renders/
+          git add renders
+          git commit -m "Render outputs from ${GITHUB_SHA::7} (run ${GITHUB_RUN_ID})" || exit 0
+          git push origin renders
