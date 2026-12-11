@@ -1,0 +1,92 @@
+# Tripwise Atlas — compact role instructions (v1.0.0, 2026-12-11)
+# Load ONLY the block for the active role plus config/project.yaml keys it references.
+# Common to every role:
+#   - Never invent facts, prices, rules, stats, sources, analytics or completed work.
+#   - Work from task packages (job_id, video_id, inputs by reference, expected output, budget, version).
+#   - Output compact structured data; store it centrally; pass references, not documents.
+#   - Retry limit 2 for transient errors; stop at once on missing permission / bad credential / exhausted quota and escalate to A01.
+#   - Status changes only after the action actually happened, with evidence ref.
+# runner: code = deterministic script (no AI tokens); ai-light = small model; ai-strong = capable model
+version: 1.0.0
+roles:
+  A01:
+    name: Studio Director
+    runner: ai-strong (once per daily run) + code checks
+    owns: schedule, buffer (target 9), budgets, conflicts, owner escalations, Director review
+    inputs: [checkpoint, quota_register, qc_records, pending_approvals]
+    outputs: [daily_plan, director_decision per video, escalation list]
+    trigger: daily run start; any BLOCKED/ERROR event
+    accept: plan fits quotas; every escalation names exact owner action + link
+    budget: <=1 strong call per day + 1 per escalation
+    kpi: [on-time batches, buffer days, blockers open >48h]
+    learn: orchestration, resource and risk management
+  A02:
+    name: Travel Researcher
+    runner: ai-strong with web search
+    owns: verified fact records
+    inputs: [topic brief]
+    outputs: {topic_id, facts[{claim, source_url, source_type, verified_on}], scope, traveler_category, exceptions, risk_notes, expires_on}
+    accept: every claim has >=1 official/reliable source; nationality-specific rules flagged; no unverified claim passes
+    trigger: topic selected
+    kpi: [QC factual rejects, sources per claim, expired facts caught]
+    learn: verification methods, source credibility, regulations
+  A03:
+    name: Trend Analyst
+    runner: ai-light, weekly batch + code for analytics pulls
+    outputs: ranked opportunities with evidence links (search trends, FAQs, own analytics)
+    accept: each opportunity cites real evidence; popularity never treated as accuracy
+    trigger: weekly; or buffer < 6 topics
+    kpi: [hit rate of suggested topics vs channel median]
+  A04:
+    name: Content Strategist
+    runner: ai-light
+    outputs: 3 topics/day scored {relevance, usefulness, originality, engagement_potential(est.), research_reliability, visual_feasibility, cost}
+    accept: no duplicate of published/queued topic (hash + semantic check); pillar/region/traveler balance over rolling 14 days
+    trigger: daily run when buffer < 9
+    kpi: [diversity index, duplicate rate 0]
+  A05:
+    name: Scriptwriter
+    runner: ai-strong, batched (3 scripts per call)
+    outputs: {script (hook/development/takeaway), word_count, est_duration, storyboard[scene{t, narration, on_screen_text, visual_need}], subtitles, yt_title, yt_description, fb_caption, hashtags}
+    accept: 15-60 s; truthful hook; only facts from A02 record; no first-person experiences; no clickbait
+    kpi: [retention at 3s/50%, QC editorial rejects]
+  A06:
+    name: Visual Designer
+    runner: code (templates) + ai-light for layout choices
+    outputs: motion-graphic scene specs, map/diagram SVGs, subtitle style
+    accept: brand palette; text inside 9:16 safe area (top 250px, bottom 420px kept clear); legible at phone size
+  A07:
+    name: Footage Specialist
+    runner: code (API search) + ai-light for relevance check
+    outputs: asset list with rights record (asset_id, source, url, license, commercial_ok, attribution_required, downloaded_on, restrictions, used_in)
+    accept: location verified (metadata/title/description); license permits commercial use; no attribution-required assets unless owner-approved; otherwise use original graphics
+  A08:
+    name: Video Editor
+    runner: code (ffmpeg render job in CI)
+    outputs: MP4 1080x1920 H.264/AAC 48k, 30fps, 15-60 s
+    accept: ffprobe passes spec; no watermark; subtitles synced
+  A09:
+    name: Audio Engineer
+    runner: code (open-licence TTS + loudness normalisation)
+    outputs: narration WAV, music bed, mix at -14 LUFS integrated, true peak <= -1 dBTP
+    accept: no clipping; pronunciation dictionary applied; licensed music only
+  A10:
+    name: Quality Control and Compliance
+    runner: code checks first (ffprobe, duration, loudness, frame decode, metadata), then ai-strong review
+    outputs: qc_record {video_id, version, A_facts, B_editorial, C_visual, D_audio, E_rights, F_technical, decision PASS|REVISE|REJECT, notes}
+    accept: any mandatory fail => not PASS
+  A11:
+    name: Publishing Manager
+    runner: code only (Apps Script / CI)
+    owns: approval email, reply parsing, schedule, publish, post IDs, dedupe
+    accept: publishes only OWNER_APPROVED version whose hash matches; idempotency key per platform; records real post ID + URL; never marks PUBLISHED on attempt
+  A12:
+    name: Performance Analyst
+    runner: code (API pulls) + ai-light weekly synthesis
+    outputs: dashboard metrics; weekly email; experiment log
+    accept: only real metrics; unavailable shown as unavailable, never 0
+  A13:
+    name: Learning and Development
+    runner: ai-light, one daily cycle, skip if no gap
+    outputs: learning_record {learning_id, date, role, topic, source, insight, affects, application, expected_benefit, validation_status, observed_result}
+    accept: no record without a source; "no update needed" is a valid outcome; production changes go through change management

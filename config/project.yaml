@@ -1,0 +1,85 @@
+# Tripwise Atlas — master project configuration
+# Derived from Unified Master Prompt V1.0 (owner message, 2026-12-11).
+# Status keys: proposed | configured | implemented | tested | verified | operational | blocked
+config_version: 1.0.0
+updated: 2026-12-11T15:30+07:00
+timezone: Asia/Bangkok
+
+brand:
+  name: Tripwise Atlas
+  tagline: "Better Tips. Better Trips."
+  personality: [modern, premium, intelligent, adventurous, practical, trustworthy, international, editorial, minimal]
+  handle_preferred: "@tripwiseatlas"
+  handle_status: claimed_both   # YouTube /@tripwiseatlas returned 404 and facebook.com/tripwiseatlas showed "content not available" on 2026-12-11; final availability is confirmed only at claim time.
+  identity_status: owner_supplied   # 2026-12-11 owner supplied logo, YouTube banner, Facebook cover; concepts A-C withdrawn
+  assets:
+    logo: brand/logo_1024_transparent.png        # 1024x1024 PNG, transparent outside badge
+    youtube_banner: brand/Tripwise_Atlas_YouTube_Banner_2560x1440.jpg  # owner v3 (1672x941) resized to 2560x1440; name in safe area, tagline partly cropped on phone/desktop
+    facebook_cover: brand/facebook_cover_851x315.jpg   # owner-supplied v2
+  open_question: logo badge says "TRAVEL TIPS & HACKS"; configured tagline is "Better Tips. Better Trips." 
+  colors:  # proposed until owner approval
+    atlas_navy: "#142D3B"   # dominant
+    ocean_teal: "#297D87"   # selective
+    desert_gold: "#D6AE70"  # selective
+    ivory_sand: "#F4F0E7"   # readability
+    white: "#FFFFFF"
+  bio: >-
+    Travel smarter, wherever life takes you. Discover practical travel tips, clever hacks and
+    destination insights for solo travelers, couples, families and friends. Better Tips. Better Trips.
+
+accounts:
+  project_email: karoonaiagent5@gmail.com
+  approval_email: karoonaiagent5@gmail.com
+  project_account_confirmed: 2026-12-11 by owner
+  connected_google_account_in_claude: karoonaiagent@gmail.com   # NOT the project address; do not use for project mail or storage
+  connected_make_account: karoonaiagent@gmail.com               # Pro trial/promo org; NOT dedicated; do not build production on it
+  youtube_channel: {status: configured, url: https://www.youtube.com/@tripwiseatlas, channel_id: UCEEcjQerELhc3jbP90KsrVg, owner: Brand Account managed by owner's personal Google account (owner decision 2026-12-11), verified: 2026-12-11, links_to: https://www.facebook.com/tripwiseatlas}
+  facebook_page:   {status: configured, url: https://www.facebook.com/tripwiseatlas, page_id_url: https://www.facebook.com/profile.php?id=61597425541584, verified: 2026-12-11, links_to: https://www.youtube.com/@tripwiseatlas}
+
+content:
+  language: en
+  format: faceless short-form vertical video
+  coverage: worldwide
+  travelers: [solo, couples, families, friends]
+  duration_s: [15, 60]
+  resolution: [1080, 1920]
+  container: mp4
+  video_codec: h264
+  audio_codec: aac
+  audio_sample_rate: 48000
+  fps: 30            # FB Reels accepts 24–60
+  subtitles: dynamic English, burned-in
+  voiceover: AI English narration, male/female by content
+
+targets:   # operating targets, not guarantees
+  originals_per_day: 3
+  youtube_shorts_per_day: 3
+  facebook_reels_per_day: 3
+  buffer_videos: 9
+  monthly: {originals: 90, youtube: 90, facebook: 90, total_posts: 180}
+
+approval:
+  mandatory: true
+  channel: email
+  cadence: one consolidated email per day, 3 videos
+  subject: "[TRIPWISE ATLAS] DAILY CONTENT APPROVAL — {BATCH_ID} — {YYYY-MM-DD}"
+  commands: ["APPROVE ALL", "APPROVE", "อนุมัติ", "APPROVE {VIDEO_ID}", "REVISE {VIDEO_ID} {INSTRUCTIONS}", "REJECT {VIDEO_ID}", "HOLD"]
+  parse_rules:
+    - first non-empty line of the reply body only; ignore quoted text (lines starting ">" or after "On ... wrote:")
+    - ignore messages with Auto-Submitted, Precedence: bulk/auto_reply, or X-Autoreply headers
+    - sender must equal approval_email AND reply must be In-Reply-To a batch email Message-ID we sent
+    - same-account approval: batch emails carry a per-batch nonce header; a reply counts only if it is a NEW message from the human (not label SENT-by-script, verified by script-sent Message-ID registry)
+  no_response: {reminder_after_h: 12, then: ON_HOLD, publish: never}
+
+budget:
+  additional_thb: 0
+  rules: [no paid plans, no billing, no credit purchase, no multi-account quota evasion]
+
+job_states: [IDEA, RESEARCHING, RESEARCH_VERIFIED, SCRIPTING, SCRIPT_READY, ASSET_PREPARATION, PRODUCTION, AUDIO_PRODUCTION, QC_REVIEW, REVISION_REQUIRED, QC_PASSED, DIRECTOR_APPROVED, AWAITING_OWNER_APPROVAL, OWNER_APPROVED, OWNER_REJECTED, ON_HOLD, SCHEDULED, PUBLISHING, PARTIALLY_PUBLISHED, PUBLISHED, FAILED, ANALYTICS_AVAILABLE, ARCHIVED]
+agent_statuses: [IDLE, WORKING, RESEARCHING, PROCESSING, RENDERING, REVIEWING, WAITING, LEARNING, SCHEDULED, BLOCKED, ERROR]
+
+ids:
+  video: "TWA-{YYYYMMDD}-{N}"      # e.g. TWA-20261215-1
+  batch: "B-{YYYYMMDD}"
+  job:   "J-{VIDEO_ID}-{AGENT}-{SEQ}"
+  publish_job: "P-{VIDEO_ID}-{YT|FB}-v{VERSION}"   # idempotency key

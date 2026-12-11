@@ -1,0 +1,14 @@
+{
+  "system_version": "1.0.0",
+  "updated": "2026-12-11T15:30+07:00",
+  "phase": {"01_feasibility": "implemented", "02_brand_accounts": "blocked", "03_cloud": "proposed", "04_agents": "configured", "05_pipeline": "proposed", "06_approval": "proposed", "07_publishing": "blocked", "08_office": "implemented", "09_learning": "configured", "10_e2e": "proposed", "11_launch": "proposed"},
+  "current_batch": null,
+  "active_jobs": [],
+  "completed_jobs": [],
+  "pending_approvals": [],
+  "scheduled_publications": [],
+  "platform_post_ids": [],
+  "content_buffer": 0,
+  "known_blockers": ["OWNER-01 confirm project Google account", "OWNER-02 approve brand concept", "OWNER-03 create YouTube channel", "OWNER-04 create Facebook Page", "OWNER-05 approve private GitHub repo", "OWNER-06 Google Cloud project + YouTube audit", "OWNER-07 Meta developer app"],
+  "next_required_action": "Owner decisions OWNER-01, OWNER-02, OWNER-05"
+}

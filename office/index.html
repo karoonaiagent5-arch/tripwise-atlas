@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tripwise Atlas — AI Agent Office</title>
+<meta name="claude:search" content="An isometric virtual office for an automated travel video studio, with thirteen agent desks whose status lights come from a live database. Shows production counters, open blockers, the content queue, a resource register and an activity log; selecting a desk opens that agent's details. A mission-control style operations board.">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm operations room, honest states, no fake motion
+   IDEA: an isometric studio floor plan, each desk a real agent
+   PICTURE: the office floor, desks lit only by real job states
+   COLOUR and TYPE: Atlas Navy floor, Ivory desks, teal working, gold waiting, coral blocked; Outfit
+   LAYOUT: top bar, office plus counters, agent panel, blockers, queue, log */
+:root{color-scheme:light dark;--navy:#142D3B;--teal:#297D87;--gold:#D6AE70;--sand:#F4F0E7;--red:#E0705A;
+--bg:light-dark(#F4F0E7,#0b1a22);--ink:light-dark(#142D3B,#F4F0E7);--card:light-dark(#fff,#142D3B);--line:light-dark(#dcd5c6,#25485a);--muted:light-dark(#53646d,#aebbc1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{margin:0;line-height:1.1;text-wrap:balance}h1{font:500 clamp(26px,3.4vw,38px)/1.1 Outfit}h2{font:500 22px/1.2 Outfit;margin-bottom:12px}
+.top{background:var(--navy);color:var(--sand)}
+.top .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}
+.top a{color:var(--gold)}.top small{color:#b9c6cc}
+.main{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px}
+.floor{background:var(--navy);border-radius:18px;position:relative;min-height:420px;overflow:hidden}
+.floor svg{position:absolute;inset:0;width:100%;height:100%}
+.desk{cursor:pointer}.desk:focus{outline:none}.desk:focus .lbl,.desk:hover .lbl{fill:var(--gold)}
+.lbl{font:500 11px Outfit;fill:#F4F0E7}
+.pulse{animation:p 1.6s ease-in-out infinite}@keyframes p{50%{opacity:.35}}
+@media(prefers-reduced-motion:reduce){.pulse{animation:none}}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.k{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.k b{display:block;font:500 28px/1.1 Outfit;font-variant-numeric:tabular-nums}.k span{font-size:13px;color:var(--muted)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:12px}
+.panel dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:8px 0 0;font-size:14px}.panel dt{color:var(--muted)}.panel dd{margin:0}
+.pill{display:inline-block;font-size:12px;padding:2px 9px;border-radius:99px;color:#142D3B;white-space:nowrap;font-weight:500}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:500;color:var(--muted)}
+.scroll{overflow-x:auto}.empty{color:var(--muted);font-size:14px;padding:10px 0}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+select{font:16px Outfit;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
+.note{font-size:13px;color:var(--muted)}
+@media(max-width:900px){.main,.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<header class="band top"><div class="wrap">
+ <div><h1>Tripwise Atlas — AI Agent Office</h1><small id="sync">Connecting to the production database…</small></div>
+ <a href="https://claude.ai/code/project/chan_01A5WN9p179MBmqLGZ6nxY1H?thread=cmsg_01A5WN9p179MBmqLGZ6nxY1HKaa4a2Rw4hGTWRNQS6Wv6j">Owner command center (project thread)</a>
+</div></header>
+
+<section class="band"><div class="wrap main">
+ <div>
+  <div class="floor fig"><svg id="office" role="img" aria-label="Isometric office with thirteen agent desks"></svg></div>
+  <p class="note">Desk lights show stored job states only. A desk pulses only while its agent has a running task. Teal working, gold waiting or scheduled, coral blocked or error, grey idle.</p>
+ </div>
+ <div>
+  <h2>Today's production</h2>
+  <div class="cards" id="counters"></div>
+  <div class="panel" id="agent"><h3>Select a desk</h3><p class="note">Pick any agent to see its role, current task, outputs and blockers.</p></div>
+ </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap grid2">
+ <div><h2>Open blockers and owner actions</h2><div id="blockers" class="empty">Loading…</div></div>
+ <div><h2>Resources and quotas</h2><div id="quotas" class="empty">Loading…</div></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+ <h2>Content control center</h2>
+ <div class="filters"><select id="fStatus" aria-label="Filter by status"><option value="">All statuses</option></select></div>
+ <div id="videos" class="empty">Loading…</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+ <h2>Activity log (Asia/Bangkok)</h2>
+ <div class="filters"><select id="fAgent" aria-label="Filter by agent"><option value="">All agents</option></select><select id="fType" aria-label="Filter by event type"><option value="">All event types</option></select></div>
+ <div id="log" class="empty">Loading…</div>
+</div></section>
+
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const COL={IDLE:'#8a99a1',WORKING:'#4fb3bd',RESEARCHING:'#4fb3bd',PROCESSING:'#4fb3bd',RENDERING:'#4fb3bd',REVIEWING:'#4fb3bd',LEARNING:'#4fb3bd',WAITING:'#D6AE70',SCHEDULED:'#D6AE70',BLOCKED:'#E0705A',ERROR:'#E0705A'};
+const ACTIVE=['WORKING','RESEARCHING','PROCESSING','RENDERING','REVIEWING','LEARNING'];
+const SEAT=[['A01',1.5,0],['A02',0,1],['A03',1,1],['A04',2,1],['A05',3,1],['A06',0,2],['A07',1,2],['A08',2,2],['A09',3,2],['A10',0,3],['A11',1,3],['A12',2,3],['A13',3,3]];
+const FLOW=[['A03','A04'],['A02','A05'],['A04','A05'],['A05','A06'],['A06','A08'],['A07','A08'],['A09','A08'],['A08','A10'],['A10','A01'],['A01','A11'],['A11','A12'],['A12','A13']];
+let agents={},state={},events=[],videos=[],blockers=[],quotas=[],sel=null;
+const fmt=t=>{if(!t)return'—';const d=new Date(t);return isNaN(d)?esc(t):d.toLocaleString('en-GB',{timeZone:'Asia/Bangkok',dateStyle:'medium',timeStyle:'short'})};
+const s=document.getElementById('office');
+function pos(i,j,W,H){const u=Math.min(W/9.2,H/6.4);return[W/2+(i-j)*u*1.05,H*0.16+(i+j)*u*0.6,u]}
+function draw(){
+ const W=s.clientWidth,H=s.clientHeight;if(!W)return;const P={};
+ let floor='';for(let i=0;i<5;i++)for(let j=0;j<5;j++){const[x,y,u]=pos(i-.5,j-.5,W,H);floor+=`<path d="M${x} ${y}l${u*1.05} ${u*.6}l${-u*1.05} ${u*.6}l${-u*1.05} ${-u*.6}z" fill="${(i+j)%2?'#173444':'#1a3a4b'}"/>`}
+ SEAT.forEach(([id,i,j])=>P[id]=pos(i,j,W,H));
+ const flows=FLOW.map(([a,b])=>{const[x1,y1]=P[a],[x2,y2]=P[b];const live=ACTIVE.includes(agents[a]?.status)&&ACTIVE.includes(agents[b]?.status);return`<path d="M${x1} ${y1}Q${(x1+x2)/2} ${Math.min(y1,y2)-20} ${x2} ${y2}" fill="none" stroke="${live?'#D6AE70':'#F4F0E7'}" stroke-opacity="${live?.9:.1}" stroke-width="1.4" marker-end="url(#ar)"/>`}).join('');
+ const desks=SEAT.map(([id])=>{const[x,y,u]=P[id];const a=agents[id]||{},st=a.status||'IDLE',c=COL[st]||'#8a99a1',w=u*.62,h=u*.36;
+  return`<g class="desk" tabindex="0" role="button" data-id="${id}" aria-label="${esc(a.name||id)}, ${esc(st)}">
+   <ellipse cx="${x}" cy="${y+h*1.5}" rx="${w*1.1}" ry="${h*.7}" fill="#000" opacity=".25"/>
+   <path d="M${x-w} ${y}l${w} ${h*.6}l${w} ${-h*.6}l${-w} ${-h*.6}z" fill="#F4F0E7"/>
+   <path d="M${x-w} ${y}v${h}l${w} ${h*.6}v${-h}z" fill="#c9c1b1"/><path d="M${x+w} ${y}v${h}l${-w} ${h*.6}v${-h}z" fill="#ddd5c6"/>
+   <rect x="${x-w*.38}" y="${y-h*1.9}" width="${w*.76}" height="${h*1.2}" rx="3" fill="#0b1a22" stroke="${c}" stroke-width="1.5"/>
+   <circle cx="${x+w*.55}" cy="${y-h*1.15}" r="${u*.09}" fill="#D6AE70"/><path d="M${x+w*.38} ${y-h*.2}q${w*.17} ${-h*.9} ${w*.34} 0z" fill="#297D87"/>
+   <circle class="${ACTIVE.includes(st)?'pulse':''}" cx="${x}" cy="${y-h*1.3}" r="${u*.07}" fill="${c}"/>
+   <text class="lbl" x="${x}" y="${y+h*2.3}" text-anchor="middle">${esc((a.short||a.name||id))}</text></g>`}).join('');
+ s.innerHTML=`<defs><marker id="ar" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 6 3 0 6z" fill="#F4F0E7" fill-opacity=".4"/></marker></defs>${floor}${flows}${desks}`;
+ s.querySelectorAll('.desk').forEach(g=>{g.onclick=()=>pick(g.dataset.id);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(g.dataset.id)}}});
+}
+const ro=new ResizeObserver(draw);ro.observe(s);
+function pick(id){sel=id;const a=agents[id];const el=document.getElementById('agent');if(!a){el.innerHTML='<h3>No record yet</h3>';return}
+ const st=a.status||'IDLE';
+ el.innerHTML=`<h3>${esc(id)} · ${esc(a.name)}</h3><span class="pill" style="background:${COL[st]}">${esc(st)}</span>
+ <dl><dt>Department</dt><dd>${esc(a.department)}</dd><dt>Responsibility</dt><dd>${esc(a.responsibility)}</dd>
+ <dt>Current task</dt><dd>${esc(a.current_task||'None')}</dd><dt>Video</dt><dd>${esc(a.video_id||'—')}</dd>
+ <dt>Task started</dt><dd>${fmt(a.task_started)}</dd><dt>Completed</dt><dd>${esc(a.completed??0)}</dd><dt>Pending</dt><dd>${esc(a.pending??0)}</dd>
+ <dt>Runner</dt><dd>${esc(a.runner||'—')}</dd><dt>Tokens</dt><dd>${esc(a.tokens??'Not measured yet')}</dd>
+ <dt>Blocker</dt><dd>${esc(a.blocker||'None')}</dd><dt>Latest learning</dt><dd>${esc(a.learning||'None recorded')}</dd></dl>
+ <p class="note">Recent activity: ${esc(events.filter(e=>e.agent===id).slice(0,3).map(e=>e.message).join(' · ')||'none')}</p>`}
+function counters(){const c=state||{};const k=(v,t,u)=>`<div class="k"><b>${v==null?'—':esc(v)}${u?`<small style="font-size:16px;color:var(--muted)">/${u}</small>`:''}</b><span>${t}</span></div>`;
+ document.getElementById('counters').innerHTML=k(c.produced,'Original videos produced',3)+k(c.qc_passed,'QC passed',3)+k(c.owner_approved,'Owner approved',3)+k(c.yt_published,'YouTube Shorts published',3)+k(c.fb_published,'Facebook Reels published',3)+k(c.total_published,'Total published posts',6)+k(c.buffer,'Content buffer',9)+k(c.failed_jobs,'Failed jobs')+k(c.pending_approvals,'Pending approvals')+k(c.additional_cost_thb,'Additional cost (THB)')+`<div class="k" style="grid-column:1/-1"><span>Tokens used: ${esc(c.tokens||'Not measured yet')}. Last successful run: ${fmt(c.last_success)}.</span></div>`}
+function tables(){
+ document.getElementById('blockers').innerHTML=blockers.length?`<table class="stack"><thead><tr><th>ID</th><th>Blocker</th><th>Owner action</th></tr></thead><tbody>${blockers.map(b=>`<tr><td>${esc(b.id)}</td><td>${esc(b.title)}</td><td>${esc(b.action)}${b.link&&/^https:\/\//.test(b.link)?` <a href="${esc(b.link)}">Open</a>`:''}</td></tr>`).join('')}</tbody></table>`:'<p class="empty">No open blockers.</p>';
+ document.getElementById('quotas').innerHTML=quotas.length?`<table class="stack"><thead><tr><th>Service</th><th>Free limit</th><th>Used</th><th>Fit</th></tr></thead><tbody>${quotas.map(q=>`<tr><td>${esc(q.service)}</td><td>${esc(q.limit)}</td><td>${esc(q.used??'Not measured')}</td><td>${esc(q.fit)}</td></tr>`).join('')}</tbody></table>`:'<p class="empty">No quota records.</p>';
+ const fs=document.getElementById('fStatus').value;const vs=videos.filter(v=>!fs||v.status===fs);
+ document.getElementById('videos').innerHTML=vs.length?`<div class="scroll"><table class="stack"><thead><tr><th>Video</th><th>Topic</th><th>Scope</th><th>Traveler</th><th>Status</th><th>QC</th><th>Approval</th><th>YouTube</th><th>Facebook</th></tr></thead><tbody>${vs.map(v=>`<tr><td>${esc(v.id)}</td><td>${esc(v.topic)}</td><td>${esc(v.scope)}</td><td>${esc(v.traveler)}</td><td>${esc(v.status)}</td><td>${esc(v.qc||'—')}</td><td>${esc(v.approval||'—')}</td><td>${v.yt_url&&/^https:\/\//.test(v.yt_url)?`<a href="${esc(v.yt_url)}">Live</a>`:esc(v.yt_status||'—')}</td><td>${v.fb_url&&/^https:\/\//.test(v.fb_url)?`<a href="${esc(v.fb_url)}">Live</a>`:esc(v.fb_status||'—')}</td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">No videos in production yet. The first test video starts once the render pipeline is set up.</p>';
+ const fa=document.getElementById('fAgent').value,ft=document.getElementById('fType').value;const es=events.filter(e=>(!fa||e.agent===fa)&&(!ft||e.type===ft));
+ document.getElementById('log').innerHTML=es.length?`<table class="stack"><thead><tr><th>Time</th><th>Agent</th><th>Type</th><th>Event</th></tr></thead><tbody>${es.slice(0,200).map(e=>`<tr><td style="white-space:nowrap">${fmt(e.at)}</td><td>${esc(e.agent)}</td><td>${esc(e.type)}</td><td>${esc(e.message)}</td></tr>`).join('')}</tbody></table>`:'<p class="empty">No events match.</p>';
+}
+function opts(id,vals){const el=document.getElementById(id),cur=el.value,first=el.options[0].outerHTML;el.innerHTML=first+[...new Set(vals)].filter(Boolean).sort().map(v=>`<option>${esc(v)}</option>`).join('');el.value=cur}
+['fStatus','fAgent','fType'].forEach(i=>document.getElementById(i).onchange=tables);
+function render(){draw();counters();tables();opts('fStatus',videos.map(v=>v.status));opts('fAgent',events.map(e=>e.agent));opts('fType',events.map(e=>e.type));if(sel)pick(sel);
+ document.getElementById('sync').textContent='Last synchronised '+fmt(state.last_sync)+' · read-only view'}
+counters();tables();
+const timer=setTimeout(()=>{document.getElementById('sync').textContent='The database did not answer. Showing nothing rather than guessing.'},10000);
+(async()=>{const db=await claude.use('db');if(!db){clearTimeout(timer);document.getElementById('sync').textContent='Database unavailable in this view.';return}
+ const done=()=>{clearTimeout(timer);render()};
+ db.collection('agents').onSnapshot(q=>{agents={};q.docs.forEach(d=>agents[d.id]=d.data());done()},()=>{});
+ db.doc('state/summary').onSnapshot(d=>{state=d.exists?d.data():{};done()},()=>{});
+ db.collection('events').orderBy('at','desc').limit(300).onSnapshot(q=>{events=q.docs.map(d=>d.data());done()},()=>{});
+ db.collection('videos').onSnapshot(q=>{videos=q.docs.map(d=>({id:d.id,...d.data()}));done()},()=>{});
+ db.collection('blockers').onSnapshot(q=>{blockers=q.docs.map(d=>({id:d.id,...d.data()})).filter(b=>b.open!==false);done()},()=>{});
+ db.collection('quotas').onSnapshot(q=>{quotas=q.docs.map(d=>d.data());done()},()=>{});
+})();
+}
+</script>
+</body>
+</html>
