@@ -11,3 +11,10 @@ Owner approved TWA-20261211-T1 v6 as the design standard for all production vide
 - Audio: Kokoro af_heart at 1.08, original synthesized sneaky music, rotating 4 versions (0.3, owner choice 2026-12-11) and SFX,
   loudnorm -14 LUFS, true peak <= -1 dBFS.
 - Reference render: renders branch `renders/TWA-20261211-T1/v6/`.
+
+
+## Update 2026-12-12: object characters are the main concept
+Owner liked both samples (A pop, B paper) and asked to alternate them in production, with colours
+adjustable per clip. Engine: `pipeline/objtoon.py`. Theme alternates automatically (`render.pick_theme`);
+`"colors"` in a job overrides the palette. Every scene uses a different layout and background colour;
+character and title positions mirror scene to scene. All characters are original drawings.

@@ -18,14 +18,25 @@ Office page DB: artifact `1f435e28-ba74-49fb-9fa3-cee22231bb36` (collections `ag
 3. Research each topic from primary sources only (government, airline/airport, card network, IATA,
    WHO/CDC, official tourism boards). Every on-screen or narrated claim must map to a fact with a URL
    you opened today. No made-up numbers; prefer "can", "often", "check" wording.
-4. Format (locked by owner on 2026-12-11, reference `jobs/TWA-20261211-T1.json` v6): style `"flat"`,
+4. Format (owner 2026-12-11, updated 2026-12-12): style `"flat"`,
    voice `af_heart`, `voice_speed` 1.08, `bed_volume` 0.3, music: leave `"music"` unset; render.py rotates the owner's 6 approved beds (4 sneaky versions + tropical + futurebass) by date and clip number, 5 scenes, 38–50 s total, English narration.
-   - Scene 1 `skit_hook`: open with context ("Trick question! When you ..."), then the A-or-B choice.
-   - Scenes 2–5: `skit_trap`, `skit_receipt`, `skit_nope`, `skit_win`.
-   - For topics that are not about money set `"money": false` on skit_receipt and skit_win (no flying banknotes or coin rain).
-   - The device shows `"title"` (e.g. `"PAY IN:"`, `"SEAT:"`, `"BAG:"`) and two `"options"`.
-     Keep option labels to 1 word, stickers to about 4 words, all caps.
+   - MAIN CONCEPT (owner 2026-12-12): living travel-object characters (`pipeline/objtoon.py`).
+     Reference jobs: `jobs/TWA-20261212-S1.json` (pop) and `-S2.json` (paper). Leave `"theme"` unset:
+     render.py alternates pop / paper by date and clip number. Optional `"colors"`:
+     `{"backgrounds": ["#hex", ...], "accent": "#hex"}` to choose the palette by hand (one colour per scene,
+     cycling); unset = palette shuffled per video, so every clip and every scene gets new colours.
+   - Scene types (vary the order/mix; do not reuse one pattern every day):
+     `obj_hook` {hero, context[1-2 lines], options[[LABEL, character]x2], sticker} ·
+     `obj_versus` {left/right [LABEL, character], loser "left"|"right", stamp, note, source} ·
+     `obj_list` {hero, expr, items[2-3], sticker, source} ·
+     `obj_rules` {hero, heading, checks[2-3], source, sticker} ·
+     `obj_cta` {cast[3 characters], sticker, note, save}.
+     Characters: suitcase, backpack, powerbank, rulebook, flame, passport, ticket, globe, pin, bottle
+     (add new original objects to `OBJ` in objtoon.py when a topic needs one).
+     Pick heroes that fit the topic (bottle for water, passport for documents, globe for jet lag ...).
+   - Keep labels 1-2 words, stickers about 4 words, list items/checks about 3 words, all caps.
    - Source stickers (`"source": "SOURCE: ..."`) on the scenes that quote a source.
+   - Old `skit_*` presenter scenes still render but are no longer the default.
    - `publishing`: youtube_title (≤ 70 chars, ends `#Shorts`), youtube_description, facebook_caption,
      disclosures ("Narration is AI-generated (synthetic voice). Visuals are original animation.").
    - `research.facts` with claim + source + source_type; `exceptions`; `risk_notes`.

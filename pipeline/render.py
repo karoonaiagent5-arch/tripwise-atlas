@@ -152,6 +152,17 @@ def scene_clip(src, color, dur, out):
 SNEAKY_SET = ["sneaky", "tropical", "sneaky_glock", "futurebass", "sneaky_clar", "sneaky_lofi"]  # owner 2026-12-11/12: 4 sneaky + tropical + futurebass
 
 
+def pick_theme(video_id):
+    """Owner 2026-12-12: alternate the two object-character looks (pop / paper) clip to clip and day to day."""
+    import re, zlib
+    m = re.match(r"TWA-(\d{8})-(\d+)$", video_id)
+    if m:
+        from datetime import date
+        d = date(int(m[1][:4]), int(m[1][4:6]), int(m[1][6:]))
+        return ("pop", "paper")[(d.toordinal() + int(m[2])) % 2]
+    return ("pop", "paper")[zlib.crc32(video_id.encode()) % 2]
+
+
 def pick_music(video_id):
     """Rotate the four sneaky versions so the 3 clips of a day differ and the set shifts day to day."""
     import re, zlib
@@ -294,7 +305,8 @@ def main():
         elif g and g["type"].startswith("obj_"):
             import objtoon
             for at, name in objtoon.render_scene(s, len(scenes), len(job["scenes"]), dur, clip,
-                                                 theme=job.get("theme", "pop"), video_id=job["video_id"]):
+                                                 theme=job.get("theme") or pick_theme(job["video_id"]),
+                                                 video_id=job["video_id"], colors=job.get("colors")):
                 cues.append((t + at, name))
         elif g:
             import motion

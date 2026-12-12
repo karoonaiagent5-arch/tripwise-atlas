@@ -198,14 +198,17 @@ def sticker_wrap(inner, theme):
 
 
 class Look:
-    def __init__(self, theme, vid, idx):
+    def __init__(self, theme, vid, idx, colors=None):
+        """colors (optional, from the job): {"backgrounds": [...], "accent": "#hex"} to pick the palette by hand."""
         self.theme = theme
+        colors = colors or {}
         r = random.Random(zlib.crc32(f"{vid}".encode()))
-        pal = POP[:] if theme == "pop" else PAPER[:]
-        r.shuffle(pal)
+        pal = list(colors.get("backgrounds") or (POP if theme == "pop" else PAPER))
+        if not colors.get("backgrounds"):
+            r.shuffle(pal)
         self.pal = pal; self.idx = idx; self.rng = random.Random(zlib.crc32(f"{vid}-{idx}".encode()))
         self.bg = pal[idx % len(pal)]; self.prev = pal[(idx - 1) % len(pal)]
-        self.accent = POP[(POP.index(self.bg) + 3) % len(POP)] if theme == "pop" else POP[(idx * 3 + 1) % len(POP)]
+        self.accent = colors.get("accent") or (POP[(POP.index(self.bg) + 3) % len(POP)] if self.bg in POP else POP[(idx * 3 + 1) % len(POP)])
         self.flip = idx % 2 == (1 if theme == "pop" else 0)
 
     def defs(self):
@@ -458,8 +461,8 @@ def scene_cta(g, t, d, look, cue):
 SCENES = {"obj_hook": scene_hook, "obj_versus": scene_versus, "obj_list": scene_list, "obj_rules": scene_rules, "obj_cta": scene_cta}
 
 
-def render_scene(scene, idx, n, dur, out, theme="pop", video_id="TWA"):
-    g = scene["graphic"]; look = Look(theme, video_id, idx)
+def render_scene(scene, idx, n, dur, out, theme="pop", video_id="TWA", colors=None):
+    g = scene["graphic"]; look = Look(theme, video_id, idx, colors)
     frames = int(round(dur * FPS))
     enc = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", f"{W}x{H}", "-r", str(FPS),
                             "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", str(out)],
