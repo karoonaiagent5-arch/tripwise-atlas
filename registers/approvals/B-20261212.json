@@ -8,10 +8,49 @@
   "gmail_thread_id": "1a2675c00244c82c",
   "deadline": "2026-12-12T15:00:00+07:00",
   "videos": [
-    {"video_id": "TWA-20261212-1", "version": 2, "slot": 1, "music": "sneaky"},
-    {"video_id": "TWA-20261212-2", "version": 2, "slot": 2, "music": "tropical"},
-    {"video_id": "TWA-20261212-3", "version": 2, "slot": 3, "music": "sneaky_glock"}
+    {
+      "video_id": "TWA-20261212-1",
+      "version": 2,
+      "slot": 1,
+      "music": "sneaky"
+    },
+    {
+      "video_id": "TWA-20261212-2",
+      "version": 2,
+      "slot": 2,
+      "music": "tropical"
+    },
+    {
+      "video_id": "TWA-20261212-3",
+      "version": 2,
+      "slot": 3,
+      "music": "sneaky_glock"
+    }
   ],
   "reminder_sent": false,
-  "closed": false
+  "closed": true,
+  "outcome": "APPROVED_ALL_SCHEDULED",
+  "approval_message_id": "1a267ac8d354c4f4",
+  "approved_at": "2026-12-12T07:34:38+07:00",
+  "scheduled": [
+    {
+      "video_id": "TWA-20261212-1",
+      "slot_time": "18:00",
+      "youtube_id": "kcmslzj9r00",
+      "facebook_reel_id": "1165928236412124"
+    },
+    {
+      "video_id": "TWA-20261212-2",
+      "slot_time": "18:40",
+      "youtube_id": "gDHFC3FavFk",
+      "facebook_reel_id": "40489407074037171"
+    },
+    {
+      "video_id": "TWA-20261212-3",
+      "slot_time": "19:00",
+      "youtube_id": "TMZ1m_icFp8",
+      "facebook_reel_id": "1179520737756543"
+    }
+  ],
+  "confirmation_email_id": "1a26874bfee89d01"
 }
