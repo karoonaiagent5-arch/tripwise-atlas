@@ -1,0 +1,483 @@
+"""Object-character animation engine (owner request 2026-12-12).
+
+Living travel objects with faces and stick limbs act out each tip. Every scene type has its own
+composition, scenes alternate mirror layouts, and background colours rotate per scene and per video,
+so clips do not repeat one pattern. Two looks:
+  pop    - bold flat colour blocks, sunbursts, halftone dots, chunky outlined type
+  paper  - tinted notebook paper, sticker cut-outs with white borders, washi tape, doodles
+
+Frames are composed as SVG and rasterised with cairosvg, then piped to ffmpeg.
+All characters and art here are original.
+"""
+import io, math, random, subprocess, zlib
+from pathlib import Path
+
+import cairosvg
+from PIL import Image, ImageFont
+
+W, H, FPS = 1080, 1920, 30
+FONTS = Path(__file__).resolve().parent.parent / "assets" / "fonts"
+_ANTON = {}
+INK = "#1d1d1f"
+
+POP = ["#F2C94C", "#FF7A59", "#3DBFA5", "#7B6CF6", "#F25F8E", "#56A8F5", "#A3C94A", "#FF9F1C"]
+PAPER = ["#FFF4D6", "#E8F4FF", "#FCE8EF", "#E9F7E4", "#F1ECFF", "#FFEBDD"]
+
+
+def measure(s, size):
+    f = _ANTON.get(size)
+    if f is None:
+        f = _ANTON[size] = ImageFont.truetype(str(FONTS / "Anton-Regular.ttf"), size)
+    return f.getlength(s)
+
+
+def fit(s, size, maxw):
+    while size > 20 and measure(s, size) > maxw:
+        size -= 2
+    return size
+
+
+def esc(s):
+    return str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def ease(x):
+    x = max(0.0, min(1.0, x)); return 1 - (1 - x) ** 3
+
+
+def back(x):
+    x = max(0.0, min(1.0, x)); c = 1.70158
+    return 1 + (c + 1) * (x - 1) ** 3 + c * (x - 1) ** 2
+
+
+def seg(t, a, d):
+    return max(0.0, min(1.0, (t - a) / d)) if d > 0 else float(t >= a)
+
+
+def mix(c1, c2, p):
+    a = [int(c1[i:i + 2], 16) for i in (1, 3, 5)]; b = [int(c2[i:i + 2], 16) for i in (1, 3, 5)]
+    return "#%02x%02x%02x" % tuple(int(a[i] + (b[i] - a[i]) * p) for i in range(3))
+
+
+# ---------------------------------------------------------------- characters (100 x 120 box)
+OBJ = {
+    "suitcase": (30, 40, 96, (50, 66), False,
+                 '<path d="M40 40v-8h20v8" fill="none" stroke="#3a2a1a" stroke-width="3.5"/>'
+                 '<rect x="20" y="40" width="60" height="56" rx="8" fill="#f28c3a" stroke="#3a2a1a" stroke-width="2.4"/>'
+                 '<path d="M34 40v56M66 40v56" stroke="#d9702a" stroke-width="4"/>'),
+    "backpack": (28, 34, 96, (50, 60), False,
+                 '<path d="M40 34q10 -10 20 0" fill="none" stroke="#2f5a2a" stroke-width="3.5"/>'
+                 '<rect x="22" y="34" width="56" height="62" rx="16" fill="#6aa84f" stroke="#2f5a2a" stroke-width="2.4"/>'
+                 '<rect x="30" y="74" width="40" height="18" rx="6" fill="#5a9442" stroke="#2f5a2a" stroke-width="1.6"/>'),
+    "powerbank": (22, 30, 98, (50, 54), False,
+                  '<rect x="28" y="30" width="44" height="68" rx="9" fill="#7fd1ae" stroke="#1f5a48" stroke-width="2.4"/>'
+                  '<rect x="44" y="26" width="12" height="6" rx="2" fill="#1f5a48"/>'
+                  '<rect x="36" y="74" width="28" height="18" rx="3" fill="#1f5a48"/>'
+                  '<rect x="39" y="77" width="6" height="12" fill="#c8ff6a"/><rect x="47" y="77" width="6" height="12" fill="#c8ff6a"/>'
+                  '<rect x="55" y="77" width="6" height="12" fill="#c8ff6a" class="bar3"/>'),
+    "rulebook": (26, 32, 96, (50, 58), True,
+                 '<rect x="24" y="32" width="52" height="64" rx="4" fill="#3b5bdb" stroke="#1c2d77" stroke-width="2.4"/>'
+                 '<rect x="24" y="32" width="8" height="64" fill="#2c47b8"/>'
+                 '<rect x="38" y="78" width="30" height="10" rx="2" fill="#fff" fill-opacity=".9"/>'),
+    "flame": (24, 28, 96, (50, 68), False,
+              '<path d="M50 28C58 44 76 50 76 72A26 24 0 0 1 24 72C24 58 34 52 36 42C40 52 44 54 46 50C48 42 46 36 50 28Z" '
+              'fill="#ff8a3d" stroke="#a83c12" stroke-width="2.4"/>'
+              '<path d="M50 56C56 64 64 68 62 78A12 11 0 0 1 38 78C38 70 46 66 50 56Z" fill="#ffd23f"/>'),
+    "passport": (24, 30, 96, (50, 58), True,
+                 '<rect x="26" y="30" width="48" height="66" rx="4" fill="#24407a" stroke="#14244a" stroke-width="2.4"/>'
+                 '<rect x="26" y="30" width="6" height="66" fill="#1b3160"/>'
+                 '<circle cx="53" cy="82" r="7" fill="none" stroke="#e8c35a" stroke-width="2"/>'),
+    "ticket": (32, 42, 88, (48, 64), False,
+               '<path d="M18 42h64v14a6 6 0 0 0 0 12v20h-64v-20a6 6 0 0 0 0 -12z" fill="#f6a8c8" stroke="#a24d76" stroke-width="2.4"/>'
+               '<path d="M70 46v38" stroke="#a24d76" stroke-dasharray="3 3"/>'),
+    "globe": (26, 32, 92, (50, 58), False,
+              '<path d="M50 84v8M38 96h24" stroke="#5b4a3a" stroke-width="4" stroke-linecap="round"/>'
+              '<circle cx="50" cy="58" r="26" fill="#6fb7ea" stroke="#2f5f86" stroke-width="2.4"/>'
+              '<path d="M32 46q8 -6 14 2q-2 8 -10 6zM56 64q10 -4 14 4q-4 10 -12 8q-6 -6 -2 -12z" fill="#7cc46a"/>'),
+    "pin": (24, 28, 96, (50, 52), False,
+            '<path d="M50 96C38 78 26 66 26 52a24 24 0 0 1 48 0c0 14 -12 26 -24 44z" fill="#e8513f" stroke="#8a2a1f" stroke-width="2.4"/>'
+            '<circle cx="50" cy="52" r="15" fill="#fff"/>'),
+    "bottle": (18, 24, 98, (50, 66), False,
+               '<rect x="43" y="16" width="14" height="10" rx="2" fill="#2f6f86"/>'
+               '<path d="M42 26h16q0 8 8 14v52q0 6 -6 6h-20q-6 0 -6 -6v-52q8 -6 8 -14z" fill="#bfe7f5" stroke="#2f6f86" stroke-width="2.4"/>'
+               '<rect x="34" y="58" width="32" height="18" fill="#56a8f5"/>'),
+}
+
+
+def face(fx, fy, t, expr, look, L, seed):
+    lx, ly = look[0] * 2.2, look[1] * 1.6
+    blink = (t + seed * 0.7) % 3.6 < 0.12
+    o = []
+    if expr == "sleep" or blink:
+        o.append(f'<path d="M{fx-11} {fy}q4 3 8 0M{fx+3} {fy}q4 3 8 0" stroke="{L}" stroke-width="2.4" fill="none" stroke-linecap="round"/>')
+    else:
+        r = 6 if expr == "shock" else 4.4
+        for ex in (fx - 7, fx + 7):
+            o.append(f'<ellipse cx="{ex}" cy="{fy}" rx="{r}" ry="{r*1.2:.1f}" fill="#fff" stroke="{L}" stroke-width="1.8"/>'
+                     f'<circle cx="{ex+lx:.1f}" cy="{fy+1+ly:.1f}" r="{2.4 if expr != "shock" else 2}" fill="{INK}"/>')
+    bro = {"angry": (3, -1), "sad": (-3, 1), "smug": (1, 0), "shock": (-2, -2)}.get(expr, (0, 0))
+    o.append(f'<path d="M{fx-12} {fy-9+bro[1]}l8 {bro[0]}M{fx+12} {fy-9+bro[1]}l-8 {bro[0]}" stroke="{L}" stroke-width="2" stroke-linecap="round"/>')
+    if expr in ("happy", "cheer"):
+        o.append(f'<path d="M{fx-9} {fy+8}h18q-1 10 -9 10q-8 0 -9 -10z" fill="#fff" stroke="{L}" stroke-width="2" stroke-linejoin="round"/>')
+    elif expr == "shock":
+        o.append(f'<ellipse cx="{fx}" cy="{fy+13}" rx="5" ry="6.5" fill="#5a1f2a" stroke="{L}" stroke-width="1.8"/>')
+    elif expr == "sad":
+        o.append(f'<path d="M{fx-7} {fy+14}q7 -6 14 0" stroke="{L}" stroke-width="2.2" fill="none" stroke-linecap="round"/>'
+                 f'<path d="M{fx+17} {fy-14}q-3.5 6 0 7.5q3.5 -1.5 0 -7.5z" fill="#8fd3f0" stroke="{INK}" stroke-width="1"/>')
+    elif expr == "smug":
+        o.append(f'<path d="M{fx-6} {fy+10}q8 5 13 -3" stroke="{L}" stroke-width="2.2" fill="none" stroke-linecap="round"/>')
+    else:
+        o.append(f'<path d="M{fx-6} {fy+9}q6 4.5 12 0" stroke="{L}" stroke-width="2.2" fill="none" stroke-linecap="round"/>')
+    return "".join(o)
+
+
+def arms(hw, cy, t, pose, seed):
+    lim = f'stroke="{INK}" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"'
+    wv = math.sin(t * 9 + seed) * 6
+    L, R = 50 - hw, 50 + hw
+    p = {
+        "idle": (f"M{L} {cy}q-9 4 -12 14", f"M{R} {cy}q9 4 12 14"),
+        "wave": (f"M{L} {cy}q-9 4 -12 14", f"M{R} {cy}q10 -4 13 {-20 + wv:.1f}"),
+        "cheer": (f"M{L} {cy}q-10 -6 -12 {-22 - wv:.1f}", f"M{R} {cy}q10 -6 12 {-22 + wv:.1f}"),
+        "point": (f"M{L} {cy}q-9 4 -12 14", f"M{R} {cy}l20 -6"),
+        "shrug": (f"M{L} {cy}q-12 -2 -14 -12", f"M{R} {cy}q12 -2 14 -12"),
+        "hold": (f"M{L} {cy}q-6 10 4 16", f"M{R} {cy}q6 10 -4 16"),
+        "stop": (f"M{L} {cy}q-9 4 -12 14", f"M{R} {cy}q12 0 16 -14"),
+    }[pose]
+    hands = ""
+    if pose == "stop":
+        hands = f'<circle cx="{R+16}" cy="{cy-16}" r="4.5" fill="#fff" stroke="{INK}" stroke-width="2"/>'
+    return f'<path d="{p[0]}" {lim}/><path d="{p[1]}" {lim}/>' + hands
+
+
+def char(kind, x, y, s, t, expr="happy", pose="idle", look=(0, 0), seed=0, squash=0.0, rot=0.0, flip=False):
+    """Object character with its feet at (x, y); s = pixels per box unit (box is 100 x 120)."""
+    hw, top, bot, (fx, fy), dark, body = OBJ[kind]
+    L = "#fff" if dark else INK
+    lim = f'stroke="{INK}" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"'
+    bob = math.sin(t * 6 + seed) * 1.5 if pose != "idle" else math.sin(t * 2.5 + seed) * 0.8
+    legs = f'<path d="M42 {bot}V112h-7M58 {bot}V112h7" {lim}/>'
+    cy = (top + bot) / 2
+    sx = (-1 if flip else 1) * (1 + squash * 0.25); sy = 1 - squash * 0.25
+    return (f'<g transform="translate({x:.1f} {y:.1f}) rotate({rot:.2f}) scale({s*sx:.3f} {s*sy:.3f}) translate(-50 -114)">'
+            f'<ellipse cx="50" cy="114" rx="26" ry="3.5" fill="#000" fill-opacity=".18"/>{legs}'
+            f'<g transform="translate(0 {bob:.2f})">{arms(hw, cy, t, pose, seed)}{body}{face(fx, fy, t, expr, look, L, seed)}</g></g>')
+
+
+# ---------------------------------------------------------------- type & decor
+def label(s, x, y, size, fill="#fff", stroke=INK, sw=None, anchor="middle", rot=0.0, maxw=None, font="Anton"):
+    if maxw:
+        size = fit(s, size, maxw)
+    sw = sw if sw is not None else max(6, size * 0.12)
+    tr = f' transform="rotate({rot:.2f} {x:.1f} {y:.1f})"' if rot else ""
+    common = f'x="{x:.1f}" y="{y:.1f}" font-family="{font}" font-size="{size}" text-anchor="{anchor}"'
+    out = f'<g{tr}>'
+    if stroke:
+        out += f'<text {common} fill="{stroke}" stroke="{stroke}" stroke-width="{sw:.1f}" stroke-linejoin="round">{esc(s)}</text>'
+    return out + f'<text {common} fill="{fill}">{esc(s)}</text></g>'
+
+
+def chip(s, x, y, size, bg, fg="#fff", rot=0.0, p=1.0, theme="pop", maxw=900):
+    if p <= 0:
+        return ""
+    size = fit(s, size, maxw); w = measure(s, size) + size * 0.9; h = size * 1.35
+    sc = back(p)
+    border = f'stroke="{INK}" stroke-width="7"' if theme == "pop" else 'stroke="#fff" stroke-width="12"'
+    shadow = (f'<rect x="{-w/2+10:.1f}" y="{-h/2+12:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{h*.28:.1f}" fill="{INK}"/>' if theme == "pop"
+              else f'<rect x="{-w/2+6:.1f}" y="{-h/2+10:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{h*.28:.1f}" fill="#000" fill-opacity=".14"/>')
+    return (f'<g transform="translate({x:.1f} {y:.1f}) rotate({rot:.2f}) scale({sc:.3f})">{shadow}'
+            f'<rect x="{-w/2:.1f}" y="{-h/2:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{h*.28:.1f}" fill="{bg}" {border}/>'
+            f'<text x="0" y="{size*0.36:.1f}" font-family="Anton" font-size="{size}" text-anchor="middle" fill="{fg}">{esc(s)}</text></g>')
+
+
+def sticker_wrap(inner, theme):
+    """Paper theme: give a character a white sticker outline and a soft shadow."""
+    if theme != "paper":
+        return inner
+    return (f'<g transform="translate(8 12)" opacity=".12" filter="url(#flat)">{inner}</g>{inner}')
+
+
+class Look:
+    def __init__(self, theme, vid, idx):
+        self.theme = theme
+        r = random.Random(zlib.crc32(f"{vid}".encode()))
+        pal = POP[:] if theme == "pop" else PAPER[:]
+        r.shuffle(pal)
+        self.pal = pal; self.idx = idx; self.rng = random.Random(zlib.crc32(f"{vid}-{idx}".encode()))
+        self.bg = pal[idx % len(pal)]; self.prev = pal[(idx - 1) % len(pal)]
+        self.accent = POP[(POP.index(self.bg) + 3) % len(POP)] if theme == "pop" else POP[(idx * 3 + 1) % len(POP)]
+        self.flip = idx % 2 == (1 if theme == "pop" else 0)
+
+    def defs(self):
+        return ('<defs><filter id="stk" x="-20%" y="-20%" width="140%" height="140%">'
+                '<feMorphology in="SourceAlpha" operator="dilate" radius="9" result="d"/>'
+                '<feFlood flood-color="#ffffff"/><feComposite in2="d" operator="in" result="w"/>'
+                '<feOffset in="d" dx="6" dy="10" result="o"/><feFlood flood-color="#000" flood-opacity=".15"/><feComposite in2="o" operator="in" result="sh"/>'
+                '<feMerge><feMergeNode in="sh"/><feMergeNode in="w"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'
+                '<filter id="flat"><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"/></filter>'
+                '<pattern id="grid" width="54" height="54" patternUnits="userSpaceOnUse"><path d="M54 0H0V54" fill="none" stroke="#000" stroke-opacity=".07" stroke-width="2"/></pattern>'
+                '<pattern id="dots" width="36" height="36" patternUnits="userSpaceOnUse"><circle cx="9" cy="9" r="5" fill="#fff" fill-opacity=".22"/></pattern>'
+                '</defs>')
+
+    def background(self, t, motif):
+        bg = self.bg
+        if self.theme == "pop":
+            o = f'<rect width="{W}" height="{H}" fill="{bg}"/>'
+            if motif == "burst":
+                rays = "".join(f'<path d="M540 900L{540+1600*math.cos(a):.0f} {900+1600*math.sin(a):.0f}L{540+1600*math.cos(a+0.13):.0f} {900+1600*math.sin(a+0.13):.0f}Z"/>'
+                               for a in [i * 0.26 + t * 0.15 for i in range(24)])
+                o += f'<g fill="#fff" fill-opacity=".14">{rays}</g>'
+            elif motif == "stripes":
+                o += f'<g transform="translate({(t*40)%120:.1f} 0) rotate(-30 540 960)" fill="#fff" fill-opacity=".12">' + "".join(
+                    f'<rect x="{-1200+i*120}" y="-800" width="60" height="3600"/>' for i in range(30)) + '</g>'
+            elif motif == "split":
+                o += f'<rect x="{W/2}" width="{W/2}" height="{H}" fill="{self.accent}"/>'
+            elif motif == "blob":
+                o += f'<circle cx="{820 if not self.flip else 260}" cy="520" r="{420+math.sin(t*1.5)*14:.0f}" fill="#fff" fill-opacity=".18"/>'
+                o += f'<circle cx="{200 if not self.flip else 880}" cy="1500" r="300" fill="#000" fill-opacity=".06"/>'
+            o += f'<rect width="{W}" height="{H}" fill="url(#dots)" opacity=".5"/>'
+            return o
+        # paper
+        o = f'<rect width="{W}" height="{H}" fill="{bg}"/><rect width="{W}" height="{H}" fill="url(#grid)"/>'
+        o += f'<path d="M120 0V{H}" stroke="#e86a5a" stroke-opacity=".35" stroke-width="4"/>' if not self.flip else f'<path d="M{W-120} 0V{H}" stroke="#e86a5a" stroke-opacity=".35" stroke-width="4"/>'
+        r = random.Random(self.idx * 7 + 3)
+        for _ in range(5):
+            x, y = r.randint(120, 960), r.choice([r.randint(160, 420), r.randint(1480, 1800)])
+            col = POP[r.randint(0, len(POP) - 1)]
+            kind = r.randint(0, 2)
+            if kind == 0:
+                o += f'<path d="M{x} {y}l10 22l24 3l-18 16l5 24l-21 -12l-21 12l5 -24l-18 -16l24 -3z" fill="none" stroke="{col}" stroke-width="5" stroke-linejoin="round" opacity=".7"/>'
+            elif kind == 1:
+                o += f'<path d="M{x} {y}q20 -30 40 0t40 0t40 0" fill="none" stroke="{col}" stroke-width="6" stroke-linecap="round" opacity=".6"/>'
+            else:
+                o += f'<circle cx="{x}" cy="{y}" r="16" fill="none" stroke="{col}" stroke-width="5" opacity=".6"/>'
+        return o
+
+    def wipe(self, t):
+        """Entry transition: previous scene colour shrinks away in a circle (pop) or slides off (paper)."""
+        p = ease(seg(t, 0, 0.45))
+        if p >= 1 or self.idx == 0:
+            return ""
+        if self.theme == "pop":
+            r = 1300 * (1 - p)
+            cx = 540 + (300 if self.flip else -300)
+            return f'<circle cx="{cx}" cy="960" r="{r:.0f}" fill="{self.prev}"/>'
+        x = -W * p if not self.flip else W * p
+        return f'<rect x="{x:.0f}" width="{W}" height="{H}" fill="{self.prev}"/><rect x="{x:.0f}" width="{W}" height="{H}" fill="url(#grid)"/>'
+
+    def tape(self, x, y, w, rot):
+        if self.theme != "paper":
+            return ""
+        col = POP[(self.idx * 2 + 5) % len(POP)]
+        return f'<rect x="{x-w/2:.0f}" y="{y-18:.0f}" width="{w}" height="36" fill="{col}" fill-opacity=".55" transform="rotate({rot} {x} {y})"/>'
+
+    def title(self, s, t):
+        """Scene title in a different corner/size each scene."""
+        p = seg(t, 0.15, 0.35)
+        pos = [(540, 250, 0, 96), (300, 240, -4, 84), (780, 240, 4, 84), (320, 250, -3, 84), (540, 260, 3, 92)][self.idx % 5]
+        if self.theme == "pop":
+            return chip(s.upper(), pos[0], pos[1], pos[3], INK, "#fff", rot=pos[2], p=p, theme="pop", maxw=560)
+        return chip(s.upper(), pos[0], pos[1], pos[3], "#fff", INK, rot=pos[2], p=p, theme="paper", maxw=560) + self.tape(pos[0], pos[1] - pos[3] * 0.62, 140, pos[2] - 6)
+
+    def progress(self, idx, n):
+        y = 120; w = 150; gap = 22; x0 = (W - (n * w + (n - 1) * gap)) / 2
+        c = INK if self.theme == "paper" else "#fff"
+        return "".join(f'<rect x="{x0+i*(w+gap):.0f}" y="{y}" width="{w}" height="12" rx="6" fill="{c}" fill-opacity="{0.9 if i <= idx else 0.3}"/>' for i in range(n))
+
+
+# ---------------------------------------------------------------- scene types
+def opt_card(lb, kind, x, y, t, p, look, win=None, seed=0, s=4.2):
+    """An option = a character standing on a label plate."""
+    if p <= 0:
+        return ""
+    sc = back(p)
+    expr = "happy" if win else ("sad" if win is False else "smile")
+    pose = "cheer" if win else ("shrug" if win is False else "wave")
+    o = f'<g transform="translate({x:.0f} {y:.0f}) scale({sc:.3f})">'
+    o += sticker_wrap(char(kind, 0, 0, s, t, expr, pose, seed=seed), look.theme)
+    o += chip(lb, 0, 70, 64, "#fff" if look.theme == "paper" else look.accent, INK if look.theme == "paper" else "#fff", rot=-3 if seed % 2 else 3, theme=look.theme)
+    return o + "</g>"
+
+
+def scene_hook(g, t, d, look, cue):
+    o = look.background(t, "burst")
+    hero = g.get("hero", "powerbank")
+    ctx = g.get("context", [])
+    ctx_end = d * 0.42 if ctx else 0
+    hx = 540
+    p_in = ease(seg(t, 0.1, 0.5))
+    o += sticker_wrap(char(hero, hx, 1220 + (1 - p_in) * 500, 5.8, t, "shock" if t > ctx_end else "happy",
+                           "shrug" if t > ctx_end else "wave", look=(0, -1), seed=1), look.theme)
+    cue(0.15, "whoosh")
+    for i, line in enumerate(ctx):
+        a = 0.35 + i * 0.6
+        if t < ctx_end + 0.3:
+            o += chip(line, 540, 420 + i * 150, 70, [look.accent, "#fff"][i % 2], ["#fff", INK][i % 2] if look.theme == "pop" else INK,
+                      rot=[-3, 2][i % 2], p=seg(t, a, 0.3) * (1 - seg(t, ctx_end, 0.3)), theme=look.theme)
+            cue(a, "pop")
+    opts = g.get("options", [])
+    for i, (lb, kind) in enumerate(opts):
+        a = ctx_end + 0.3 + i * 0.35
+        side = -1 if i == 0 else 1
+        o += opt_card(lb, kind, 540 + side * 330, 700, t, seg(t, a, 0.4), look, seed=i + 2, s=3.4)
+        cue(a, "pop")
+    if opts:
+        p = seg(t, ctx_end + 1.1, 0.3)
+        if p > 0:
+            o += f'<g transform="translate(540 470) scale({back(p):.3f}) rotate({math.sin(t*4)*6:.1f})">' + label("?", 0, 60, 200, "#fff", INK, 14) + "</g>"
+    if g.get("sticker"):
+        o += chip(g["sticker"], 540, 1600, 76, "#e8513f", "#fff", rot=-3, p=seg(t, d * 0.7, 0.35), theme=look.theme, maxw=900)
+        cue(d * 0.7, "boing")
+    return o
+
+
+def scene_versus(g, t, d, look, cue):
+    o = look.background(t, "split") if look.theme == "pop" else look.background(t, "")
+    if look.theme == "paper":
+        o += f'<path d="M540 300V1250" stroke="{INK}" stroke-width="6" stroke-dasharray="18 14" stroke-linecap="round"/>'
+    L, R = g["left"], g["right"]
+    loser = g.get("loser", "left")
+    verdict = d * 0.45
+    for i, (lb, kind) in enumerate((L, R)):
+        x = 270 if i == 0 else 810
+        lost = (loser == "left") == (i == 0)
+        win = None if t < verdict else (not lost)
+        o += opt_card(lb, kind, x, 1050, t, seg(t, 0.2 + i * 0.3, 0.4), look, win=win, seed=i + 5, s=5.0)
+        cue(0.2 + i * 0.3, "pop")
+        if lost and t >= verdict:
+            p = back(seg(t, verdict, 0.3))
+            o += f'<g transform="translate({x} 760) scale({p:.3f}) rotate(-12)"><path d="M-130 -130L130 130M130 -130L-130 130" stroke="#e8513f" stroke-width="44" stroke-linecap="round"/></g>'
+    cue(verdict, "buzz")
+    pv = seg(t, 0.8, 0.3)
+    if pv > 0:
+        o += f'<g transform="translate(540 760) scale({back(pv):.3f}) rotate({-8+math.sin(t*3)*4:.1f})"><circle r="92" fill="{INK}"/>' + label("VS", 0, 34, 96, "#ffd23f", None) + "</g>"
+    if g.get("stamp"):
+        o += label(g["stamp"], 540, 470, 150, "#e8513f", INK if look.theme == "pop" else "#fff", 12, rot=-8) if t > verdict + 0.2 else ""
+    if g.get("note"):
+        o += chip(g["note"], 540, 1560, 64, "#fff" if look.theme == "pop" else look.accent, INK if look.theme == "pop" else "#fff", rot=2, p=seg(t, d * 0.6, 0.35), theme=look.theme)
+    if g.get("source"):
+        o += chip(g["source"], 540, 1700, 40, INK, "#fff", rot=0, p=seg(t, d * 0.7, 0.3), theme=look.theme)
+    return o
+
+
+def scene_list(g, t, d, look, cue):
+    o = look.background(t, "stripes")
+    left = not look.flip
+    hx = 260 if left else 820
+    o += sticker_wrap(char(g.get("hero", "flame"), hx, 1240, 5.6, t, g.get("expr", "shock"), "point" if left else "point",
+                           look=(1 if left else -1, 0), seed=3, flip=not left), look.theme)
+    items = g.get("items", [])
+    x0 = 500 if left else 80
+    for i, it in enumerate(items):
+        a = 0.5 + i * (d * 0.5 / max(1, len(items)))
+        p = seg(t, a, 0.35)
+        if p <= 0:
+            continue
+        y = 470 + i * 200
+        dx = (1 - ease(p)) * (500 if left else -500)
+        w = 500
+        o += f'<g transform="translate({x0+dx:.0f} {y})">'
+        if look.theme == "pop":
+            o += f'<rect x="8" y="10" width="{w}" height="150" rx="28" fill="{INK}"/><rect width="{w}" height="150" rx="28" fill="#fff" stroke="{INK}" stroke-width="7"/>'
+        else:
+            o += f'<rect width="{w}" height="150" rx="10" fill="#fff" transform="rotate({(-1)**i*1.5})"/>' + look.tape(w / 2, 0, 120, (-1) ** i * 4)
+        o += f'<circle cx="75" cy="75" r="44" fill="{POP[(i*2+look.idx)%len(POP)]}" stroke="{INK}" stroke-width="5"/>'
+        o += label(str(i + 1), 75, 101, 72, "#fff", INK, 7)
+        o += label(it, 140, 103, 64, INK, None, anchor="start", maxw=w - 160) + "</g>"
+        cue(a, "pop")
+    if g.get("sticker"):
+        o += chip(g["sticker"], 540 if not left else 600, 1110, 80, "#e8513f", "#fff", rot=-4, p=seg(t, d * 0.65, 0.35), theme=look.theme)
+        cue(d * 0.65, "boing")
+    if g.get("source"):
+        o += chip(g["source"], 540, 1650, 42, INK, "#fff", p=seg(t, d * 0.3, 0.3), theme=look.theme)
+    return o
+
+
+def scene_rules(g, t, d, look, cue):
+    o = look.background(t, "blob")
+    left = look.flip
+    hero = g.get("hero", "rulebook")
+    hx = 290 if left else 790
+    p_in = ease(seg(t, 0.1, 0.45))
+    o += sticker_wrap(char(hero, hx, 1250, 5.2, t, "smug", "stop" if t > d * 0.3 else "idle", look=(-1 if not left else 1, 0), seed=4, flip=not left,
+                           rot=(1 - p_in) * 40), look.theme)
+    checks = g.get("checks", [])
+    bx = 90 if not left else 450
+    o += f'<g transform="translate({bx} 400)">'
+    if look.theme == "pop":
+        o += f'<rect x="12" y="14" width="540" height="{110+len(checks)*150}" rx="34" fill="{INK}"/>'
+        o += f'<rect width="540" height="{110+len(checks)*150}" rx="34" fill="#fff" stroke="{INK}" stroke-width="8"/>'
+    else:
+        o += f'<rect width="540" height="{110+len(checks)*150}" rx="12" fill="#fff" transform="rotate(-1.5)"/>' + look.tape(270, 0, 180, 3)
+    o += label(g.get("heading", "THE RULE"), 270, 90, 64, INK, None, maxw=480)
+    for i, ck in enumerate(checks):
+        a = 0.6 + i * 0.7
+        p = seg(t, a, 0.3)
+        y = 170 + i * 150
+        o += f'<rect x="36" y="{y-18}" width="64" height="64" rx="12" fill="none" stroke="{INK}" stroke-width="6"/>'
+        if p > 0:
+            o += f'<path d="M48 {y+14}l14 16l30 -36" fill="none" stroke="#3cc46a" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="80" stroke-dashoffset="{80*(1-p):.1f}"/>'
+            cue(a, "ding")
+        o += label(ck, 124, y + 36, 54, INK, None, anchor="start", maxw=390)
+    o += "</g>"
+    if g.get("source"):
+        o += chip(g["source"], 540, 1640, 42, INK, "#fff", p=seg(t, 0.4, 0.3), theme=look.theme)
+    if g.get("sticker"):
+        o += chip(g["sticker"], hx, 1520, 78, "#3cc46a", "#fff", rot=3, p=seg(t, d * 0.7, 0.35), theme=look.theme)
+        cue(d * 0.7, "boing")
+    return o
+
+
+def scene_cta(g, t, d, look, cue):
+    o = look.background(t, "burst")
+    cast = g.get("cast", ["powerbank", "backpack", "suitcase"])
+    n = len(cast)
+    for i, kind in enumerate(cast):
+        x = 540 + (i - (n - 1) / 2) * 300
+        jump = abs(math.sin(t * 5 + i * 1.3)) * 60 if t > 0.5 else 0
+        p = seg(t, 0.1 + i * 0.2, 0.4)
+        if p > 0:
+            o += sticker_wrap(char(kind, x, 1240 - jump, 4.0 * back(p), t, "happy", "cheer", seed=i + 7), look.theme)
+            cue(0.1 + i * 0.2, "pop")
+    o += chip(g.get("sticker", "TIP!"), 540, 560, 110, "#3cc46a", "#fff", rot=-3, p=seg(t, 0.5, 0.4), theme=look.theme, maxw=940)
+    cue(0.5, "ding")
+    if g.get("note"):
+        o += chip(g["note"], 540, 720, 48, "#fff", INK, rot=2, p=seg(t, 1.0, 0.35), theme=look.theme, maxw=940)
+    o += chip(g.get("save", "SAVE FOR YOUR NEXT TRIP"), 540, 1560, 56, "#ffd23f", INK, rot=-2, p=seg(t, d - 3.0, 0.4), theme=look.theme, maxw=940)
+    cue(max(0.1, d - 3.0), "pop")
+    # confetti
+    r = random.Random(look.idx)
+    for k in range(40):
+        x = r.uniform(0, W); sp = r.uniform(200, 420); y = (r.uniform(-400, 0) + (t - 0.4) * sp)
+        if t > 0.4 and -50 < y < H:
+            col = POP[k % len(POP)]
+            o += f'<rect x="{x:.0f}" y="{y:.0f}" width="18" height="30" fill="{col}" transform="rotate({(t*200+k*37)%360:.0f} {x:.0f} {y:.0f})"/>'
+    return o
+
+
+SCENES = {"obj_hook": scene_hook, "obj_versus": scene_versus, "obj_list": scene_list, "obj_rules": scene_rules, "obj_cta": scene_cta}
+
+
+def render_scene(scene, idx, n, dur, out, theme="pop", video_id="TWA"):
+    g = scene["graphic"]; look = Look(theme, video_id, idx)
+    frames = int(round(dur * FPS))
+    enc = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", f"{W}x{H}", "-r", str(FPS),
+                            "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", str(out)],
+                           stdin=subprocess.PIPE)
+    cues = {}
+
+    def cue(at, name):
+        cues.setdefault(round(at, 2), name)
+
+    fn = SCENES[g["type"]]
+    for f in range(frames):
+        t = f / FPS
+        body = fn(g, t, dur, look, cue)
+        svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">{look.defs()}{body}'
+               f'{look.title(scene.get("on_screen", ""), t)}{look.progress(idx, n)}{look.wipe(t)}</svg>')
+        png = cairosvg.svg2png(bytestring=svg.encode())
+        enc.stdin.write(Image.open(io.BytesIO(png)).convert("RGBA").tobytes())
+    enc.stdin.close(); enc.wait()
+    if idx > 0:
+        cue(0.0, "whoosh")
+    return sorted(cues.items())

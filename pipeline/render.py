@@ -291,6 +291,11 @@ def main():
             import toon
             for at, name in toon.render_scene(s, len(scenes), len(job["scenes"]), dur, clip, footage=src, style=job.get("style", "toon")):
                 cues.append((t + at, name))
+        elif g and g["type"].startswith("obj_"):
+            import objtoon
+            for at, name in objtoon.render_scene(s, len(scenes), len(job["scenes"]), dur, clip,
+                                                 theme=job.get("theme", "pop"), video_id=job["video_id"]):
+                cues.append((t + at, name))
         elif g:
             import motion
             motion.render_scene(s, len(scenes), len(job["scenes"]), dur, clip, footage=src)
