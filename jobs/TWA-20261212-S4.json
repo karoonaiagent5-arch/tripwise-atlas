@@ -1,0 +1,164 @@
+{
+  "video_id": "TWA-20261212-S4",
+  "version": 1,
+  "status": "SAMPLE_ONLY",
+  "pillar": "Flights & Airports",
+  "traveler_category": [
+    "solo",
+    "couples",
+    "families",
+    "friends"
+  ],
+  "geographic_scope": "US FAA rule; most airlines worldwide apply similar limits, check your airline",
+  "voice": "af_heart",
+  "research": {
+    "verified_on": "2026-12-12",
+    "revalidate_on": "2027-06-12",
+    "facts": [
+      {
+        "claim": "Spare lithium batteries, including power banks, must be carried in carry-on baggage only.",
+        "source": "https://www.faa.gov/hazmat/packsafe/lithium-batteries",
+        "source_type": "government (US FAA)"
+      },
+      {
+        "claim": "If a bag is checked at the gate or planeside, spare lithium batteries must be removed and kept with the passenger in the cabin.",
+        "source": "https://www.faa.gov/hazmat/packsafe/lithium-batteries",
+        "source_type": "government (US FAA)"
+      },
+      {
+        "claim": "Lithium ion batteries can overheat and undergo thermal runaway, which can occur without warning.",
+        "source": "https://www.faa.gov/hazmat/packsafe/lithium-batteries",
+        "source_type": "government (US FAA)"
+      },
+      {
+        "claim": "Lithium ion batteries are limited to 100 Wh per battery; up to two spares of 101-160 Wh with airline approval; terminals must be protected from short circuit.",
+        "source": "https://www.faa.gov/hazmat/packsafe/lithium-batteries",
+        "source_type": "government (US FAA)"
+      },
+      {
+        "claim": "Many airlines may have stricter quantity and Wh limits.",
+        "source": "https://www.faa.gov/hazmat/packsafe/lithium-batteries",
+        "source_type": "government (US FAA)"
+      }
+    ],
+    "exceptions": [
+      "Rules shown are the US FAA's; other regulators and airlines may be stricter."
+    ],
+    "risk_notes": "Only the 100 Wh figure from the FAA page is stated."
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "Trick question! When you fly with a power bank, does it go in your checked bag, or your carry-on? Pick wrong, and it can get taken out of your bag.",
+      "on_screen": "Trick question!",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_hook",
+        "hero": "powerbank",
+        "context": [
+          "WHEN YOU FLY...",
+          "...WITH A POWER BANK"
+        ],
+        "options": [
+          [
+            "CABIN",
+            "backpack"
+          ],
+          [
+            "CHECKED",
+            "suitcase"
+          ]
+        ],
+        "sticker": "ONE IS A NO-GO!"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "Checked bag feels easier, right? Nope! The F A A says spare lithium batteries and power banks go in carry-on baggage only.",
+      "on_screen": "The trap",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_versus",
+        "left": [
+          "CHECKED",
+          "suitcase"
+        ],
+        "right": [
+          "CABIN",
+          "backpack"
+        ],
+        "loser": "left",
+        "stamp": "NOPE",
+        "note": "POWER BANKS = CARRY-ON ONLY",
+        "source": "SOURCE: FAA"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "Why? The F A A warns lithium batteries can overheat into thermal runaway, and that can happen without warning.",
+      "on_screen": "Plot twist",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_list",
+        "hero": "flame",
+        "items": [
+          "OVERHEATING",
+          "THERMAL RUNAWAY",
+          "NO WARNING"
+        ],
+        "sticker": "CAN OVERHEAT",
+        "source": "SOURCE: FAA"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "Keep each one at or under one hundred watt hours, protect the ends from short circuits, and check your airline. Many are stricter.",
+      "on_screen": "Pack smart",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_rules",
+        "hero": "rulebook",
+        "heading": "PACK SMART",
+        "checks": [
+          "UP TO 100 WH",
+          "PROTECT THE ENDS",
+          "ASK YOUR AIRLINE"
+        ],
+        "source": "SOURCE: FAA",
+        "sticker": "CHECK!"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "Bag checked at the gate? Take the power bank out and keep it with you. Save this before your next flight!",
+      "on_screen": "Cabin only",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_cta",
+        "cast": [
+          "powerbank",
+          "backpack",
+          "passport"
+        ],
+        "sticker": "CABIN ONLY!",
+        "note": "GATE-CHECKED BAG? TAKE IT OUT",
+        "save": "SAVE FOR YOUR NEXT FLIGHT"
+      }
+    }
+  ],
+  "publishing": {
+    "youtube_title": "Power bank on a plane: checked bag or carry-on? #Shorts",
+    "youtube_description": "Spare lithium batteries and power banks go in your carry-on only, per the FAA. They can overheat without warning. Keep each at or under 100 Wh, protect the terminals, and check your airline's rules.\n\nSource: FAA PackSafe\n\nBetter Tips. Better Trips.\n\n#travel #traveltips #flying #travelhacks",
+    "facebook_caption": "Power bank: checked bag or carry-on? ✈️🔋 One of these can get it pulled from your bag. Here's the rule.\n\n#travel #traveltips #flying #travelhacks",
+    "disclosures": [
+      "Narration is AI-generated (synthetic voice). Visuals are original animation."
+    ]
+  },
+  "style": "flat",
+  "disclosure": "Narration is AI-generated (synthetic voice). Visuals are original animation.",
+  "voice_speed": 1.08,
+  "bed_volume": 0.3,
+  "theme": "blob",
+  "note": "Style sample for owner review, not for posting",
+  "music": "tropical"
+}
