@@ -18,3 +18,7 @@ Owner liked both samples (A pop, B paper) and asked to alternate them in product
 adjustable per clip. Engine: `pipeline/objtoon.py`. Theme alternates automatically (`render.pick_theme`);
 `"colors"` in a job overrides the palette. Every scene uses a different layout and background colour;
 character and title positions mirror scene to scene. All characters are original drawings.
+
+Update (same day): owner picked sample E (vintage people) with more colour and added it to the rotation:
+pop / paper / vintage. In vintage the cast are original 1930s-style people (pie-cut eyes, white gloves,
+coloured outfits) who hold the scene's travel object; muted print colours, sun rays, film grain.

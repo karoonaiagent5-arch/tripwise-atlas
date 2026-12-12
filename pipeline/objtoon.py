@@ -187,6 +187,9 @@ def chip(s, x, y, size, bg, fg="#fff", rot=0.0, p=1.0, theme="pop", maxw=900):
             bg, fg = INK, (CREAM if theme == "vintage" else "#fff")
         else:
             fg = INK
+    if theme == "vintage" and bg.lower() not in ("#fff", "#ffffff"):
+        bg = VMAP.get(bg.lower(), bg if bg in (VRED, VTEAL, VNAVY, INK) else VTEAL)
+        fg = INK if bg == VMUST else CREAM
     if theme == "blob" and bg.lower() not in ("#fff", "#ffffff", INK):
         bg = "#4A6FA5" if bg.lower() != "#e8513f" else bg
     inked = theme in ("pop", "doodle", "vintage", "blob")
@@ -214,7 +217,7 @@ class Look:
         _THEME["v"] = theme
         base = {"pop": POP, "paper": PAPER, "doodle": ["#FFFFFF", "#FFF3B0", "#D8F3DC", "#FFD6E0", "#D6E4FF", "#FFE5CC"],
                 "blob": ["#FBF8F2", "#EAF2FB", "#FDF0E4", "#EEF6EC", "#F6EEF8"],
-                "vintage": ["#E9DFC7", "#E2D5B8", "#EDE3CC", "#DCCFAF", "#E6D9BE"]}[theme]
+                "vintage": ["#E8C872", "#9CC5B9", "#E79A86", "#C9D7A2", "#E6B8C0", "#A9C4D9"]}[theme]
         pal = list(colors.get("backgrounds") or base)
         if not colors.get("backgrounds"):
             r.shuffle(pal)
@@ -226,6 +229,8 @@ class Look:
             self.accent = colors.get("accent") or INK
         elif theme == "blob":
             self.accent = colors.get("accent") or "#4A6FA5"
+        elif theme == "vintage":
+            self.accent = colors.get("accent") or [VRED, VTEAL, VNAVY][idx % 3]
 
     def defs(self):
         return ('<defs><filter id="stk" x="-20%" y="-20%" width="140%" height="140%">'
@@ -286,6 +291,8 @@ class Look:
         """Colour for accents: black ink in the mono themes, blue family in blob."""
         if self.theme in MONO:
             return INK
+        if self.theme == "vintage":
+            return VMAP.get(col.lower(), [VRED, VTEAL, VMUST, VNAVY][POP.index(col) % 4] if col in POP else VTEAL)
         if self.theme == "blob" and col not in ("#e8513f",):
             return "#4A6FA5"
         return col
@@ -311,7 +318,7 @@ class Look:
         else:  # vintage: sun rays, vignette, grain, scratches, flicker
             rays = "".join(f'<path d="M540 960L{540+1700*math.cos(a):.0f} {960+1700*math.sin(a):.0f}L{540+1700*math.cos(a+0.11):.0f} {960+1700*math.sin(a+0.11):.0f}Z"/>'
                            for a in [i * 0.22 for i in range(29)])
-            o += f'<g fill="#8a6a3a" fill-opacity=".10">{rays}</g>'
+            o += f'<g fill="#fff8e6" fill-opacity=".22">{rays}</g>'
         return o
 
     def overlay(self, t):
@@ -564,7 +571,10 @@ def render_scene(scene, idx, n, dur, out, theme="pop", video_id="TWA", colors=No
 # vintage : 1930s rubber-hose look (pie-cut eyes, white gloves, sepia paper, film grain)
 # All people are original designs; only the general drawing technique follows the references.
 PEOPLE = ("doodle", "blob", "vintage")
-MONO = ("doodle", "vintage")
+MONO = ("doodle",)
+# vintage colour (owner 2026-12-12: "add more colour"): muted 1930s print colours
+VRED, VTEAL, VMUST, VNAVY = "#C8442F", "#2E7D7A", "#D9A43A", "#3F5D8A"
+VMAP = {"#e8513f": VRED, "#3cc46a": VTEAL, "#ffd23f": VMUST}
 _THEME = {"v": "pop"}
 BLUE = "#9DB7D5"; CREAM = "#F3E7CF"
 
@@ -594,6 +604,8 @@ def restyle(svg, th):
     """Redraw an object prop in the theme's ink: light fill + black line (doodle/vintage), blue fill (blob)."""
     import re
     light = {"doodle": "#fff", "vintage": CREAM, "blob": BLUE}[th]
+    if th == "vintage":  # keep the object's own colours, just ink the lines
+        return re.sub(r'stroke="#[0-9a-fA-F]{6}"', f'stroke="{INK}"', svg)
     svg = re.sub(r'stroke="#[0-9a-fA-F]{6}"', f'stroke="{INK}"', svg)
     def f(m):
         c = m.group(1); r, g, b = (int(c[i:i + 2], 16) for i in (0, 2, 4))
@@ -625,7 +637,9 @@ def person(kind, t, expr, pose, look, seed):
         o += f'<path d="M37 66Q52 58 70 66L73 96Q52 100 34 96Z" fill="{BLUE}"/>'
         o += f'<path d="{body_d}" fill="none" stroke="{ink}" stroke-width="{sw}" stroke-linejoin="round"/>'
     elif vint:
-        o += f'<path d="{body_d}" fill="{ink}"/><path d="M46 64l4 8l4 -8" fill="{CREAM}"/>'
+        outfit = [VRED, VTEAL, VMUST, VNAVY][(h + seed) % 4]
+        o += f'<path d="{body_d}" fill="{outfit}" stroke="{ink}" stroke-width="3" stroke-linejoin="round"/><path d="M44 64l6 9l6 -9" fill="{CREAM}" stroke="{ink}" stroke-width="2"/>'
+        o += f'<circle cx="38" cy="80" r="2.4" fill="{ink}"/><circle cx="62" cy="80" r="2.4" fill="{ink}"/>'
     else:
         o += f'<path d="{body_d}" fill="#fff" stroke="{ink}" stroke-width="{sw}" stroke-linejoin="round"/>'
     for s, e, b in ((sL, ends[0], (-6, 4)), (sR, ends[1], (6, 4))):
@@ -633,7 +647,7 @@ def person(kind, t, expr, pose, look, seed):
     # prop: the scene's travel object, small, in the hand
     if kind in OBJ and pose in ("hold", "idle", "point", "wave"):
         hx, hy = (sR[0] + ends[1][0], sR[1] + ends[1][1]) if pose != "point" else (sL[0] + ends[0][0], sL[1] + ends[0][1])
-        o += f'<g transform="translate({hx-17:.1f} {hy-44:.1f}) scale(.42)">{restyle(OBJ[kind][5], th)}</g>'
+        o += f'<g transform="translate({hx-22:.1f} {hy-56:.1f}) scale(.55)">{restyle(OBJ[kind][5], th)}</g>'
     # head
     hx0, hy0 = 50, 38
     head = f'<ellipse cx="{hx0}" cy="{hy0}" rx="{rx}" ry="{ry}"'
@@ -655,6 +669,7 @@ def person(kind, t, expr, pose, look, seed):
                 o += (f'<ellipse cx="{ex}" cy="{fy}" rx="4" ry="{7 if expr=="shock" else 6}" fill="{ink}"/>'
                       f'<path d="M{ex+1} {fy-1}l3 -3v5z" fill="{CREAM}"/>')
         o += f'<ellipse cx="50" cy="{fy+8}" rx="3.5" ry="2.5" fill="{ink}"/>'
+        o += f'<circle cx="35" cy="{fy+10}" r="4.5" fill="#E8836F" fill-opacity=".8"/><circle cx="65" cy="{fy+10}" r="4.5" fill="#E8836F" fill-opacity=".8"/>'
     elif th == "blob":
         big = 7 if expr == "shock" else 5.5
         for ex in (42, 58):

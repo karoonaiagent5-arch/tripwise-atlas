@@ -152,15 +152,18 @@ def scene_clip(src, color, dur, out):
 SNEAKY_SET = ["sneaky", "tropical", "sneaky_glock", "futurebass", "sneaky_clar", "sneaky_lofi"]  # owner 2026-12-11/12: 4 sneaky + tropical + futurebass
 
 
+THEMES = ("pop", "paper", "vintage")  # owner 2026-12-12: rotate A (pop), B (paper), E (colour vintage)
+
+
 def pick_theme(video_id):
-    """Owner 2026-12-12: alternate the two object-character looks (pop / paper) clip to clip and day to day."""
+    """Rotate the approved looks clip to clip; the order shifts every day."""
     import re, zlib
     m = re.match(r"TWA-(\d{8})-(\d+)$", video_id)
     if m:
         from datetime import date
         d = date(int(m[1][:4]), int(m[1][4:6]), int(m[1][6:]))
-        return ("pop", "paper")[(d.toordinal() + int(m[2])) % 2]
-    return ("pop", "paper")[zlib.crc32(video_id.encode()) % 2]
+        return THEMES[(d.toordinal() + int(m[2])) % len(THEMES)]
+    return THEMES[zlib.crc32(video_id.encode()) % len(THEMES)]
 
 
 def pick_music(video_id):

@@ -22,7 +22,8 @@ Office page DB: artifact `1f435e28-ba74-49fb-9fa3-cee22231bb36` (collections `ag
    voice `af_heart`, `voice_speed` 1.08, `bed_volume` 0.3, music: leave `"music"` unset; render.py rotates the owner's 6 approved beds (4 sneaky versions + tropical + futurebass) by date and clip number, 5 scenes, 38–50 s total, English narration.
    - MAIN CONCEPT (owner 2026-12-12): living travel-object characters (`pipeline/objtoon.py`).
      Reference jobs: `jobs/TWA-20261212-S1.json` (pop) and `-S2.json` (paper). Leave `"theme"` unset:
-     render.py alternates pop / paper by date and clip number. Optional `"colors"`:
+     render.py rotates pop (A) / paper (B) / vintage (E, colour 1930s rubber-hose people holding the topic's object)
+     by date and clip number, so each day has all three in a shifted order. Reference: `jobs/TWA-20261212-S5.json` v2. Optional `"colors"`:
      `{"backgrounds": ["#hex", ...], "accent": "#hex"}` to choose the palette by hand (one colour per scene,
      cycling); unset = palette shuffled per video, so every clip and every scene gets new colours.
    - Scene types (vary the order/mix; do not reuse one pattern every day):

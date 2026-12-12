@@ -1,6 +1,6 @@
 {
   "video_id": "TWA-20261212-S5",
-  "version": 1,
+  "version": 2,
   "status": "SAMPLE_ONLY",
   "pillar": "Flights & Airports",
   "traveler_category": [
@@ -159,6 +159,6 @@
   "voice_speed": 1.08,
   "bed_volume": 0.3,
   "theme": "vintage",
-  "note": "Style sample for owner review, not for posting",
+  "note": "Style sample E (colour vintage), not for posting",
   "music": "sneaky_clar"
 }
