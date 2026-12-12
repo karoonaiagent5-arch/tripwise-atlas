@@ -1,0 +1,156 @@
+{
+  "video_id": "TWA-20261213-3",
+  "version": 1,
+  "status": "SCRIPT_READY",
+  "pillar": "Health & Comfort",
+  "traveler_category": [
+    "solo",
+    "couples",
+    "families",
+    "friends"
+  ],
+  "geographic_scope": "Global; guidance from the US CDC",
+  "voice": "af_heart",
+  "research": {
+    "verified_on": "2026-12-13",
+    "revalidate_on": "2027-06-13",
+    "facts": [
+      {
+        "claim": "Anyone traveling more than 4 hours, whether by air, car, bus, or train, can be at risk for blood clots.",
+        "source": "https://cdc.gov/blood-clots/risk-factors/travel.html",
+        "source_type": "government (US CDC)"
+      },
+      {
+        "claim": "Move your legs frequently on long trips; walk around every 1 to 2 hours.",
+        "source": "https://cdc.gov/blood-clots/risk-factors/travel.html",
+        "source_type": "government (US CDC)"
+      },
+      {
+        "claim": "Exercise your calf muscles: extend your legs straight out and flex your ankles, pulling your toes toward you.",
+        "source": "https://cdc.gov/blood-clots/risk-factors/travel.html",
+        "source_type": "government (US CDC)"
+      },
+      {
+        "claim": "Talk to your doctor if you think you may be at risk, such as after a previous blood clot or a family history of clots.",
+        "source": "https://cdc.gov/blood-clots/risk-factors/travel.html",
+        "source_type": "government (US CDC)"
+      }
+    ],
+    "exceptions": [
+      "General guidance, not medical advice; people at higher risk should follow their doctor's advice."
+    ],
+    "risk_notes": "Uses 'can raise the risk' wording; no statistics stated."
+  },
+  "publishing": {
+    "youtube_title": "Long flight: sleep the whole way or move? #Shorts",
+    "youtube_description": "The CDC says trips longer than 4 hours can put you at risk for blood clots. Move your legs often, walk around every 1 to 2 hours, and do seat exercises: legs out, flex your ankles, toes toward you. At higher risk? Talk to your doctor before you go.\n\nSource: CDC\n\nBetter Tips. Better Trips.\n\n#travel #traveltips #longhaul #travelhealth",
+    "facebook_caption": "Long flight ahead ✈️ Sleep the whole way, or move? Here's what the CDC suggests.\n\n#travel #traveltips #longhaul #travelhealth",
+    "disclosures": [
+      "Narration is AI-generated (synthetic voice). Visuals are original animation."
+    ]
+  },
+  "style": "flat",
+  "disclosure": "Narration is AI-generated (synthetic voice). Visuals are original animation.",
+  "voice_speed": 1.08,
+  "bed_volume": 0.3,
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "Long flight ahead? The CDC says trips over four hours can put you at risk for blood clots. Sit still the whole way, or move?",
+      "on_screen": "Long flight?",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_hook",
+        "hero": "ticket",
+        "context": [
+          "LONG FLIGHT?",
+          "4+ HOURS"
+        ],
+        "options": [
+          [
+            "SIT STILL",
+            "suitcase"
+          ],
+          [
+            "MOVE",
+            "backpack"
+          ]
+        ],
+        "sticker": "ONE IS BETTER"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "Frozen in your seat for hours? Not ideal. The CDC says move your legs often on long trips.",
+      "on_screen": "The trap",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_versus",
+        "left": [
+          "SIT STILL",
+          "suitcase"
+        ],
+        "right": [
+          "MOVE",
+          "backpack"
+        ],
+        "loser": "left",
+        "stamp": "NOT IDEAL",
+        "note": "MOVE YOUR LEGS OFTEN",
+        "source": "SOURCE: CDC"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "Walk around every one to two hours if you can, and work your calf muscles.",
+      "on_screen": "Every 1-2 hours",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_list",
+        "hero": "ticket",
+        "expr": "happy",
+        "items": [
+          "WALK EVERY 1-2 HRS",
+          "CALF EXERCISES"
+        ],
+        "sticker": "KEEP MOVING",
+        "source": "SOURCE: CDC"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "Easy seat exercise: stretch your legs out and flex your ankles, pulling your toes toward you.",
+      "on_screen": "In your seat",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_rules",
+        "hero": "backpack",
+        "heading": "SEAT EXERCISE",
+        "checks": [
+          "LEGS OUT",
+          "FLEX ANKLES",
+          "TOES TO YOU"
+        ],
+        "source": "SOURCE: CDC",
+        "sticker": "EASY!"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "Had a clot before, or it runs in your family? Talk to your doctor before you go. Save this for your next long flight!",
+      "on_screen": "Ask your doctor",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_cta",
+        "cast": [
+          "ticket",
+          "backpack",
+          "globe"
+        ],
+        "sticker": "MOVE ON LONG FLIGHTS",
+        "note": "AT RISK? ASK YOUR DOCTOR",
+        "save": "SAVE FOR YOUR NEXT FLIGHT"
+      }
+    }
+  ]
+}

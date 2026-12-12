@@ -1,0 +1,151 @@
+{
+  "video_id": "TWA-20261213-1",
+  "version": 1,
+  "status": "SCRIPT_READY",
+  "pillar": "Documents & Entry",
+  "traveler_category": [
+    "solo",
+    "couples",
+    "families",
+    "friends"
+  ],
+  "geographic_scope": "Many countries worldwide; guidance from the US State Department, check your destination",
+  "voice": "af_heart",
+  "research": {
+    "verified_on": "2026-12-13",
+    "revalidate_on": "2027-06-13",
+    "facts": [
+      {
+        "claim": "Many countries require passports to have at least 6 months validity remaining to enter; more time may be needed if a visa is required.",
+        "source": "https://travel.state.gov/en/international-travel/planning/guidance/travel-industry.html",
+        "source_type": "government (US State Department)"
+      },
+      {
+        "claim": "A passport must also have 2 or more blank pages, or some countries may deny entry.",
+        "source": "https://travel.state.gov/en/international-travel/planning/guidance/travel-industry.html",
+        "source_type": "government (US State Department)"
+      },
+      {
+        "claim": "As a general best practice, travelers should ensure their passport will be valid for 6 months after returning home.",
+        "source": "https://travel.state.gov/en/international-travel/planning/guidance/travel-industry.html",
+        "source_type": "government (US State Department)"
+      }
+    ],
+    "exceptions": [
+      "Rules differ by country; some accept less validity. Always check the destination's official entry rules."
+    ],
+    "risk_notes": "Wording uses 'many countries' and 'can'; no country list is given."
+  },
+  "publishing": {
+    "youtube_title": "Passport expires in 4 months: can you still fly abroad? #Shorts",
+    "youtube_description": "Valid today isn't always enough. Many countries require at least 6 months of passport validity to enter, and 2 or more blank pages. Need a visa? You may need more time. Best practice: stay valid 6 months after you get home.\n\nSource: U.S. Department of State (travel.state.gov)\n\nBetter Tips. Better Trips.\n\n#travel #traveltips #passport #travelhacks",
+    "facebook_caption": "Passport expires in 4 months. Can you still fly abroad? 🛂 Check these two things before you book.\n\n#travel #traveltips #passport #travelhacks",
+    "disclosures": [
+      "Narration is AI-generated (synthetic voice). Visuals are original animation."
+    ]
+  },
+  "style": "flat",
+  "disclosure": "Narration is AI-generated (synthetic voice). Visuals are original animation.",
+  "voice_speed": 1.08,
+  "bed_volume": 0.3,
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "Quick check! Your passport expires in four months. Can you still fly abroad? You could be refused entry.",
+      "on_screen": "Quick check!",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_hook",
+        "hero": "passport",
+        "context": [
+          "EXPIRES IN 4 MONTHS",
+          "FLYING ABROAD?"
+        ],
+        "options": [
+          [
+            "FLY",
+            "suitcase"
+          ],
+          [
+            "STUCK",
+            "rulebook"
+          ]
+        ],
+        "sticker": "CHECK THE DATE!"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "Valid today is not always enough. The U.S. State Department says many countries require at least six months of validity to enter.",
+      "on_screen": "The trap",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_versus",
+        "left": [
+          "VALID TODAY",
+          "passport"
+        ],
+        "right": [
+          "6+ MONTHS",
+          "passport"
+        ],
+        "loser": "left",
+        "stamp": "NOT ENOUGH",
+        "note": "MANY COUNTRIES: 6 MONTHS",
+        "source": "SOURCE: US STATE DEPT"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "Check two things: at least six months left, and two or more blank pages. Some countries deny entry without them.",
+      "on_screen": "Two checks",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_rules",
+        "hero": "passport",
+        "heading": "PASSPORT CHECK",
+        "checks": [
+          "6+ MONTHS LEFT",
+          "2+ BLANK PAGES"
+        ],
+        "source": "SOURCE: US STATE DEPT",
+        "sticker": "CHECK BOTH!"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "Need a visa? You may need even more time, so check your destination's rules before you book.",
+      "on_screen": "Visa trips",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_list",
+        "hero": "globe",
+        "expr": "shock",
+        "items": [
+          "VISA NEEDED?",
+          "MORE TIME",
+          "CHECK FIRST"
+        ],
+        "sticker": "BEFORE YOU BOOK",
+        "source": "SOURCE: US STATE DEPT"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "Best practice: keep your passport valid six months after you get home. Save this before your next trip!",
+      "on_screen": "Stay valid",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_cta",
+        "cast": [
+          "passport",
+          "suitcase",
+          "globe"
+        ],
+        "sticker": "6 MONTHS AFTER HOME",
+        "note": "CHECK BEFORE YOU BOOK",
+        "save": "SAVE FOR YOUR NEXT TRIP"
+      }
+    }
+  ]
+}
