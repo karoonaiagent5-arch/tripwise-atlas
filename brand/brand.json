@@ -1,0 +1,12 @@
+{
+  "name": "Tripwise Atlas",
+  "tagline": "Better Tips. Better Trips.",
+  "colors": {"primary": "#142D3B", "secondary": "#297D87", "accent": "#D6AE70", "text": "#F4F0E7", "background": "#142D3B"},
+  "fonts": {"heading": "DM Serif Display", "body": "Outfit", "subtitle": "Outfit", "subtitle_en": "Outfit"},
+  "font_files": {"DM Serif Display": "assets/fonts/DMSerifDisplay-Regular.ttf", "Outfit": "assets/fonts/Outfit-Bold.ttf"},
+  "logo": "brand/logo_1024_transparent.png",
+  "logo_position": "top-right",
+  "subtitles": {"languages": ["en"], "style": "box"},
+  "exports": ["9:16", "16:9", "4:5"],
+  "notes": "Owner standing rule 2026-12-13: no Thai font, English-only box subtitles, logo top-right, export 9:16 + 16:9 + 4:5 by default (1:1 on request). Scene characters/themes (pop/paper/vintage) keep their own palettes; brand colours drive subtitles, headings, end card and frames."
+}

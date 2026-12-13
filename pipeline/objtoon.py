@@ -24,15 +24,19 @@ POP = ["#F2C94C", "#FF7A59", "#3DBFA5", "#7B6CF6", "#F25F8E", "#56A8F5", "#A3C94
 PAPER = ["#FFF4D6", "#E8F4FF", "#FCE8EF", "#E9F7E4", "#F1ECFF", "#FFEBDD"]
 
 
-def measure(s, size):
-    f = _ANTON.get(size)
+HEAD_FONT = "DM Serif Display"   # brand heading font (brand/brand.json)
+_FONT_FILES = {"Anton": "Anton-Regular.ttf", HEAD_FONT: "DMSerifDisplay-Regular.ttf"}
+
+
+def measure(s, size, font="Anton"):
+    f = _ANTON.get((font, size))
     if f is None:
-        f = _ANTON[size] = ImageFont.truetype(str(FONTS / "Anton-Regular.ttf"), size)
+        f = _ANTON[(font, size)] = ImageFont.truetype(str(FONTS / _FONT_FILES[font]), size)
     return f.getlength(s)
 
 
-def fit(s, size, maxw):
-    while size > 20 and measure(s, size) > maxw:
+def fit(s, size, maxw, font="Anton"):
+    while size > 20 and measure(s, size, font) > maxw:
         size -= 2
     return size
 
@@ -177,10 +181,10 @@ def label(s, x, y, size, fill="#fff", stroke=INK, sw=None, anchor="middle", rot=
     return out + f'<text {common} fill="{fill}">{esc(s)}</text></g>'
 
 
-def chip(s, x, y, size, bg, fg="#fff", rot=0.0, p=1.0, theme="pop", maxw=900):
+def chip(s, x, y, size, bg, fg="#fff", rot=0.0, p=1.0, theme="pop", maxw=900, font="Anton"):
     if p <= 0:
         return ""
-    size = fit(s, size, maxw); w = measure(s, size) + size * 0.9; h = size * 1.35
+    size = fit(s, size, maxw, font); w = measure(s, size, font) + size * 0.9; h = size * 1.35
     sc = back(p)
     if theme in MONO:
         if bg.lower() not in ("#fff", "#ffffff"):
@@ -198,7 +202,7 @@ def chip(s, x, y, size, bg, fg="#fff", rot=0.0, p=1.0, theme="pop", maxw=900):
               else f'<rect x="{-w/2+6:.1f}" y="{-h/2+10:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{h*.28:.1f}" fill="#000" fill-opacity=".14"/>')
     return (f'<g transform="translate({x:.1f} {y:.1f}) rotate({rot:.2f}) scale({sc:.3f})">{shadow}'
             f'<rect x="{-w/2:.1f}" y="{-h/2:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{h*.28:.1f}" fill="{bg}" {border}/>'
-            f'<text x="0" y="{size*0.36:.1f}" font-family="Anton" font-size="{size}" text-anchor="middle" fill="{fg}">{esc(s)}</text></g>')
+            f'<text x="0" y="{size*0.36:.1f}" font-family="{font}" font-size="{size}" text-anchor="middle" fill="{fg}">{esc(s)}</text></g>')
 
 
 def sticker_wrap(inner, theme):
@@ -358,11 +362,12 @@ class Look:
         p = seg(t, 0.15, 0.35)
         pos = [(540, 250, 0, 96), (300, 240, -4, 84), (780, 240, 4, 84), (320, 250, -3, 84), (540, 260, 3, 92)][self.idx % 5]
         if self.inked:
-            return chip(s.upper(), pos[0], pos[1], pos[3], INK, "#fff", rot=pos[2], p=p, theme="pop", maxw=560)
-        return chip(s.upper(), pos[0], pos[1], pos[3], "#fff", INK, rot=pos[2], p=p, theme="paper", maxw=560) + self.tape(pos[0], pos[1] - pos[3] * 0.62, 140, pos[2] - 6)
+            return chip(s.upper(), pos[0], pos[1], pos[3], INK, "#fff", rot=pos[2], p=p, theme="pop", maxw=560, font=HEAD_FONT)
+        return chip(s.upper(), pos[0], pos[1], pos[3], "#fff", INK, rot=pos[2], p=p, theme="paper", maxw=560, font=HEAD_FONT) + self.tape(pos[0], pos[1] - pos[3] * 0.62, 140, pos[2] - 6)
 
     def progress(self, idx, n):
-        y = 120; w = 150; gap = 22; x0 = (W - (n * w + (n - 1) * gap)) / 2
+        # leaves the top-right corner free for the brand logo (brand.json logo_position)
+        y = 120; w = 130; gap = 18; x0 = (W - 190 - (n * w + (n - 1) * gap)) / 2
         c = "#fff" if self.theme == "pop" else INK
         return "".join(f'<rect x="{x0+i*(w+gap):.0f}" y="{y}" width="{w}" height="12" rx="6" fill="{c}" fill-opacity="{0.9 if i <= idx else 0.3}"/>' for i in range(n))
 

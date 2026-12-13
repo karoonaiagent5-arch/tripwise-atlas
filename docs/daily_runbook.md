@@ -38,6 +38,10 @@ Office page DB: artifact `1f435e28-ba74-49fb-9fa3-cee22231bb36` (collections `ag
    - Keep labels 1-2 words, stickers about 4 words, list items/checks about 3 words, all caps.
    - Source stickers (`"source": "SOURCE: ..."`) on the scenes that quote a source.
    - Old `skit_*` presenter scenes still render but are no longer the default.
+   - BRAND CI (owner 2026-12-13, see docs/style_standard.md and `brand/brand.json`): read brand.json before
+     each run. render.py applies it automatically: English-only box subtitles (Outfit), DM Serif Display
+     headings, logo top-right, and exports 9:16 (published) + 16:9 + 4:5 into renders/<ID>/v<N>/.
+     No Thai text in videos. Do not guess other colours or fonts: if the CI changes, ask the owner first.
    - `publishing`: youtube_title (≤ 70 chars, ends `#Shorts`), youtube_description, facebook_caption,
      disclosures ("Narration is AI-generated (synthetic voice). Visuals are original animation.").
    - `research.facts` with claim + source + source_type; `exceptions`; `risk_notes`.

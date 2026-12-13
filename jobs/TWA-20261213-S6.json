@@ -1,0 +1,152 @@
+{
+  "video_id": "TWA-20261213-S6",
+  "version": 1,
+  "status": "SAMPLE",
+  "pillar": "Packing & Security",
+  "traveler_category": [
+    "solo",
+    "couples",
+    "families",
+    "friends"
+  ],
+  "geographic_scope": "US TSA rule; many airports use similar limits but rules can differ, check your airport",
+  "voice": "af_heart",
+  "research": {
+    "verified_on": "2026-12-13",
+    "revalidate_on": "2027-06-13",
+    "facts": [
+      {
+        "claim": "Each passenger may carry liquids, gels and aerosols in travel-size containers that are 3.4 ounces or 100 milliliters.",
+        "source": "https://www.tsa.gov/travel/frequently-asked-questions/what-3-1-1-liquids-rule",
+        "source_type": "government (US TSA)"
+      },
+      {
+        "claim": "Each passenger is limited to one quart-size bag of liquids, gels and aerosols.",
+        "source": "https://www.tsa.gov/travel/frequently-asked-questions/what-3-1-1-liquids-rule",
+        "source_type": "government (US TSA)"
+      },
+      {
+        "claim": "Common items covered include toothpaste, shampoo, conditioner, mouthwash and lotion.",
+        "source": "https://www.tsa.gov/travel/frequently-asked-questions/what-3-1-1-liquids-rule",
+        "source_type": "government (US TSA)"
+      }
+    ],
+    "exceptions": [
+      "This is the US TSA carry-on rule; other countries and airports can differ."
+    ],
+    "risk_notes": "Only the TSA figures are stated; the video says other airports may differ."
+  },
+  "publishing": {
+    "youtube_title": "Full-size shampoo in your carry-on? The 3-1-1 rule #Shorts",
+    "youtube_description": "TSA's 3-1-1 rule: liquids, gels and aerosols in containers of 3.4 oz / 100 ml, in one quart-size bag, one bag per passenger. Toothpaste, shampoo, conditioner, mouthwash and lotion count too. Other airports may differ, so check before you fly.\n\nSource: TSA\n\nBetter Tips. Better Trips.\n\n#travel #traveltips #carryon #travelhacks",
+    "facebook_caption": "Carry-on only? 🧴 Your full-size shampoo could get you stopped at security. Here's the 3-1-1 rule.\n\n#travel #traveltips #carryon #travelhacks",
+    "disclosures": [
+      "Narration is AI-generated (synthetic voice). Visuals are original animation."
+    ]
+  },
+  "style": "flat",
+  "disclosure": "Narration is AI-generated (synthetic voice). Visuals are original animation.",
+  "voice_speed": 1.08,
+  "bed_volume": 0.3,
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "Packing carry-on only? Your full-size shampoo could get you stopped at security. Here is the rule.",
+      "on_screen": "Carry-on only?",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_hook",
+        "hero": "bottle",
+        "context": [
+          "CARRY-ON ONLY?",
+          "FULL-SIZE SHAMPOO"
+        ],
+        "options": [
+          [
+            "BIG BOTTLE",
+            "bottle"
+          ],
+          [
+            "TRAVEL SIZE",
+            "bottle"
+          ]
+        ],
+        "sticker": "ONE GETS STOPPED"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "It is called three one one. Containers of three point four ounces or one hundred milliliters, in one quart-size bag, one bag per passenger.",
+      "on_screen": "3-1-1",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_list",
+        "hero": "bottle",
+        "expr": "smug",
+        "items": [
+          "3.4 OZ / 100 ML",
+          "1 QUART BAG",
+          "1 PER PERSON"
+        ],
+        "sticker": "3-1-1",
+        "source": "SOURCE: TSA"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "So that big shampoo bottle? Nope. Travel-size containers fit the rule. Full-size ones do not.",
+      "on_screen": "Big vs small",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_versus",
+        "left": [
+          "FULL SIZE",
+          "bottle"
+        ],
+        "right": [
+          "TRAVEL SIZE",
+          "bottle"
+        ],
+        "loser": "left",
+        "stamp": "NOPE",
+        "note": "TRAVEL SIZE ONLY",
+        "source": "SOURCE: TSA"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "It covers more than drinks. Toothpaste, shampoo, conditioner, mouthwash and lotion all count.",
+      "on_screen": "Not just drinks",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_rules",
+        "hero": "backpack",
+        "heading": "ALSO COUNTS",
+        "checks": [
+          "TOOTHPASTE",
+          "SHAMPOO",
+          "LOTION"
+        ],
+        "source": "SOURCE: TSA",
+        "sticker": "GELS COUNT TOO"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "This is the U.S. TSA rule, and other airports can differ, so check before you fly. Save this for your next trip!",
+      "on_screen": "Check your airport",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_cta",
+        "cast": [
+          "bottle",
+          "backpack",
+          "suitcase"
+        ],
+        "sticker": "3-1-1 RULE",
+        "note": "OTHER AIRPORTS MAY DIFFER",
+        "save": "SAVE FOR YOUR NEXT TRIP"
+      }
+    }
+  ]
+}

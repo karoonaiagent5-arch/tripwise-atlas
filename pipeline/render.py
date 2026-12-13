@@ -17,7 +17,12 @@ ROOT = Path(__file__).resolve().parent.parent
 FONTS = ROOT / "assets" / "fonts"
 LOGO = ROOT / "brand" / "logo_1024_transparent.png"
 W, H, FPS, SR = 1080, 1920, 30, 48000
-NAVY, TEAL, GOLD, SAND = "#142D3B", "#297D87", "#D6AE70", "#F4F0E7"
+BRAND = json.loads((ROOT / "brand" / "brand.json").read_text())
+NAVY, TEAL, GOLD, SAND = (BRAND["colors"][k] for k in ("primary", "secondary", "accent", "text"))
+HEAD_FONT, SUB_FONT = BRAND["fonts"]["heading"], BRAND["fonts"]["subtitle"]
+LOGO = ROOT / BRAND["logo"]
+# extra deliverables besides the 9:16 master: ratio -> (width, height)
+EXPORTS = {"9:16": (1080, 1920), "16:9": (1920, 1080), "4:5": (1080, 1350), "1:1": (1080, 1080)}
 GAP = 0.18          # silence between scenes (s)
 END_CARD = 2.2      # end card length (s)
 
@@ -183,12 +188,8 @@ def end_card(out, dur):
     logo = Image.open(LOGO).convert("RGBA").resize((620, 620), Image.LANCZOS)
     img.paste(logo, ((W - 620) // 2, 520), logo)
     d = ImageDraw.Draw(img)
-    f = ImageFont.truetype(str(FONTS / "Outfit-Variable.ttf"), 64)
-    try:
-        f.set_variation_by_axes([400])
-    except Exception:
-        pass
-    t = "Better Tips. Better Trips."
+    f = ImageFont.truetype(str(FONTS / "DMSerifDisplay-Regular.ttf"), 72)
+    t = BRAND["tagline"]
     tw = d.textlength(t, font=f)
     d.text(((W - tw) / 2, 1200), t, font=f, fill=GOLD)
     png = Path(out).with_suffix(".png")
@@ -208,17 +209,24 @@ def ts(t):
     return f"{h}:{m:02d}:{t % 60:05.2f}"
 
 
-def build_ass(scenes, path, toon_style=False):
+def build_ass(scenes, path, toon_style=False, size=(W, H)):
+    """English-only subtitles, brand box style (owner rule 2026-12-13). Size-aware for every export ratio."""
+    w, h = size
+    k = min(w, h) / 1080                                   # font scale
+    portrait = h > w
+    fs = round((64 if portrait else 54) * k)
+    margin_v = round(h * (0.24 if portrait else 0.08))     # 9:16 keeps clear of platform UI (bottom ~22%)
     head = f"""[Script Info]
 ScriptType: v4.00+
-PlayResX: {W}
-PlayResY: {H}
+PlayResX: {w}
+PlayResY: {h}
 WrapStyle: 0
+ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Sub,Anton,{96 if toon_style else 100},{ass_color('#FFFFFF' if toon_style else SAND)},{ass_color(GOLD)},{ass_color('#22184F' if toon_style else NAVY)},{ass_color('#000000',128)},0,0,0,0,100,100,1,0,1,{9 if toon_style else 7},0,2,90,90,{540 if toon_style else 600},1
-Style: Head,Anton,92,{ass_color(NAVY)},{ass_color(NAVY)},{ass_color(GOLD)},{ass_color(GOLD)},0,0,0,0,100,100,1,0,3,22,0,8,80,80,300,1
+Style: Sub,{SUB_FONT},{fs},{ass_color(SAND)},{ass_color(GOLD)},{ass_color(NAVY, 0x10)},{ass_color(NAVY, 0x10)},-1,0,0,0,100,100,0.5,0,3,{round(16 * k)},0,2,{round(w * 0.08)},{round(w * 0.08)},{margin_v},1
+Style: Head,{HEAD_FONT},{round(88 * k)},{ass_color(SAND)},{ass_color(SAND)},{ass_color(NAVY)},{ass_color(NAVY)},0,0,0,0,100,100,0,0,3,{round(22 * k)},0,8,80,80,{round(h * 0.15)},1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -227,12 +235,12 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     for s in scenes:
         st, en = s["start"], s["start"] + s["dur"]
         if not s.get("graphic"):
-            ev.append(f"Dialogue: 1,{ts(st)},{ts(en)},Head,,0,0,0,,{{\\fad(150,100)}}{s['on_screen'].upper()}")
+            ev.append(f"Dialogue: 1,{ts(st)},{ts(en)},Head,,0,0,0,,{{\\fad(150,100)}}{s['on_screen']}")
         words = s["narration"].replace("A T M", "ATM").replace("E U ", "EU ").split()
         chunks, cur = [], []
         for w_ in words:
             cur.append(w_)
-            if len(cur) >= 3 or re.search(r"[.,:?!]$", w_):
+            if len(cur) >= 4 or re.search(r"[.,:?!]$", w_):
                 chunks.append(" ".join(cur)); cur = []
         if cur:
             chunks.append(" ".join(cur))
@@ -241,9 +249,26 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         span = s["speech"] - 0.1
         for c in chunks:
             d = span * len(c) / total
-            ev.append(f"Dialogue: 0,{ts(t)},{ts(min(t + d, en))},Sub,,0,0,0,,{{\\fscx92\\fscy92\\t(0,90,\\fscx100\\fscy100)}}{c.upper()}")
+            ev.append(f"Dialogue: 0,{ts(t)},{ts(min(t + d, en))},Sub,,0,0,0,,{{\\fad(60,40)}}{c}")
             t += d
     Path(path).write_text(head + "\n".join(ev) + "\n", encoding="utf-8")
+
+
+def finish_ratio(clean, ass, out, size, logo_until):
+    """Clean 9:16 master -> one platform size: blurred fill, centred frame, box subtitles, logo top-right."""
+    w, h = size
+    lw = round(w * (0.12 if h >= w else 0.08))
+    m = round(min(w, h) * 0.04)
+    if (w, h) == (W, H):
+        base = "[0:v]null[f]"
+    else:
+        base = (f"[0:v]split[a][b];[a]scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},boxblur=28:2,eq=brightness=-0.06[bg];"
+                f"[b]scale=-2:{h}[fg];[bg][fg]overlay=(W-w)/2:0[f]")
+    fc = (f"{base};[f]ass={ass}:fontsdir={FONTS}[s];[1:v]scale={lw}:-1[l];"
+          f"[s][l]overlay=W-w-{m}:{m}:enable='lt(t,{logo_until:.2f})'[vo]")
+    run(["ffmpeg", "-y", "-v", "error", "-i", clean, "-i", LOGO, "-filter_complex", fc, "-map", "[vo]", "-map", "0:a",
+         "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-r", str(FPS),
+         "-c:a", "copy", "-movflags", "+faststart", out])
 
 
 # ---------- QC ----------
@@ -337,7 +362,6 @@ def main():
     alst.write_text("".join(f"file '{p.resolve()}'\n" for p in parts))
     run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", alst, "-c:a", "pcm_s16le", work / "voice.wav"])
     toon_style = job.get("style") in ("toon", "paper", "flat")
-    build_ass(scenes, work / "subs.ass", toon_style)
     final = out / f"{vid}.mp4"
     total = t + END_CARD
     bed = work / "bed.wav"
@@ -347,14 +371,24 @@ def main():
         log["audio_bed"] = {"music": "original ukulele loop synthesised in code", "sfx_cues": len(cues)}
     else:
         run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", f"anullsrc=r={SR}:cl=stereo", "-t", f"{total:.3f}", bed])
-    fc = (f"[0:v]ass={work / 'subs.ass'}:fontsdir={FONTS}[vo];"
+    fc = (f"[0:v]null[vo];"
           f"[1:a]aresample={SR}[va];[2:a]aresample={SR},volume={job.get('bed_volume', 0.3)}[ba];"
           f"[va][ba]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-2:LRA=11,aresample={SR},alimiter=limit=0.79:level=false:attack=1:release=50[ao]")
     run(["ffmpeg", "-y", "-v", "error", "-i", work / "video.mp4", "-i", work / "voice.wav", "-i", bed,
          "-filter_complex", fc,
          "-map", "[vo]", "-map", "[ao]", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
-         "-r", str(FPS), "-c:a", "aac", "-b:a", "192k", "-ar", str(SR), "-ac", "2", "-movflags", "+faststart", "-shortest", final])
+         "-r", str(FPS), "-c:a", "aac", "-b:a", "192k", "-ar", str(SR), "-ac", "2", "-movflags", "+faststart", "-shortest", work / "clean.mp4"])
+    exports = {}
+    for ratio in job.get("exports") or BRAND["exports"]:
+        size = EXPORTS[ratio]
+        ass = work / f"subs_{size[0]}x{size[1]}.ass"
+        build_ass(scenes, ass, toon_style, size)
+        dst = final if ratio == "9:16" else out / f"{vid}_{ratio.replace(':', 'x')}.mp4"
+        finish_ratio(work / "clean.mp4", ass, dst, size, total - END_CARD)
+        exports[ratio] = dst.name
+    log["exports"] = exports
     report = qc(final, job, log)
+    report["exports"] = exports
     sha = hashlib.sha256(final.read_bytes()).hexdigest()
     report["sha256"] = sha; log["sha256"] = sha
     log["finished"] = datetime.datetime.now(datetime.timezone.utc).isoformat()

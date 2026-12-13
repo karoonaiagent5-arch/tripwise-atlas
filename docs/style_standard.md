@@ -22,3 +22,16 @@ character and title positions mirror scene to scene. All characters are original
 Update (same day): owner picked sample E (vintage people) with more colour and added it to the rotation:
 pop / paper / vintage. In vintage the cast are original 1930s-style people (pie-cut eyes, white gloves,
 coloured outfits) who hold the scene's travel object; muted print colours, sun rays, film grain.
+
+## Brand CI rules (owner standing rule, 2026-12-13)
+- Source of truth: `brand/brand.json` (read by pipeline/render.py and pipeline/objtoon.py).
+- Colours: primary #142D3B, secondary #297D87, accent #D6AE70, text/base #F4F0E7. Scene characters and the
+  pop / paper / vintage themes keep their own palettes; brand colours drive subtitles, headings, end card and the
+  blurred-fill frames.
+- Fonts: headings DM Serif Display (scene title chips, end-card tagline); body and subtitles Outfit Bold. No Thai font.
+- Logo `brand/logo_1024_transparent.png` top-right on every frame except the end card (which shows it large).
+  Objtoon progress bar is shifted left to keep that corner free.
+- Subtitles: English only, box style (sand text on a navy box). On 9:16 they sit above the bottom 24%.
+- Exports by default: 9:16 master (`<id>_v<n>.mp4`, the file that is published) plus `_16x9.mp4` and `_4x5.mp4`
+  (whole 9:16 frame centred over a blurred fill). 1:1 on request via `"exports": ["9:16","1:1"]` in the job.
+- Work skills: video-editing (cut/reframe/subtitles/logo/export) and motion-graphics (animated graphics).
