@@ -1,9 +1,10 @@
 {
-  "at": "2026-12-11T10:43:08+00:00",
+  "at": "2026-12-13T12:11:31+00:00",
   "items": {
     "P-TWA-20261211-T1-YT-v6": {
       "url": "https://www.youtube.com/shorts/_IF1qgF5NO0",
       "privacyStatus": "public",
+      "publishAt": null,
       "uploadStatus": "processed",
       "rejectionReason": null,
       "failureReason": null,
@@ -12,6 +13,7 @@
     "P-TWA-20261211-T1-FB-v6": {
       "permalink_url": "/reel/2489791258219160/",
       "published": true,
+      "scheduled_publish_time": null,
       "status": {
         "video_status": "ready",
         "uploading_phase": {
@@ -25,6 +27,210 @@
           "status": "complete",
           "publish_status": "published",
           "publish_time": "2026-12-11T10:40:38+0000"
+        },
+        "copyright_check_status": {
+          "status": "complete",
+          "matches_found": false
+        }
+      },
+      "error": null
+    },
+    "P-TWA-20261212-1-YT-v2": {
+      "url": "https://www.youtube.com/shorts/kcmslzj9r00",
+      "privacyStatus": "public",
+      "publishAt": null,
+      "uploadStatus": "processed",
+      "rejectionReason": null,
+      "failureReason": null,
+      "title": "Power bank on a plane: checked bag or carry-on? #Shorts"
+    },
+    "P-TWA-20261212-1-FB-v2": {
+      "permalink_url": "/reel/1165928236412124/",
+      "published": true,
+      "scheduled_publish_time": null,
+      "status": {
+        "video_status": "ready",
+        "uploading_phase": {
+          "status": "complete",
+          "bytes_transferred": 5782487
+        },
+        "processing_phase": {
+          "status": "complete"
+        },
+        "publishing_phase": {
+          "status": "complete",
+          "publish_status": "published",
+          "publish_time": "2026-12-12T11:00:09+0000"
+        },
+        "copyright_check_status": {
+          "status": "complete",
+          "matches_found": false
+        }
+      },
+      "error": null
+    },
+    "P-TWA-20261212-2-YT-v2": {
+      "url": "https://www.youtube.com/shorts/gDHFC3FavFk",
+      "privacyStatus": "public",
+      "publishAt": null,
+      "uploadStatus": "processed",
+      "rejectionReason": null,
+      "failureReason": null,
+      "title": "Tap water abroad or a sealed bottle? Watch the ice #Shorts"
+    },
+    "P-TWA-20261212-2-FB-v2": {
+      "permalink_url": "/reel/40489407074037171/",
+      "published": true,
+      "scheduled_publish_time": null,
+      "status": {
+        "video_status": "ready",
+        "uploading_phase": {
+          "status": "complete",
+          "bytes_transferred": 5683761
+        },
+        "processing_phase": {
+          "status": "complete"
+        },
+        "publishing_phase": {
+          "status": "complete",
+          "publish_status": "published",
+          "publish_time": "2026-12-12T11:40:01+0000"
+        },
+        "copyright_check_status": {
+          "status": "complete",
+          "matches_found": false
+        }
+      },
+      "error": null
+    },
+    "P-TWA-20261212-3-YT-v2": {
+      "url": "https://www.youtube.com/shorts/TMZ1m_icFp8",
+      "privacyStatus": "public",
+      "publishAt": null,
+      "uploadStatus": "processed",
+      "rejectionReason": null,
+      "failureReason": null,
+      "title": "Jet lag after landing: long nap or daylight? #Shorts"
+    },
+    "P-TWA-20261212-3-FB-v2": {
+      "permalink_url": "/reel/1179520737756543/",
+      "published": true,
+      "scheduled_publish_time": null,
+      "status": {
+        "video_status": "ready",
+        "uploading_phase": {
+          "status": "complete",
+          "bytes_transferred": 5555256
+        },
+        "processing_phase": {
+          "status": "complete"
+        },
+        "publishing_phase": {
+          "status": "complete",
+          "publish_status": "published",
+          "publish_time": "2026-12-12T12:00:16+0000"
+        },
+        "copyright_check_status": {
+          "status": "complete",
+          "matches_found": false
+        }
+      },
+      "error": null
+    },
+    "P-TWA-20261213-1-YT-v1": {
+      "url": "https://www.youtube.com/shorts/n0BDq0Rp4j4",
+      "privacyStatus": "public",
+      "publishAt": null,
+      "uploadStatus": "processed",
+      "rejectionReason": null,
+      "failureReason": null,
+      "title": "Passport expires in 4 months: can you still fly abroad? #Shorts"
+    },
+    "P-TWA-20261213-1-FB-v1": {
+      "permalink_url": "/reel/1838893003829640/",
+      "published": true,
+      "scheduled_publish_time": null,
+      "status": {
+        "video_status": "ready",
+        "uploading_phase": {
+          "status": "complete",
+          "bytes_transferred": 14932262
+        },
+        "processing_phase": {
+          "status": "complete"
+        },
+        "publishing_phase": {
+          "status": "complete",
+          "publish_status": "published",
+          "publish_time": "2026-12-13T11:00:06+0000"
+        },
+        "copyright_check_status": {
+          "status": "complete",
+          "matches_found": false
+        }
+      },
+      "error": null
+    },
+    "P-TWA-20261213-2-YT-v1": {
+      "url": "https://www.youtube.com/shorts/-n8EHQlzpuo",
+      "privacyStatus": "public",
+      "publishAt": null,
+      "uploadStatus": "processed",
+      "rejectionReason": null,
+      "failureReason": null,
+      "title": "Full-size shampoo in your carry-on? The 3-1-1 rule #Shorts"
+    },
+    "P-TWA-20261213-2-FB-v1": {
+      "permalink_url": "/reel/30109289242008045/",
+      "published": true,
+      "scheduled_publish_time": null,
+      "status": {
+        "video_status": "ready",
+        "uploading_phase": {
+          "status": "complete",
+          "bytes_transferred": 9849646
+        },
+        "processing_phase": {
+          "status": "complete"
+        },
+        "publishing_phase": {
+          "status": "complete",
+          "publish_status": "published",
+          "publish_time": "2026-12-13T11:40:00+0000"
+        },
+        "copyright_check_status": {
+          "status": "complete",
+          "matches_found": false
+        }
+      },
+      "error": null
+    },
+    "P-TWA-20261213-3-YT-v1": {
+      "url": "https://www.youtube.com/shorts/jVmpbhio62s",
+      "privacyStatus": "public",
+      "publishAt": null,
+      "uploadStatus": "processed",
+      "rejectionReason": null,
+      "failureReason": null,
+      "title": "Long flight: sleep the whole way or move? #Shorts"
+    },
+    "P-TWA-20261213-3-FB-v1": {
+      "permalink_url": "/reel/1185163017329149/",
+      "published": true,
+      "scheduled_publish_time": null,
+      "status": {
+        "video_status": "ready",
+        "uploading_phase": {
+          "status": "complete",
+          "bytes_transferred": 4606627
+        },
+        "processing_phase": {
+          "status": "complete"
+        },
+        "publishing_phase": {
+          "status": "complete",
+          "publish_status": "published",
+          "publish_time": "2026-12-13T12:00:14+0000"
         },
         "copyright_check_status": {
           "status": "complete",
