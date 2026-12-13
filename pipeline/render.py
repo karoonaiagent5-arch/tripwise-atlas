@@ -373,7 +373,7 @@ def main():
         run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", f"anullsrc=r={SR}:cl=stereo", "-t", f"{total:.3f}", bed])
     fc = (f"[0:v]null[vo];"
           f"[1:a]aresample={SR}[va];[2:a]aresample={SR},volume={job.get('bed_volume', 0.3)}[ba];"
-          f"[va][ba]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-2:LRA=11,aresample={SR},alimiter=limit=0.79:level=false:attack=1:release=50[ao]")
+          f"[va][ba]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-2:LRA=11,aresample={SR},lowpass=f=15000,alimiter=limit=0.79:level=false:attack=1:release=50[ao]")
     run(["ffmpeg", "-y", "-v", "error", "-i", work / "video.mp4", "-i", work / "voice.wav", "-i", bed,
          "-filter_complex", fc,
          "-map", "[vo]", "-map", "[ao]", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
