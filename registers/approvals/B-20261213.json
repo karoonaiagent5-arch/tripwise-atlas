@@ -31,5 +31,33 @@
     }
   ],
   "reminder_sent": false,
-  "closed": false
+  "closed": true,
+  "outcome": "APPROVED_ALL_SCHEDULED",
+  "approval_message_id": "1a26cb2cc2debcaa",
+  "approved_at": "2026-12-13T06:59:32+07:00",
+  "approval_note": "Email reply read 'แนุมัติทั้งหมด' (typo of อนุมัติทั้งหมด); owner confirmed in project chat at 09:50 'อนุมัติไปให้หมดแล้ว'.",
+  "scheduled": [
+    {
+      "video_id": "TWA-20261213-1",
+      "slot_time": "2026-12-13T18:00:00+07:00",
+      "youtube_id": "n0BDq0Rp4j4",
+      "facebook_reel_id": "1838893003829640",
+      "publish_run": 49058429571
+    },
+    {
+      "video_id": "TWA-20261213-2",
+      "slot_time": "2026-12-13T18:40:00+07:00",
+      "youtube_id": "-n8EHQlzpuo",
+      "facebook_reel_id": "30109289242008045",
+      "publish_run": 49058522396
+    },
+    {
+      "video_id": "TWA-20261213-3",
+      "slot_time": "2026-12-13T19:00:00+07:00",
+      "youtube_id": "jVmpbhio62s",
+      "facebook_reel_id": "1185163017329149",
+      "publish_run": 49058654428
+    }
+  ],
+  "confirmation_email_id": "1a26d52d71278688"
 }
