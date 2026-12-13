@@ -1,0 +1,162 @@
+{
+  "video_id": "TWA-20261214-3",
+  "version": 1,
+  "status": "SCRIPT_READY",
+  "pillar": "Apps & Connectivity",
+  "traveler_category": [
+    "solo",
+    "couples",
+    "families",
+    "friends"
+  ],
+  "geographic_scope": "Global; guidance from the US Federal Trade Commission",
+  "voice": "af_heart",
+  "research": {
+    "verified_on": "2026-12-14",
+    "revalidate_on": "2027-06-14",
+    "facts": [
+      {
+        "claim": "Because of the widespread use of encryption, connecting through a public Wi-Fi network is usually safe.",
+        "source": "https://consumer.ftc.gov/articles/are-public-wi-fi-networks-safe-what-you-need-know",
+        "source_type": "government (US Federal Trade Commission)"
+      },
+      {
+        "claim": "Look for a lock symbol or https in the address bar to the left of the website address.",
+        "source": "https://consumer.ftc.gov/articles/are-public-wi-fi-networks-safe-what-you-need-know",
+        "source_type": "government (US Federal Trade Commission)"
+      },
+      {
+        "claim": "Use strong passwords and turn on two-factor authentication when it's available.",
+        "source": "https://consumer.ftc.gov/articles/are-public-wi-fi-networks-safe-what-you-need-know",
+        "source_type": "government (US Federal Trade Commission)"
+      },
+      {
+        "claim": "Keep security software, operating system and browser up to date; turn on automatic updates.",
+        "source": "https://consumer.ftc.gov/articles/are-public-wi-fi-networks-safe-what-you-need-know",
+        "source_type": "government (US Federal Trade Commission)"
+      },
+      {
+        "claim": "Scammers create fake websites and encrypt them; encryption won't protect you from scammers operating the site.",
+        "source": "https://consumer.ftc.gov/articles/are-public-wi-fi-networks-safe-what-you-need-know",
+        "source_type": "government (US Federal Trade Commission)"
+      }
+    ],
+    "exceptions": [
+      "General consumer guidance; workplace or banking apps may have their own rules."
+    ],
+    "risk_notes": "Says 'usually safe' as the FTC does; no VPN or network-name claims (not on the source page)."
+  },
+  "publishing": {
+    "youtube_title": "Hotel Wi-Fi: safe to use or not? #Shorts",
+    "youtube_description": "The FTC says public Wi-Fi is usually safe today because most sites are encrypted. Still: look for the lock or https, use strong passwords with two-factor login, keep your phone and browser updated, and remember a lock doesn't make a fake site safe.\n\nSource: U.S. Federal Trade Commission (consumer.ftc.gov)\n\nBetter Tips. Better Trips.\n\n#travel #traveltips #wifi #travelhacks",
+    "facebook_caption": "Hotel or airport Wi-Fi 📶 Safe or not? 4 quick checks from the FTC before you log in.\n\n#travel #traveltips #wifi #travelhacks",
+    "disclosures": [
+      "Narration is AI-generated (synthetic voice). Visuals are original animation."
+    ]
+  },
+  "style": "flat",
+  "disclosure": "Narration is AI-generated (synthetic voice). Visuals are original animation.",
+  "voice_speed": 1.08,
+  "bed_volume": 0.3,
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "Hotel Wi-Fi, airport Wi-Fi, café Wi-Fi. Is it safe to log in, or is it a big risk for your accounts?",
+      "on_screen": "Free Wi-Fi?",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_hook",
+        "hero": "powerbank",
+        "context": [
+          "FREE WI-FI",
+          "SAFE OR NOT?"
+        ],
+        "options": [
+          [
+            "NEVER USE",
+            "rulebook"
+          ],
+          [
+            "USE SMART",
+            "backpack"
+          ]
+        ],
+        "sticker": "FOUR QUICK CHECKS"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "Good news: the FTC says public Wi-Fi is usually safe now, because most websites are encrypted. Look for the lock or https.",
+      "on_screen": "Usually safe",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_list",
+        "hero": "powerbank",
+        "expr": "happy",
+        "items": [
+          "USUALLY SAFE",
+          "LOOK FOR LOCK",
+          "HTTPS"
+        ],
+        "sticker": "CHECK THE BAR",
+        "source": "SOURCE: FTC"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "Then protect your accounts: use strong passwords, turn on two-factor login, and keep your phone and browser updated.",
+      "on_screen": "Lock it down",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_rules",
+        "hero": "backpack",
+        "heading": "ACCOUNT CHECK",
+        "checks": [
+          "STRONG PASSWORD",
+          "TWO-FACTOR ON",
+          "AUTO UPDATES"
+        ],
+        "source": "SOURCE: FTC",
+        "sticker": "EASY WINS"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "But a lock does not mean honest. Scammers build fake sites with the lock too, so check where you type your login.",
+      "on_screen": "The catch",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_versus",
+        "left": [
+          "LOCK = HONEST",
+          "rulebook"
+        ],
+        "right": [
+          "CHECK THE SITE",
+          "pin"
+        ],
+        "loser": "left",
+        "stamp": "NOT ALWAYS",
+        "note": "FAKE SITES HAVE LOCKS",
+        "source": "SOURCE: FTC"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "So use public Wi-Fi smart, not scared: lock, strong login, updates, and the right site. Save this for your next trip!",
+      "on_screen": "Use it smart",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_cta",
+        "cast": [
+          "powerbank",
+          "backpack",
+          "globe"
+        ],
+        "sticker": "WI-FI: USE IT SMART",
+        "note": "LOCK + 2FA + UPDATES",
+        "save": "SAVE FOR YOUR NEXT TRIP"
+      }
+    }
+  ]
+}

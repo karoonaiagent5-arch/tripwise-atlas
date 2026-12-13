@@ -1,0 +1,161 @@
+{
+  "video_id": "TWA-20261214-2",
+  "version": 1,
+  "status": "SCRIPT_READY",
+  "pillar": "Flights & Airports",
+  "traveler_category": [
+    "solo",
+    "couples",
+    "families",
+    "friends"
+  ],
+  "geographic_scope": "US DOT rules for flights covered by US consumer rules; other countries' rules can differ",
+  "voice": "af_heart",
+  "research": {
+    "verified_on": "2026-12-14",
+    "revalidate_on": "2027-06-14",
+    "facts": [
+      {
+        "claim": "Bag arrives open, unlocked or visibly damaged: report problems before leaving the airport and insist on having a report created.",
+        "source": "https://www.transportation.gov/lost-delayed-or-damaged-baggage",
+        "source_type": "government (US Department of Transportation)"
+      },
+      {
+        "claim": "File a claim as soon as possible; keep a record of the date, time, and the name and phone number of the person you spoke with.",
+        "source": "https://www.transportation.gov/lost-delayed-or-damaged-baggage",
+        "source_type": "government (US Department of Transportation)"
+      },
+      {
+        "claim": "For delayed bags, airlines must reimburse reasonable, verifiable and actual incidental expenses and cannot use a fixed daily cap.",
+        "source": "https://www.transportation.gov/lost-delayed-or-damaged-baggage",
+        "source_type": "government (US Department of Transportation)"
+      },
+      {
+        "claim": "You are entitled to a refund of a paid bag fee if the bag is declared lost or significantly delayed; for a delayed bag you must file a mishandled baggage report.",
+        "source": "https://www.transportation.gov/lost-delayed-or-damaged-baggage",
+        "source_type": "government (US Department of Transportation)"
+      },
+      {
+        "claim": "Airlines may require receipts or other proof for valuable items that were in lost bags.",
+        "source": "https://www.transportation.gov/lost-delayed-or-damaged-baggage",
+        "source_type": "government (US Department of Transportation)"
+      }
+    ],
+    "exceptions": [
+      "These are U.S. DOT rules; flights elsewhere follow other rules and airline policies vary."
+    ],
+    "risk_notes": "No dollar amounts stated; 'reasonable expenses' wording kept; refund only where a bag fee was paid."
+  },
+  "publishing": {
+    "youtube_title": "Bag didn't show up: leave the airport or report first? #Shorts",
+    "youtube_description": "Report a damaged or missing bag before you leave the airport and get a report made. Note who you spoke to and when. Under U.S. DOT rules, airlines must cover reasonable expenses for delayed bags, and you can get your bag fee back if it's lost or significantly delayed. Keep receipts.\n\nSource: U.S. Department of Transportation\n\nBetter Tips. Better Trips.\n\n#travel #traveltips #luggage #travelhacks",
+    "facebook_caption": "Your bag didn't show up 🧳 Walk out, or report it first? Here's what U.S. DOT rules say.\n\n#travel #traveltips #luggage #travelhacks",
+    "disclosures": [
+      "Narration is AI-generated (synthetic voice). Visuals are original animation."
+    ]
+  },
+  "style": "flat",
+  "disclosure": "Narration is AI-generated (synthetic voice). Visuals are original animation.",
+  "voice_speed": 1.08,
+  "bed_volume": 0.3,
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "Your bag didn't come out on the belt. Do you go home and call later, or report it right now?",
+      "on_screen": "Bag missing?",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_hook",
+        "hero": "suitcase",
+        "context": [
+          "BAG NOT HERE?",
+          "NOW OR LATER?"
+        ],
+        "options": [
+          [
+            "CALL LATER",
+            "ticket"
+          ],
+          [
+            "REPORT NOW",
+            "rulebook"
+          ]
+        ],
+        "sticker": "ONE IS SMARTER"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "Report it before you leave the airport, and insist on a written report. Waiting is the mistake.",
+      "on_screen": "The trap",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_versus",
+        "left": [
+          "LEAVE FIRST",
+          "ticket"
+        ],
+        "right": [
+          "REPORT FIRST",
+          "rulebook"
+        ],
+        "loser": "left",
+        "stamp": "MISTAKE",
+        "note": "GET A REPORT MADE",
+        "source": "SOURCE: US DOT"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "Write down the date, the time, and the name of the person you spoke with. Keep your receipts too.",
+      "on_screen": "Keep a record",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_rules",
+        "hero": "rulebook",
+        "heading": "KEEP A RECORD",
+        "checks": [
+          "DATE + TIME",
+          "AGENT NAME",
+          "RECEIPTS"
+        ],
+        "source": "SOURCE: US DOT",
+        "sticker": "WRITE IT DOWN"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "Under U.S. rules, airlines must cover reasonable costs while your bag is delayed, and you can get your bag fee back if it's lost or very late.",
+      "on_screen": "What you get",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_list",
+        "hero": "suitcase",
+        "expr": "happy",
+        "items": [
+          "REASONABLE COSTS",
+          "BAG FEE BACK"
+        ],
+        "sticker": "U.S. RULES",
+        "source": "SOURCE: US DOT"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "Rules differ outside the U.S., but reporting at the airport always helps. Save this for your next flight!",
+      "on_screen": "Report first",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_cta",
+        "cast": [
+          "suitcase",
+          "rulebook",
+          "ticket"
+        ],
+        "sticker": "REPORT BEFORE YOU LEAVE",
+        "note": "OTHER COUNTRIES MAY DIFFER",
+        "save": "SAVE FOR YOUR NEXT FLIGHT"
+      }
+    }
+  ]
+}

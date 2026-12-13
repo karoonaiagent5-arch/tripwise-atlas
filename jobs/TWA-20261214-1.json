@@ -1,0 +1,156 @@
+{
+  "video_id": "TWA-20261214-1",
+  "version": 1,
+  "status": "SCRIPT_READY",
+  "pillar": "Documents & Entry",
+  "traveler_category": [
+    "solo",
+    "couples",
+    "families",
+    "friends"
+  ],
+  "geographic_scope": "Global; guidance from the US State Department traveler's checklist",
+  "voice": "af_heart",
+  "research": {
+    "verified_on": "2026-12-14",
+    "revalidate_on": "2027-06-14",
+    "facts": [
+      {
+        "claim": "Gather your required travel documents and make multiple copies.",
+        "source": "https://travel.state.gov/en/international-travel/planning/checklist.html",
+        "source_type": "government (US State Department)"
+      },
+      {
+        "claim": "Give a set of copies to a trusted friend or family member.",
+        "source": "https://travel.state.gov/en/international-travel/planning/checklist.html",
+        "source_type": "government (US State Department)"
+      },
+      {
+        "claim": "Keep a set of copies with you, separate from your originals.",
+        "source": "https://travel.state.gov/en/international-travel/planning/checklist.html",
+        "source_type": "government (US State Department)"
+      },
+      {
+        "claim": "Take photos of your travel documents using your mobile phone.",
+        "source": "https://travel.state.gov/en/international-travel/planning/checklist.html",
+        "source_type": "government (US State Department)"
+      }
+    ],
+    "exceptions": [
+      "Copies do not replace a passport; a lost passport still has to be reported and replaced through your embassy or consulate."
+    ],
+    "risk_notes": "No claim that copies let you travel; framed as a backup that helps."
+  },
+  "publishing": {
+    "youtube_title": "Passport lost abroad: what's your backup? #Shorts",
+    "youtube_description": "Before you fly, make copies of your travel documents. The U.S. State Department's checklist says: give one set to someone you trust at home, keep another set with you but apart from the originals, and take photos on your phone.\n\nSource: U.S. Department of State (travel.state.gov)\n\nBetter Tips. Better Trips.\n\n#travel #traveltips #passport #travelhacks",
+    "facebook_caption": "Lost your passport abroad? 🛂 This 2-minute backup before you fly makes a bad day easier.\n\n#travel #traveltips #passport #travelhacks",
+    "disclosures": [
+      "Narration is AI-generated (synthetic voice). Visuals are original animation."
+    ]
+  },
+  "style": "flat",
+  "disclosure": "Narration is AI-generated (synthetic voice). Visuals are original animation.",
+  "voice_speed": 1.08,
+  "bed_volume": 0.3,
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "Your passport goes missing abroad. Do you have a backup? Most people don't. Here is a quick fix that takes two minutes before you fly.",
+      "on_screen": "Lost abroad?",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_hook",
+        "hero": "passport",
+        "context": [
+          "PASSPORT GONE?",
+          "ANY BACKUP?"
+        ],
+        "options": [
+          [
+            "NO BACKUP",
+            "suitcase"
+          ],
+          [
+            "COPIES",
+            "rulebook"
+          ]
+        ],
+        "sticker": "2-MINUTE FIX"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "The U.S. State Department's travel checklist says: make multiple copies of your travel documents.",
+      "on_screen": "Make copies",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_list",
+        "hero": "passport",
+        "expr": "happy",
+        "items": [
+          "MAKE COPIES",
+          "MORE THAN ONE"
+        ],
+        "sticker": "BEFORE YOU FLY",
+        "source": "SOURCE: US STATE DEPT"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "Give one set to a friend or family member you trust, and keep another set with you, separate from the originals.",
+      "on_screen": "Where they go",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_rules",
+        "hero": "backpack",
+        "heading": "COPY PLAN",
+        "checks": [
+          "ONE SET AT HOME",
+          "ONE SET WITH YOU",
+          "NOT WITH ORIGINALS"
+        ],
+        "source": "SOURCE: US STATE DEPT",
+        "sticker": "SPLIT THEM UP"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "Copies in the same bag as your passport? If that bag goes, they go too. Keep them apart.",
+      "on_screen": "Same bag?",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_versus",
+        "left": [
+          "SAME BAG",
+          "suitcase"
+        ],
+        "right": [
+          "SEPARATE",
+          "backpack"
+        ],
+        "loser": "left",
+        "stamp": "RISKY",
+        "note": "KEEP THEM APART",
+        "source": "SOURCE: US STATE DEPT"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "And take photos of your documents on your phone too, so you always have one more copy. Save this before your next trip!",
+      "on_screen": "Phone photos too",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_cta",
+        "cast": [
+          "passport",
+          "backpack",
+          "globe"
+        ],
+        "sticker": "COPIES + PHOTOS",
+        "note": "ONE SET STAYS HOME",
+        "save": "SAVE FOR YOUR NEXT TRIP"
+      }
+    }
+  ]
+}
