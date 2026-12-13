@@ -35,3 +35,15 @@ coloured outfits) who hold the scene's travel object; muted print colours, sun r
 - Exports by default: 9:16 master (`<id>_v<n>.mp4`, the file that is published) plus `_16x9.mp4` and `_4x5.mp4`
   (whole 9:16 frame centred over a blurred fill). 1:1 on request via `"exports": ["9:16","1:1"]` in the job.
 - Work skills: video-editing (cut/reframe/subtitles/logo/export) and motion-graphics (animated graphics).
+
+## Skill map and work standards (owner, 2026-12-13)
+- Links, reference images or music files from the owner → reference-analyzer first (brief), then work to the CI.
+- Illustrations, icons, mascots → illustration, following `docs/illustration-style.md` (if it does not exist yet:
+  draft 3 options for the owner to choose, then write that file).
+- Posters / still art → canvas-design. Patterns, generative backgrounds → algorithmic-art.
+- GIF stickers / emoji → slack-gif-creator. Editing, subtitles, audio → video-editing.
+  Title cards, lower thirds, kinetic text → motion-graphics.
+- Video exports 9:16, 16:9, 4:5 by default (1:1 on request).
+- Subtitles: English only, box style (the owner's later decision overrides the template's Thai-over-English line).
+- With music from a reference, cut to the beat from reference-analyzer's analysis.
+- New work may follow a reference's direction, but never copy its images, logos, characters or music.

@@ -214,8 +214,8 @@ def build_ass(scenes, path, toon_style=False, size=(W, H)):
     w, h = size
     k = min(w, h) / 1080                                   # font scale
     portrait = h > w
-    fs = round((64 if portrait else 54) * k)
-    margin_v = round(h * (0.24 if portrait else 0.08))     # 9:16 keeps clear of platform UI (bottom ~22%)
+    fs = round((64 if portrait else 50) * k)
+    margin_v = round(h * (0.24 if h >= w * 1.5 else 0.08 if portrait else 0.025))  # 9:16 clears platform UI; 16:9 sits under source stickers
     head = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {w}
