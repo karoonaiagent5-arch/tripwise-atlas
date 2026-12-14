@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-13T12:11:31+00:00",
+  "at": "2026-12-14T13:29:45+00:00",
   "items": {
     "P-TWA-20261211-T1-YT-v6": {
       "url": "https://www.youtube.com/shorts/_IF1qgF5NO0",
@@ -231,6 +231,108 @@
           "status": "complete",
           "publish_status": "published",
           "publish_time": "2026-12-13T12:00:14+0000"
+        },
+        "copyright_check_status": {
+          "status": "complete",
+          "matches_found": false
+        }
+      },
+      "error": null
+    },
+    "P-TWA-20261214-1-YT-v1": {
+      "url": "https://www.youtube.com/shorts/t9XrSusDjkg",
+      "privacyStatus": "public",
+      "publishAt": null,
+      "uploadStatus": "processed",
+      "rejectionReason": null,
+      "failureReason": null,
+      "title": "Passport lost abroad: what's your backup? #Shorts"
+    },
+    "P-TWA-20261214-2-YT-v2": {
+      "url": "https://www.youtube.com/shorts/mu6htgkJHvg",
+      "privacyStatus": "public",
+      "publishAt": null,
+      "uploadStatus": "processed",
+      "rejectionReason": null,
+      "failureReason": null,
+      "title": "Bag didn't show up: leave the airport or report first? #Shorts"
+    },
+    "P-TWA-20261214-3-YT-v1": {
+      "url": "https://www.youtube.com/shorts/vycj3UKZkNI",
+      "privacyStatus": "public",
+      "publishAt": null,
+      "uploadStatus": "processed",
+      "rejectionReason": null,
+      "failureReason": null,
+      "title": "Hotel Wi-Fi: safe to use or not? #Shorts"
+    },
+    "P-TWA-20261214-1-FB-v1": {
+      "permalink_url": "/reel/30236324792639839/",
+      "published": true,
+      "scheduled_publish_time": null,
+      "status": {
+        "video_status": "ready",
+        "uploading_phase": {
+          "status": "complete",
+          "bytes_transferred": 9569745
+        },
+        "processing_phase": {
+          "status": "complete"
+        },
+        "publishing_phase": {
+          "status": "complete",
+          "publish_status": "published",
+          "publish_time": "2026-12-14T11:00:11+0000"
+        },
+        "copyright_check_status": {
+          "status": "complete",
+          "matches_found": false
+        }
+      },
+      "error": null
+    },
+    "P-TWA-20261214-2-FB-v2": {
+      "permalink_url": "/reel/2204376580468816/",
+      "published": true,
+      "scheduled_publish_time": null,
+      "status": {
+        "video_status": "ready",
+        "uploading_phase": {
+          "status": "complete",
+          "bytes_transferred": 4577280
+        },
+        "processing_phase": {
+          "status": "complete"
+        },
+        "publishing_phase": {
+          "status": "complete",
+          "publish_status": "published",
+          "publish_time": "2026-12-14T11:40:00+0000"
+        },
+        "copyright_check_status": {
+          "status": "complete",
+          "matches_found": false
+        }
+      },
+      "error": null
+    },
+    "P-TWA-20261214-3-FB-v1": {
+      "permalink_url": "/reel/1646475326549692/",
+      "published": true,
+      "scheduled_publish_time": null,
+      "status": {
+        "video_status": "ready",
+        "uploading_phase": {
+          "status": "complete",
+          "bytes_transferred": 17087121
+        },
+        "processing_phase": {
+          "status": "complete"
+        },
+        "publishing_phase": {
+          "status": "complete",
+          "publish_status": "published",
+          "publish_time": "2026-12-14T12:00:07+0000"
         },
         "copyright_check_status": {
           "status": "complete",
