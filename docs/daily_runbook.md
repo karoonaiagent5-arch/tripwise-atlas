@@ -83,3 +83,9 @@ Office page DB: artifact `1f435e28-ba74-49fb-9fa3-cee22231bb36` (collections `ag
 
 Notes: YouTube keeps API uploads private until the YouTube API audit passes (see docs/publishing.md);
 the publish run says so. Facebook posts go public at the slot time.
+
+## C. Post check (19:12 daily, owner 2026-12-14)
+After the 19:00 slot: push a `verify` publish request, read today's YouTube/Facebook status from the run log,
+set today's Office DB videos to PUBLISHED and `state/summary` yt_published / fb_published to today's counts
+(total_published adds the new ones). The production run (A) resets yt_published / fb_published to 0 each morning.
+Tell the owner only if a clip is not live.
