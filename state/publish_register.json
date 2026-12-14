@@ -205,6 +205,16 @@
       "state": "SCHEDULED",
       "found_existing": false,
       "publish_at": "2026-12-14T18:40:00+07:00"
+    },
+    "P-TWA-20261214-3-FB-v1": {
+      "status": "done",
+      "at": "2026-12-14T06:36:12+00:00",
+      "mode": "live",
+      "approval_message_id": "1a2723832f4a9b9b",
+      "platform_id": "1646475326549692",
+      "state": "SCHEDULED",
+      "found_existing": false,
+      "publish_at": "2026-12-14T19:00:00+07:00"
     }
   }
 }
