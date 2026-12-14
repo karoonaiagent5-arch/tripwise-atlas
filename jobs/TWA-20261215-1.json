@@ -1,0 +1,156 @@
+{
+  "video_id": "TWA-20261215-1",
+  "version": 1,
+  "status": "SCRIPT_READY",
+  "pillar": "Health & Vaccines",
+  "traveler_category": [
+    "solo",
+    "couples",
+    "families",
+    "friends"
+  ],
+  "geographic_scope": "Global; guidance from the US CDC",
+  "voice": "af_heart",
+  "research": {
+    "verified_on": "2026-12-15",
+    "revalidate_on": "2027-06-15",
+    "facts": [
+      {
+        "claim": "Make an appointment with your healthcare provider or a travel health specialist at least 4-6 weeks before you leave.",
+        "source": "https://wwwnc.cdc.gov/travel/page/see-doctor",
+        "source_type": "government (US CDC)"
+      },
+      {
+        "claim": "Bring a copy of your official immunization records.",
+        "source": "https://wwwnc.cdc.gov/travel/page/see-doctor",
+        "source_type": "government (US CDC)"
+      },
+      {
+        "claim": "Tell your provider about special conditions, destinations, where you'll stay, trip type, timing, length and planned activities.",
+        "source": "https://wwwnc.cdc.gov/travel/page/see-doctor",
+        "source_type": "government (US CDC)"
+      },
+      {
+        "claim": "Make sure you are up to date with all of your routine vaccines.",
+        "source": "https://wwwnc.cdc.gov/travel/page/see-doctor",
+        "source_type": "government (US CDC)"
+      }
+    ],
+    "exceptions": [
+      "General guidance, not medical advice; follow your own provider's advice."
+    ],
+    "risk_notes": "No disease or vaccine names stated; timing as the CDC states it (4-6 weeks)."
+  },
+  "publishing": {
+    "youtube_title": "Trip in 2 weeks: is it too late for a travel check-up? #Shorts",
+    "youtube_description": "The CDC suggests seeing your doctor or a travel health specialist at least 4 to 6 weeks before you leave. Bring your vaccine records, share where you're going and what you'll do, and make sure your routine vaccines are up to date.\n\nSource: CDC (cdc.gov)\n\nBetter Tips. Better Trips.\n\n#travel #traveltips #travelhealth #travelhacks",
+    "facebook_caption": "Big trip coming up? 🩺 When should you see your doctor before you go? The CDC says earlier than most people think.\n\n#travel #traveltips #travelhealth #travelhacks",
+    "disclosures": [
+      "Narration is AI-generated (synthetic voice). Visuals are original animation."
+    ]
+  },
+  "style": "flat",
+  "disclosure": "Narration is AI-generated (synthetic voice). Visuals are original animation.",
+  "voice_speed": 1.08,
+  "bed_volume": 0.3,
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "Big trip booked? When should you see your doctor before you go: the week before you fly, or much earlier than that?",
+      "on_screen": "Doctor visit?",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_hook",
+        "hero": "ticket",
+        "context": [
+          "TRIP BOOKED?",
+          "DOCTOR WHEN?"
+        ],
+        "options": [
+          [
+            "WEEK BEFORE",
+            "suitcase"
+          ],
+          [
+            "WEEKS BEFORE",
+            "rulebook"
+          ]
+        ],
+        "sticker": "EARLIER THAN YOU THINK"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "The CDC says book a visit with your doctor or a travel health specialist at least four to six weeks before you leave.",
+      "on_screen": "4-6 weeks",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_versus",
+        "left": [
+          "LAST WEEK",
+          "suitcase"
+        ],
+        "right": [
+          "4-6 WEEKS",
+          "rulebook"
+        ],
+        "loser": "left",
+        "stamp": "TOO LATE?",
+        "note": "AT LEAST 4-6 WEEKS",
+        "source": "SOURCE: CDC"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "Bring a copy of your vaccine records, and make sure your routine vaccines are up to date.",
+      "on_screen": "What to bring",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_list",
+        "hero": "rulebook",
+        "expr": "happy",
+        "items": [
+          "VACCINE RECORDS",
+          "ROUTINE SHOTS"
+        ],
+        "sticker": "BRING THEM",
+        "source": "SOURCE: CDC"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "Tell them where you're going, where you'll stay, how long, and what you plan to do.",
+      "on_screen": "Tell them",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_rules",
+        "hero": "globe",
+        "heading": "TELL YOUR DOCTOR",
+        "checks": [
+          "WHERE YOU GO",
+          "HOW LONG",
+          "WHAT YOU DO"
+        ],
+        "source": "SOURCE: CDC",
+        "sticker": "DETAILS MATTER"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "So book the check-up early, then pack with peace of mind. Save this for your next big trip!",
+      "on_screen": "Book it early",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_cta",
+        "cast": [
+          "ticket",
+          "rulebook",
+          "globe"
+        ],
+        "sticker": "4-6 WEEKS BEFORE",
+        "note": "BRING VACCINE RECORDS",
+        "save": "SAVE FOR YOUR NEXT TRIP"
+      }
+    }
+  ]
+}

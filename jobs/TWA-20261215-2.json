@@ -1,0 +1,151 @@
+{
+  "video_id": "TWA-20261215-2",
+  "version": 1,
+  "status": "SCRIPT_READY",
+  "pillar": "Safety & Emergencies",
+  "traveler_category": [
+    "solo",
+    "couples",
+    "families",
+    "friends"
+  ],
+  "geographic_scope": "EU countries (112 also works in many other countries); check your destination",
+  "voice": "af_heart",
+  "research": {
+    "verified_on": "2026-12-15",
+    "revalidate_on": "2027-06-15",
+    "facts": [
+      {
+        "claim": "112 is the only number you can use to access the emergency services in all EU countries.",
+        "source": "https://europa.eu/youreurope/citizens/travel/security-and-emergencies/emergency/",
+        "source_type": "government (European Union, Your Europe)"
+      },
+      {
+        "claim": "112 can be dialled free of charge from fixed and mobile phones everywhere in the EU.",
+        "source": "https://europa.eu/youreurope/citizens/travel/security-and-emergencies/emergency/",
+        "source_type": "government (European Union, Your Europe)"
+      },
+      {
+        "claim": "112 also works in many other countries in Europe and worldwide.",
+        "source": "https://europa.eu/youreurope/citizens/travel/security-and-emergencies/emergency/",
+        "source_type": "government (European Union, Your Europe)"
+      }
+    ],
+    "exceptions": [
+      "Outside the EU, check the local emergency number for your destination."
+    ],
+    "risk_notes": "Claims limited to the EU page; no claims about no-SIM calls, languages or apps."
+  },
+  "publishing": {
+    "youtube_title": "Emergency in Europe: which number do you call? #Shorts",
+    "youtube_description": "In every EU country you can reach emergency services on 112, free of charge, from mobile and landline phones. It also works in many other countries, but check your destination's number before you go.\n\nSource: European Union, Your Europe (europa.eu)\n\nBetter Tips. Better Trips.\n\n#travel #traveltips #europe #travelsafety",
+    "facebook_caption": "Emergency on a trip in Europe 🚨 Do you know the number? It's the same in every EU country, and it's free.\n\n#travel #traveltips #europe #travelsafety",
+    "disclosures": [
+      "Narration is AI-generated (synthetic voice). Visuals are original animation."
+    ]
+  },
+  "style": "flat",
+  "disclosure": "Narration is AI-generated (synthetic voice). Visuals are original animation.",
+  "voice_speed": 1.08,
+  "bed_volume": 0.3,
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "Picture this: an emergency on a trip in Europe. Do you know the number to call? Most travelers have no idea.",
+      "on_screen": "Emergency!",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_hook",
+        "hero": "pin",
+        "context": [
+          "EMERGENCY",
+          "WHICH NUMBER?"
+        ],
+        "options": [
+          [
+            "HOME NUMBER",
+            "suitcase"
+          ],
+          [
+            "ONE NUMBER",
+            "globe"
+          ]
+        ],
+        "sticker": "ONE NUMBER WORKS"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "It's one, one, two. The EU says 112 reaches emergency services in every EU country.",
+      "on_screen": "Call 112",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_list",
+        "hero": "pin",
+        "expr": "happy",
+        "items": [
+          "DIAL 112",
+          "EVERY EU COUNTRY"
+        ],
+        "sticker": "1-1-2",
+        "source": "SOURCE: EUROPA.EU"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "It's free of charge, and it works from mobile phones and from landlines, everywhere in the European Union.",
+      "on_screen": "Free to call",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_rules",
+        "hero": "globe",
+        "heading": "112 IN THE EU",
+        "checks": [
+          "FREE CALL",
+          "MOBILE PHONE",
+          "LANDLINE"
+        ],
+        "source": "SOURCE: EUROPA.EU",
+        "sticker": "NO COST"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "So don't waste precious time searching online for a local number in each country. In the EU, it's always 112.",
+      "on_screen": "No searching",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_versus",
+        "left": [
+          "SEARCH ONLINE",
+          "rulebook"
+        ],
+        "right": [
+          "JUST DIAL 112",
+          "pin"
+        ],
+        "loser": "left",
+        "stamp": "TOO SLOW",
+        "note": "SAME IN ALL EU",
+        "source": "SOURCE: EUROPA.EU"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "112 works in many other countries too, but check your destination's number before you go. Save this for your next trip!",
+      "on_screen": "Check before you go",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_cta",
+        "cast": [
+          "pin",
+          "globe",
+          "suitcase"
+        ],
+        "sticker": "EU EMERGENCY: 112",
+        "note": "OUTSIDE EU? CHECK FIRST",
+        "save": "SAVE FOR YOUR NEXT TRIP"
+      }
+    }
+  ]
+}

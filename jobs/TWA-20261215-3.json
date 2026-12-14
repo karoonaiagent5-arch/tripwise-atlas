@@ -1,0 +1,161 @@
+{
+  "video_id": "TWA-20261215-3",
+  "version": 1,
+  "status": "SCRIPT_READY",
+  "pillar": "Money & Payments",
+  "traveler_category": [
+    "solo",
+    "couples",
+    "families",
+    "friends"
+  ],
+  "geographic_scope": "Global; guidance from the US FDIC",
+  "voice": "af_heart",
+  "research": {
+    "verified_on": "2026-12-15",
+    "revalidate_on": "2027-06-15",
+    "facts": [
+      {
+        "claim": "Call your credit card companies to place a travel alert, so they know you will be out of town.",
+        "source": "https://www.fdic.gov/resources/consumers/consumer-news/2024-04.html",
+        "source_type": "government (US FDIC)"
+      },
+      {
+        "claim": "In addition to your bank (debit/ATM) card, take at least two major credit cards with available credit.",
+        "source": "https://www.fdic.gov/resources/consumers/consumer-news/2024-04.html",
+        "source_type": "government (US FDIC)"
+      },
+      {
+        "claim": "Divide and store your cash in multiple safe locations when you can.",
+        "source": "https://www.fdic.gov/resources/consumers/consumer-news/2024-04.html",
+        "source_type": "government (US FDIC)"
+      },
+      {
+        "claim": "Keep a list of your bank and card contact numbers with you; do not pack it. If your wallet is lost or stolen, call your bank or card issuers immediately.",
+        "source": "https://www.fdic.gov/resources/consumers/consumer-news/2024-04.html",
+        "source_type": "government (US FDIC)"
+      },
+      {
+        "claim": "Getting cash with a credit card at an ATM can incur hefty fees; a debit card may cost less.",
+        "source": "https://www.fdic.gov/resources/consumers/consumer-news/2024-04.html",
+        "source_type": "government (US FDIC)"
+      }
+    ],
+    "exceptions": [
+      "Card rules and fees vary by bank; ask your own bank before you go."
+    ],
+    "risk_notes": "No fee amounts stated."
+  },
+  "publishing": {
+    "youtube_title": "One card abroad and it gets blocked. Now what? #Shorts",
+    "youtube_description": "Before you go: place a travel alert with your card companies, take a debit card plus at least two credit cards, split your cash, and carry a list of your bank's phone numbers (not in your checked bag). Cash from a credit card at an ATM can cost hefty fees.\n\nSource: FDIC (fdic.gov)\n\nBetter Tips. Better Trips.\n\n#travel #traveltips #travelmoney #travelhacks",
+    "facebook_caption": "Only one card on your trip? 💳 If it gets blocked or lost, you're stuck. Here's the backup plan the FDIC suggests.\n\n#travel #traveltips #travelmoney #travelhacks",
+    "disclosures": [
+      "Narration is AI-generated (synthetic voice). Visuals are original animation."
+    ]
+  },
+  "style": "flat",
+  "disclosure": "Narration is AI-generated (synthetic voice). Visuals are original animation.",
+  "voice_speed": 1.08,
+  "bed_volume": 0.3,
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "Traveling abroad with just one card? If it gets blocked or lost, you could be stuck far from home with no money.",
+      "on_screen": "One card?",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_hook",
+        "hero": "backpack",
+        "context": [
+          "ONLY ONE CARD?",
+          "BLOCKED OR LOST"
+        ],
+        "options": [
+          [
+            "ONE CARD",
+            "suitcase"
+          ],
+          [
+            "BACKUPS",
+            "rulebook"
+          ]
+        ],
+        "sticker": "HAVE A PLAN B"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "The FDIC suggests: tell your card companies you'll be away, with a travel alert, before you go.",
+      "on_screen": "Travel alert",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_list",
+        "hero": "rulebook",
+        "expr": "happy",
+        "items": [
+          "TRAVEL ALERT",
+          "BEFORE YOU GO"
+        ],
+        "sticker": "CALL YOUR BANK",
+        "source": "SOURCE: FDIC"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "Take your debit card plus at least two credit cards, and split your cash across safe places.",
+      "on_screen": "Spread it out",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_rules",
+        "hero": "backpack",
+        "heading": "MONEY PLAN",
+        "checks": [
+          "DEBIT CARD",
+          "2+ CREDIT CARDS",
+          "SPLIT CASH"
+        ],
+        "source": "SOURCE: FDIC",
+        "sticker": "DON'T STACK IT"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "Need cash? Taking it out on a credit card can mean hefty fees. A debit card at the ATM may cost less.",
+      "on_screen": "ATM cash",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_versus",
+        "left": [
+          "CREDIT CARD ATM",
+          "suitcase"
+        ],
+        "right": [
+          "DEBIT CARD ATM",
+          "backpack"
+        ],
+        "loser": "left",
+        "stamp": "HEFTY FEES",
+        "note": "DEBIT MAY COST LESS",
+        "source": "SOURCE: FDIC"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "And carry your bank's phone numbers with you, not in your checked bag. Save this for your next trip!",
+      "on_screen": "Keep the numbers",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_cta",
+        "cast": [
+          "backpack",
+          "rulebook",
+          "suitcase"
+        ],
+        "sticker": "PLAN B FOR MONEY",
+        "note": "BANK NUMBERS ON YOU",
+        "save": "SAVE FOR YOUR NEXT TRIP"
+      }
+    }
+  ]
+}
