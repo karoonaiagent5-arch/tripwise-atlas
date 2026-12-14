@@ -155,6 +155,16 @@
       "state": "SCHEDULED",
       "found_existing": false,
       "publish_at": "2026-12-13T19:00:00+07:00"
+    },
+    "P-TWA-20261214-1-YT-v1": {
+      "status": "done",
+      "at": "2026-12-14T04:10:02+00:00",
+      "mode": "live",
+      "approval_message_id": "1a2723832f4a9b9b",
+      "platform_id": "t9XrSusDjkg",
+      "privacy": "private",
+      "publish_at": "2026-12-14T11:00:00Z",
+      "found_existing": false
     }
   }
 }
