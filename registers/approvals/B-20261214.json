@@ -31,5 +31,38 @@
     }
   ],
   "reminder_sent": false,
-  "closed": false
+  "closed": true,
+  "outcome": "APPROVED_ALL_SCHEDULED",
+  "approval_message_id": "1a2723832f4a9b9b",
+  "approved_at": "2026-12-14T08:43:22+07:00",
+  "scheduled": [
+    {
+      "video_id": "TWA-20261214-1",
+      "version": 1,
+      "slot_time": "2026-12-14T18:00:00+07:00",
+      "youtube_id": "t9XrSusDjkg",
+      "facebook_reel_id": "30236324792639839"
+    },
+    {
+      "video_id": "TWA-20261214-2",
+      "version": 2,
+      "slot_time": "2026-12-14T18:40:00+07:00",
+      "youtube_id": "mu6htgkJHvg",
+      "facebook_reel_id": "2204376580468816"
+    },
+    {
+      "video_id": "TWA-20261214-3",
+      "version": 1,
+      "slot_time": "2026-12-14T19:00:00+07:00",
+      "youtube_id": "vycj3UKZkNI",
+      "facebook_reel_id": "1646475326549692"
+    }
+  ],
+  "incidents": [
+    "11:1x Facebook rupload ProcessingFailedError on all 3 (YouTube fine); token check OK",
+    "13:30 retry: FB ok for -1 and -2; -3 finish error (video 2152499862139630 left unfinished, not published), second retry ok"
+  ],
+  "confirmation_email_ids": [
+    "1a272c9eebc5274d"
+  ]
 }
