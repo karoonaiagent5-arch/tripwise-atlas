@@ -185,6 +185,16 @@
       "privacy": "private",
       "publish_at": "2026-12-14T12:00:00Z",
       "found_existing": false
+    },
+    "P-TWA-20261214-1-FB-v1": {
+      "status": "done",
+      "at": "2026-12-14T06:31:53+00:00",
+      "mode": "live",
+      "approval_message_id": "1a2723832f4a9b9b",
+      "platform_id": "30236324792639839",
+      "state": "SCHEDULED",
+      "found_existing": false,
+      "publish_at": "2026-12-14T18:00:00+07:00"
     }
   }
 }
