@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-14T13:29:45+00:00",
+  "at": "2026-12-15T12:08:29+00:00",
   "items": {
     "P-TWA-20261211-T1-YT-v6": {
       "url": "https://www.youtube.com/shorts/_IF1qgF5NO0",
@@ -333,6 +333,108 @@
           "status": "complete",
           "publish_status": "published",
           "publish_time": "2026-12-14T12:00:07+0000"
+        },
+        "copyright_check_status": {
+          "status": "complete",
+          "matches_found": false
+        }
+      },
+      "error": null
+    },
+    "P-TWA-20261215-1-YT-v1": {
+      "url": "https://www.youtube.com/shorts/c0dzg6xV6xM",
+      "privacyStatus": "public",
+      "publishAt": null,
+      "uploadStatus": "processed",
+      "rejectionReason": null,
+      "failureReason": null,
+      "title": "Trip in 2 weeks: is it too late for a travel check-up? #Shorts"
+    },
+    "P-TWA-20261215-1-FB-v1": {
+      "permalink_url": "/reel/2281448079081455/",
+      "published": true,
+      "scheduled_publish_time": null,
+      "status": {
+        "video_status": "ready",
+        "uploading_phase": {
+          "status": "complete",
+          "bytes_transferred": 4253259
+        },
+        "processing_phase": {
+          "status": "complete"
+        },
+        "publishing_phase": {
+          "status": "complete",
+          "publish_status": "published",
+          "publish_time": "2026-12-15T11:00:05+0000"
+        },
+        "copyright_check_status": {
+          "status": "complete",
+          "matches_found": false
+        }
+      },
+      "error": null
+    },
+    "P-TWA-20261215-2-YT-v1": {
+      "url": "https://www.youtube.com/shorts/9kToCmHwdss",
+      "privacyStatus": "public",
+      "publishAt": null,
+      "uploadStatus": "processed",
+      "rejectionReason": null,
+      "failureReason": null,
+      "title": "Emergency in Europe: which number do you call? #Shorts"
+    },
+    "P-TWA-20261215-2-FB-v1": {
+      "permalink_url": "/reel/1918272812518234/",
+      "published": true,
+      "scheduled_publish_time": null,
+      "status": {
+        "video_status": "ready",
+        "uploading_phase": {
+          "status": "complete",
+          "bytes_transferred": 16665825
+        },
+        "processing_phase": {
+          "status": "complete"
+        },
+        "publishing_phase": {
+          "status": "complete",
+          "publish_status": "published",
+          "publish_time": "2026-12-15T11:40:01+0000"
+        },
+        "copyright_check_status": {
+          "status": "complete",
+          "matches_found": false
+        }
+      },
+      "error": null
+    },
+    "P-TWA-20261215-3-YT-v1": {
+      "url": "https://www.youtube.com/shorts/1Gr4-GwYmkU",
+      "privacyStatus": "public",
+      "publishAt": null,
+      "uploadStatus": "processed",
+      "rejectionReason": null,
+      "failureReason": null,
+      "title": "One card abroad and it gets blocked. Now what? #Shorts"
+    },
+    "P-TWA-20261215-3-FB-v1": {
+      "permalink_url": "/reel/1637097324313438/",
+      "published": true,
+      "scheduled_publish_time": null,
+      "status": {
+        "video_status": "ready",
+        "uploading_phase": {
+          "status": "complete",
+          "bytes_transferred": 8344763
+        },
+        "processing_phase": {
+          "status": "complete"
+        },
+        "publishing_phase": {
+          "status": "complete",
+          "publish_status": "published",
+          "publish_time": "2026-12-15T12:00:17+0000"
         },
         "copyright_check_status": {
           "status": "complete",
