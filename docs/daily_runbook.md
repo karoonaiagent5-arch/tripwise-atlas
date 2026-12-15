@@ -88,4 +88,6 @@ the publish run says so. Facebook posts go public at the slot time.
 After the 19:00 slot: push a `verify` publish request, read today's YouTube/Facebook status from the run log,
 set today's Office DB videos to PUBLISHED and `state/summary` yt_published / fb_published to today's counts
 (total_published adds the new ones). The production run (A) resets yt_published / fb_published to 0 each morning.
-Tell the owner only if a clip is not live.
+Then delete the MP4s of clips verified live on both platforms (owner 2026-12-15): rebuild `renders` as one orphan
+commit without `renders/<ID>/v*/*.mp4` for those IDs (json records kept) and push with --force-with-lease; also
+delete local/project-file copies. Never delete a clip not verified live. Tell the owner only if a clip is not live.
