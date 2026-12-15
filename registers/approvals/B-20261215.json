@@ -30,6 +30,7 @@
       "theme": "pop"
     }
   ],
-  "reminder_sent": false,
-  "closed": false
+  "reminder_sent": true,
+  "closed": false,
+  "reminder_at": "2026-12-15T13:10:00+07:00"
 }
