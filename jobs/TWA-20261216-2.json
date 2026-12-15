@@ -1,0 +1,161 @@
+{
+  "video_id": "TWA-20261216-2",
+  "version": 1,
+  "status": "SCRIPT_READY",
+  "pillar": "Apps & Connectivity",
+  "traveler_category": [
+    "solo",
+    "couples",
+    "families",
+    "friends"
+  ],
+  "geographic_scope": "US carriers (FCC guidance); plans differ by carrier and country",
+  "voice": "af_heart",
+  "research": {
+    "verified_on": "2026-12-16",
+    "revalidate_on": "2027-06-16",
+    "facts": [
+      {
+        "claim": "For most U.S. customers, domestic service plans do not cover usage abroad.",
+        "source": "https://www.fcc.gov/sites/default/files/international_roaming_-_using_your_mobile_phone_in_other_countries.pdf",
+        "source_type": "government (US Federal Communications Commission)"
+      },
+      {
+        "claim": "Before you travel, ask your carrier about the available options and verify international roaming is activated.",
+        "source": "https://www.fcc.gov/sites/default/files/international_roaming_-_using_your_mobile_phone_in_other_countries.pdf",
+        "source_type": "government (US Federal Communications Commission)"
+      },
+      {
+        "claim": "Using Wi-Fi won't count towards your data allowance; use calling apps over free Wi-Fi.",
+        "source": "https://www.fcc.gov/sites/default/files/international_roaming_-_using_your_mobile_phone_in_other_countries.pdf",
+        "source_type": "government (US Federal Communications Commission)"
+      },
+      {
+        "claim": "Turn off automatic downloads; you can incur roaming charges as a result of them.",
+        "source": "https://www.fcc.gov/sites/default/files/international_roaming_-_using_your_mobile_phone_in_other_countries.pdf",
+        "source_type": "government (US Federal Communications Commission)"
+      },
+      {
+        "claim": "Unlock your phone so you can use a local SIM card.",
+        "source": "https://www.fcc.gov/sites/default/files/international_roaming_-_using_your_mobile_phone_in_other_countries.pdf",
+        "source_type": "government (US Federal Communications Commission)"
+      }
+    ],
+    "exceptions": [
+      "Plans and fees differ by carrier; ask your own carrier."
+    ],
+    "risk_notes": "No prices stated."
+  },
+  "publishing": {
+    "youtube_title": "Landed abroad and your phone still works. Is it free? #Shorts",
+    "youtube_description": "The FCC says most U.S. domestic plans don't cover use abroad. Ask your carrier about options before you go, use Wi-Fi and calling apps, turn off automatic downloads, and consider unlocking your phone for a local SIM.\n\nSource: U.S. Federal Communications Commission (fcc.gov)\n\nBetter Tips. Better Trips.\n\n#travel #traveltips #roaming #travelhacks",
+    "facebook_caption": "Your phone works abroad 📱 But is it free? A surprise roaming bill is easy to avoid. 4 tips from the FCC.\n\n#travel #traveltips #roaming #travelhacks",
+    "disclosures": [
+      "Narration is AI-generated (synthetic voice). Visuals are original animation."
+    ]
+  },
+  "style": "flat",
+  "disclosure": "Narration is AI-generated (synthetic voice). Visuals are original animation.",
+  "voice_speed": 1.08,
+  "bed_volume": 0.3,
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "You land abroad and your phone just works. Great, but is it free, or is a big bill coming?",
+      "on_screen": "Phone abroad?",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_hook",
+        "hero": "powerbank",
+        "context": [
+          "PHONE WORKS ABROAD",
+          "FREE OR NOT?"
+        ],
+        "options": [
+          [
+            "JUST USE IT",
+            "suitcase"
+          ],
+          [
+            "CHECK FIRST",
+            "rulebook"
+          ]
+        ],
+        "sticker": "BILL SHOCK?"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "The FCC says most U.S. home plans don't cover use abroad. So ask your carrier about your options before you go.",
+      "on_screen": "Ask first",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_versus",
+        "left": [
+          "HOME PLAN",
+          "suitcase"
+        ],
+        "right": [
+          "ASK CARRIER",
+          "rulebook"
+        ],
+        "loser": "left",
+        "stamp": "NOT COVERED",
+        "note": "CHECK BEFORE YOU GO",
+        "source": "SOURCE: FCC"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "Wi-Fi doesn't count toward your data, so use calling apps on free Wi-Fi when you can.",
+      "on_screen": "Use Wi-Fi",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_list",
+        "hero": "powerbank",
+        "expr": "happy",
+        "items": [
+          "USE WI-FI",
+          "CALLING APPS"
+        ],
+        "sticker": "SAVE DATA",
+        "source": "SOURCE: FCC"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "Turn off automatic downloads, since they can run up roaming charges. Or unlock your phone and use a local SIM card.",
+      "on_screen": "Stop the leaks",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_rules",
+        "hero": "backpack",
+        "heading": "BEFORE YOU FLY",
+        "checks": [
+          "AUTO DOWNLOADS OFF",
+          "UNLOCK PHONE",
+          "LOCAL SIM"
+        ],
+        "source": "SOURCE: FCC",
+        "sticker": "NO SURPRISES"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "A quick call to your carrier can save you a scary bill. Save this for your next trip!",
+      "on_screen": "Call your carrier",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_cta",
+        "cast": [
+          "powerbank",
+          "rulebook",
+          "globe"
+        ],
+        "sticker": "ASK BEFORE YOU GO",
+        "note": "WI-FI + AUTO DOWNLOADS OFF",
+        "save": "SAVE FOR YOUR NEXT TRIP"
+      }
+    }
+  ]
+}

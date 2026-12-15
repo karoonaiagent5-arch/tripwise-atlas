@@ -1,0 +1,161 @@
+{
+  "video_id": "TWA-20261216-1",
+  "version": 1,
+  "status": "SCRIPT_READY",
+  "pillar": "Health & Comfort",
+  "traveler_category": [
+    "solo",
+    "couples",
+    "families",
+    "friends"
+  ],
+  "geographic_scope": "Global; guidance from the US CDC",
+  "voice": "af_heart",
+  "research": {
+    "verified_on": "2026-12-16",
+    "revalidate_on": "2027-06-16",
+    "facts": [
+      {
+        "claim": "Use sun protection factor (SPF) 15 or higher; the label should say broad spectrum or blocks UVA and UVB.",
+        "source": "https://wwwnc.cdc.gov/travel/page/sun-exposure",
+        "source_type": "government (US CDC)"
+      },
+      {
+        "claim": "Reapply at least every 2 hours, and each time you get out of water or sweat heavily.",
+        "source": "https://wwwnc.cdc.gov/travel/page/sun-exposure",
+        "source_type": "government (US CDC)"
+      },
+      {
+        "claim": "Stay in the shade, especially during midday hours (10 am to 4 pm).",
+        "source": "https://wwwnc.cdc.gov/travel/page/sun-exposure",
+        "source_type": "government (US CDC)"
+      },
+      {
+        "claim": "Risk is highest near the equator, in summer months and at high elevations; UV reflects off snow, sand and water.",
+        "source": "https://wwwnc.cdc.gov/travel/page/sun-exposure",
+        "source_type": "government (US CDC)"
+      },
+      {
+        "claim": "Wear a wide-brim hat and sunglasses that block UVA and UVB.",
+        "source": "https://wwwnc.cdc.gov/travel/page/sun-exposure",
+        "source_type": "government (US CDC)"
+      }
+    ],
+    "exceptions": [
+      "General guidance, not medical advice."
+    ],
+    "risk_notes": "Figures exactly as on the CDC page (SPF 15+, 2 hours, 10 am-4 pm)."
+  },
+  "publishing": {
+    "youtube_title": "Sunscreen once in the morning: enough for a beach day? #Shorts",
+    "youtube_description": "The CDC says use SPF 15 or higher, broad spectrum, and reapply at least every 2 hours, plus every time you get out of the water or sweat a lot. Shade is best from 10 am to 4 pm, and the risk is higher near the equator, at altitude, and around snow, sand and water.\n\nSource: CDC (cdc.gov)\n\nBetter Tips. Better Trips.\n\n#travel #traveltips #beach #travelhealth",
+    "facebook_caption": "Sunscreen once in the morning ☀️ Enough for a whole beach day? The CDC says no. Here's the rule.\n\n#travel #traveltips #beach #travelhealth",
+    "disclosures": [
+      "Narration is AI-generated (synthetic voice). Visuals are original animation."
+    ]
+  },
+  "style": "flat",
+  "disclosure": "Narration is AI-generated (synthetic voice). Visuals are original animation.",
+  "voice_speed": 1.08,
+  "bed_volume": 0.3,
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "Beach day abroad. You put on sunscreen once in the morning. Is that enough for the whole day?",
+      "on_screen": "Beach day?",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_hook",
+        "hero": "bottle",
+        "context": [
+          "SUNSCREEN ONCE?",
+          "ALL DAY?"
+        ],
+        "options": [
+          [
+            "ONCE A DAY",
+            "suitcase"
+          ],
+          [
+            "REAPPLY",
+            "bottle"
+          ]
+        ],
+        "sticker": "ONE GETS BURNED"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "The CDC says use SPF 15 or higher, and look for broad spectrum on the label.",
+      "on_screen": "Pick the bottle",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_list",
+        "hero": "bottle",
+        "expr": "happy",
+        "items": [
+          "SPF 15+",
+          "BROAD SPECTRUM"
+        ],
+        "sticker": "CHECK THE LABEL",
+        "source": "SOURCE: CDC"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "Once in the morning is not enough. Reapply at least every two hours, and every time you swim or sweat a lot.",
+      "on_screen": "The trap",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_versus",
+        "left": [
+          "ONCE A DAY",
+          "suitcase"
+        ],
+        "right": [
+          "EVERY 2 HOURS",
+          "bottle"
+        ],
+        "loser": "left",
+        "stamp": "NOT ENOUGH",
+        "note": "AND AFTER SWIMMING",
+        "source": "SOURCE: CDC"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "Find shade from ten to four, and add a wide hat and good sunglasses. Sand, snow and water reflect the sun too.",
+      "on_screen": "More shade",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_rules",
+        "hero": "globe",
+        "heading": "SUN PLAN",
+        "checks": [
+          "SHADE 10AM-4PM",
+          "WIDE HAT",
+          "SUNGLASSES"
+        ],
+        "source": "SOURCE: CDC",
+        "sticker": "SAND REFLECTS"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "Near the equator or up in the mountains, the sun hits harder. Save this for your next beach trip!",
+      "on_screen": "Stronger sun",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_cta",
+        "cast": [
+          "bottle",
+          "globe",
+          "suitcase"
+        ],
+        "sticker": "REAPPLY EVERY 2 HRS",
+        "note": "SPF 15+ BROAD SPECTRUM",
+        "save": "SAVE FOR YOUR NEXT TRIP"
+      }
+    }
+  ]
+}

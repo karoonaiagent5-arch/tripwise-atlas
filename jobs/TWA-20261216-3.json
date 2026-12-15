@@ -1,0 +1,162 @@
+{
+  "video_id": "TWA-20261216-3",
+  "version": 1,
+  "status": "SCRIPT_READY",
+  "pillar": "Safety & Scams",
+  "traveler_category": [
+    "solo",
+    "couples",
+    "families",
+    "friends"
+  ],
+  "geographic_scope": "Global; guidance from the US FTC",
+  "voice": "af_heart",
+  "research": {
+    "verified_on": "2026-12-16",
+    "revalidate_on": "2027-06-16",
+    "facts": [
+      {
+        "claim": "Scammers want you to pay in ways that make it hard to get your money back: wire transfers, cash, cryptocurrency and payment apps.",
+        "source": "https://consumer.ftc.gov/consumer-alerts/2023/11/stay-scam-free-no-matter-how-far-away-you-roam",
+        "source_type": "government (US Federal Trade Commission)"
+      },
+      {
+        "claim": "If someone asks you to pay for a rental with a gift card or prepaid debit card, it's a scam.",
+        "source": "https://consumer.ftc.gov/consumer-alerts/2023/11/stay-scam-free-no-matter-how-far-away-you-roam",
+        "source_type": "government (US Federal Trade Commission)"
+      },
+      {
+        "claim": "Paying by credit card gives you the best protections.",
+        "source": "https://consumer.ftc.gov/consumer-alerts/2023/11/stay-scam-free-no-matter-how-far-away-you-roam",
+        "source_type": "government (US Federal Trade Commission)"
+      },
+      {
+        "claim": "Scammers copy real rental listings, change the contact information and repost them; some list places that don't exist.",
+        "source": "https://consumer.ftc.gov/consumer-alerts/2023/11/stay-scam-free-no-matter-how-far-away-you-roam",
+        "source_type": "government (US Federal Trade Commission)"
+      },
+      {
+        "claim": "Check the rental company's own website, using a link you know is real, to see if the property is listed there; search the name with words like scam or complaint.",
+        "source": "https://consumer.ftc.gov/consumer-alerts/2023/11/stay-scam-free-no-matter-how-far-away-you-roam",
+        "source_type": "government (US Federal Trade Commission)"
+      }
+    ],
+    "exceptions": [
+      "General consumer guidance."
+    ],
+    "risk_notes": "No claim about any specific platform."
+  },
+  "publishing": {
+    "youtube_title": "Dream rental, half the price, pay by gift card? #Shorts",
+    "youtube_description": "The FTC warns that scammers copy real rental listings and ask you to pay by wire, gift card, crypto or payment app. A gift card request means scam. Pay by credit card, check the listing on the company's real website, and search the name with 'scam' or 'complaint'.\n\nSource: U.S. Federal Trade Commission (consumer.ftc.gov)\n\nBetter Tips. Better Trips.\n\n#travel #traveltips #travelscams #travelhacks",
+    "facebook_caption": "Dream rental at half the price 🏖️ But they want a gift card or wire transfer? Stop. Here's how the FTC says to spot it.\n\n#travel #traveltips #travelscams #travelhacks",
+    "disclosures": [
+      "Narration is AI-generated (synthetic voice). Visuals are original animation."
+    ]
+  },
+  "style": "flat",
+  "disclosure": "Narration is AI-generated (synthetic voice). Visuals are original animation.",
+  "voice_speed": 1.08,
+  "bed_volume": 0.3,
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "A dream rental at half the price. The host says: pay by gift card or wire transfer. Deal, or trap?",
+      "on_screen": "Too good?",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_hook",
+        "hero": "pin",
+        "context": [
+          "HALF PRICE RENTAL",
+          "PAY BY GIFT CARD?"
+        ],
+        "options": [
+          [
+            "BOOK IT",
+            "suitcase"
+          ],
+          [
+            "STOP",
+            "rulebook"
+          ]
+        ],
+        "sticker": "SPOT THE TRAP"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "The FTC says scammers copy real listings, change the contact details, and repost them. Some places don't even exist.",
+      "on_screen": "Copied listings",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_list",
+        "hero": "pin",
+        "expr": "shock",
+        "items": [
+          "COPIED LISTING",
+          "FAKE CONTACT",
+          "NO SUCH PLACE"
+        ],
+        "sticker": "LOOKS REAL",
+        "source": "SOURCE: FTC"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "If they ask for a gift card or prepaid card, it's a scam. Wire, cash, crypto and payment apps are hard to get back too.",
+      "on_screen": "Payment red flags",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_versus",
+        "left": [
+          "GIFT CARD / WIRE",
+          "suitcase"
+        ],
+        "right": [
+          "CREDIT CARD",
+          "rulebook"
+        ],
+        "loser": "left",
+        "stamp": "SCAM",
+        "note": "CARD = BEST PROTECTION",
+        "source": "SOURCE: FTC"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "Check the rental company's real website for the same property, and search the name with the word scam.",
+      "on_screen": "Check it",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_rules",
+        "hero": "rulebook",
+        "heading": "BEFORE YOU PAY",
+        "checks": [
+          "REAL WEBSITE",
+          "SEARCH 'SCAM'",
+          "PAY BY CARD"
+        ],
+        "source": "SOURCE: FTC",
+        "sticker": "TWO MINUTES"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "Two minutes of checking can save your whole trip. Save this before you book!",
+      "on_screen": "Book safe",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_cta",
+        "cast": [
+          "pin",
+          "rulebook",
+          "suitcase"
+        ],
+        "sticker": "GIFT CARD = SCAM",
+        "note": "PAY BY CREDIT CARD",
+        "save": "SAVE BEFORE YOU BOOK"
+      }
+    }
+  ]
+}
