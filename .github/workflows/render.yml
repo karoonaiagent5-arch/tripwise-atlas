@@ -24,7 +24,7 @@ jobs:
           mkdir -p ~/.local/share/fonts && cp assets/fonts/*.ttf ~/.local/share/fonts/ && fc-cache -f
       - name: Python packages (CPU-only torch)
         run: |
-          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q "torch==2.15.0" --index-url https://download.pytorch.org/whl/cpu
           pip install -q -r pipeline/requirements.txt
       - name: Cache Kokoro model
         uses: actions/cache@v4
