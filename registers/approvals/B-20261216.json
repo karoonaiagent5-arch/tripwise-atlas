@@ -31,5 +31,31 @@
     }
   ],
   "reminder_sent": false,
-  "closed": false
+  "closed": true,
+  "outcome": "APPROVED_ALL_SCHEDULED",
+  "approval_message_id": "1a27cc9a80f6ac54",
+  "approved_at": "2026-12-16T09:58:27+07:00",
+  "scheduled": [
+    {
+      "video_id": "TWA-20261216-1",
+      "version": 1,
+      "slot_time": "2026-12-16T18:00:00+07:00",
+      "youtube_id": "csH6vWv9hZU",
+      "facebook_reel_id": "2951533998553671"
+    },
+    {
+      "video_id": "TWA-20261216-2",
+      "version": 1,
+      "slot_time": "2026-12-16T18:40:00+07:00",
+      "youtube_id": "-csrz3vx92A",
+      "facebook_reel_id": "1101142239649658"
+    },
+    {
+      "video_id": "TWA-20261216-3",
+      "version": 1,
+      "slot_time": "2026-12-16T19:00:00+07:00",
+      "youtube_id": "pxarhzgwWBY",
+      "facebook_reel_id": "29759035680447944"
+    }
+  ]
 }
