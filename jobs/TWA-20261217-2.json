@@ -1,0 +1,156 @@
+{
+  "video_id": "TWA-20261217-2",
+  "version": 1,
+  "status": "SCRIPT_READY",
+  "pillar": "Flights & Airports",
+  "traveler_category": [
+    "solo",
+    "couples",
+    "families",
+    "friends"
+  ],
+  "geographic_scope": "Flights covered by US DOT rules (US airlines and flights to/from the US)",
+  "voice": "af_heart",
+  "research": {
+    "verified_on": "2026-12-17",
+    "revalidate_on": "2027-06-17",
+    "facts": [
+      {
+        "claim": "You are entitled to a refund if the airline cancels a flight, regardless of the reason, and does not rebook you, or for a significant change you don't accept.",
+        "source": "https://www.transportation.gov/briefing-room/what-airline-passengers-need-know-about-dots-automatic-refund-rule",
+        "source_type": "government (US Department of Transportation)"
+      },
+      {
+        "claim": "Significant change: a domestic flight departs 3+ hours earlier or arrives 3+ hours later; an international flight 6+ hours.",
+        "source": "https://www.transportation.gov/briefing-room/what-airline-passengers-need-know-about-dots-automatic-refund-rule",
+        "source_type": "government (US Department of Transportation)"
+      },
+      {
+        "claim": "Refunds within seven business days for credit card purchases and 20 calendar days for other payment methods.",
+        "source": "https://www.transportation.gov/briefing-room/what-airline-passengers-need-know-about-dots-automatic-refund-rule",
+        "source_type": "government (US Department of Transportation)"
+      },
+      {
+        "claim": "Airlines may not substitute cash refunds with vouchers or travel credits unless the passenger affirmatively chooses alternative compensation.",
+        "source": "https://www.transportation.gov/briefing-room/what-airline-passengers-need-know-about-dots-automatic-refund-rule",
+        "source_type": "government (US Department of Transportation)"
+      }
+    ],
+    "exceptions": [
+      "US DOT rules; other countries have their own rules."
+    ],
+    "risk_notes": "Hours and day counts exactly as on the DOT page."
+  },
+  "publishing": {
+    "youtube_title": "Flight cancelled and they offer a voucher. Do you have to take it? #Shorts",
+    "youtube_description": "Under US DOT rules, if the airline cancels and doesn't rebook you, or makes a significant change you don't accept (3+ hours domestic, 6+ hours international), you're owed a refund. Cash, not a voucher, unless you choose one. Card refunds are due within 7 business days, other payments within 20 calendar days.\n\nSource: U.S. Department of Transportation (transportation.gov)\n\nBetter Tips. Better Trips.\n\n#travel #traveltips #flights #travelhacks",
+    "facebook_caption": "Flight cancelled ✈️ and they offer you a voucher. Do you have to take it? Under US DOT rules, no.\n\n#travel #traveltips #flights #travelhacks",
+    "disclosures": [
+      "Narration is AI-generated (synthetic voice). Visuals are original animation."
+    ]
+  },
+  "style": "flat",
+  "disclosure": "Narration is AI-generated (synthetic voice). Visuals are original animation.",
+  "voice_speed": 1.08,
+  "bed_volume": 0.3,
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "Your flight is cancelled, and the airline offers a voucher. Do you have to take it?",
+      "on_screen": "Cancelled?",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_hook",
+        "hero": "ticket",
+        "context": [
+          "FLIGHT CANCELLED",
+          "VOUCHER ONLY?"
+        ],
+        "options": [
+          [
+            "TAKE VOUCHER",
+            "suitcase"
+          ],
+          [
+            "ASK FOR REFUND",
+            "rulebook"
+          ]
+        ],
+        "sticker": "KNOW YOUR RIGHTS"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "Under US DOT rules, if they cancel and don't rebook you, you're owed a refund. Cash, not a voucher, unless you choose one.",
+      "on_screen": "Refund, not voucher",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_versus",
+        "left": [
+          "FORCED VOUCHER",
+          "suitcase"
+        ],
+        "right": [
+          "CASH REFUND",
+          "rulebook"
+        ],
+        "loser": "left",
+        "stamp": "NOT REQUIRED",
+        "note": "UNLESS YOU CHOOSE IT",
+        "source": "SOURCE: US DOT"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "Big schedule changes count too: three hours or more on domestic flights, six hours on international.",
+      "on_screen": "Big changes",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_list",
+        "hero": "ticket",
+        "expr": "happy",
+        "items": [
+          "DOMESTIC: 3+ HRS",
+          "INTERNATIONAL: 6+ HRS"
+        ],
+        "sticker": "SIGNIFICANT CHANGE",
+        "source": "SOURCE: US DOT"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "Card refunds are due within seven business days. Other payments, within twenty calendar days.",
+      "on_screen": "How fast",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_rules",
+        "hero": "rulebook",
+        "heading": "REFUND CLOCK",
+        "checks": [
+          "CARD: 7 BUSINESS DAYS",
+          "OTHER: 20 DAYS",
+          "DON'T ACCEPT CHANGE"
+        ],
+        "source": "SOURCE: US DOT",
+        "sticker": "US FLIGHTS"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "Know the rule before you click accept. Save this before your next flight!",
+      "on_screen": "Before you accept",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_cta",
+        "cast": [
+          "ticket",
+          "rulebook",
+          "suitcase"
+        ],
+        "sticker": "REFUND, NOT VOUCHER",
+        "note": "3 HRS DOMESTIC / 6 HRS INTL",
+        "save": "SAVE FOR YOUR NEXT FLIGHT"
+      }
+    }
+  ]
+}

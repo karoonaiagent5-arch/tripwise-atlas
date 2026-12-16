@@ -1,0 +1,162 @@
+{
+  "video_id": "TWA-20261217-3",
+  "version": 1,
+  "status": "SCRIPT_READY",
+  "pillar": "Packing & Documents",
+  "traveler_category": [
+    "solo",
+    "couples",
+    "families",
+    "friends"
+  ],
+  "geographic_scope": "Global; guidance from the US CDC",
+  "voice": "af_heart",
+  "research": {
+    "verified_on": "2026-12-17",
+    "revalidate_on": "2027-06-17",
+    "facts": [
+      {
+        "claim": "Keep medicines in their original, labeled containers.",
+        "source": "https://wwwnc.cdc.gov/travel/page/travel-abroad-with-medicine",
+        "source_type": "government (US CDC)"
+      },
+      {
+        "claim": "Pack medications in a carry-on in case your luggage is lost or delayed.",
+        "source": "https://wwwnc.cdc.gov/travel/page/travel-abroad-with-medicine",
+        "source_type": "government (US CDC)"
+      },
+      {
+        "claim": "Bring copies of all written prescriptions, including the generic names for medicines.",
+        "source": "https://wwwnc.cdc.gov/travel/page/travel-abroad-with-medicine",
+        "source_type": "government (US CDC)"
+      },
+      {
+        "claim": "Check with your destination's embassy and embassies of countries you have layovers in to confirm your medicines are permitted.",
+        "source": "https://wwwnc.cdc.gov/travel/page/travel-abroad-with-medicine",
+        "source_type": "government (US CDC)"
+      },
+      {
+        "claim": "Take enough to last your entire trip, plus extra in case of travel delays.",
+        "source": "https://wwwnc.cdc.gov/travel/page/travel-abroad-with-medicine",
+        "source_type": "government (US CDC)"
+      }
+    ],
+    "exceptions": [
+      "General guidance, not medical advice."
+    ],
+    "risk_notes": "No claim about any specific country's rules."
+  },
+  "publishing": {
+    "youtube_title": "Pills in a little zip bag for your trip: good idea? #Shorts",
+    "youtube_description": "The CDC says keep medicines in their original labeled containers, pack them in your carry-on, bring copies of prescriptions with generic names, and take enough for the whole trip plus extra. Check with the embassy of your destination and layover countries that your medicines are allowed.\n\nSource: CDC (cdc.gov)\n\nBetter Tips. Better Trips.\n\n#travel #traveltips #packing #travelhealth",
+    "facebook_caption": "Packing pills in a little zip bag? 💊 The CDC says there's a better way. Here's the checklist.\n\n#travel #traveltips #packing #travelhealth",
+    "disclosures": [
+      "Narration is AI-generated (synthetic voice). Visuals are original animation."
+    ]
+  },
+  "style": "flat",
+  "disclosure": "Narration is AI-generated (synthetic voice). Visuals are original animation.",
+  "voice_speed": 1.08,
+  "bed_volume": 0.3,
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "Packing your pills in a little zip bag to save space? Smart, or risky?",
+      "on_screen": "Zip bag pills?",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_hook",
+        "hero": "backpack",
+        "context": [
+          "PILLS IN A ZIP BAG",
+          "SMART?"
+        ],
+        "options": [
+          [
+            "ZIP BAG",
+            "suitcase"
+          ],
+          [
+            "ORIGINAL BOX",
+            "rulebook"
+          ]
+        ],
+        "sticker": "ONE CAUSES TROUBLE"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "The CDC says keep medicines in their original, labeled containers, and pack them in your carry-on.",
+      "on_screen": "Keep the label",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_versus",
+        "left": [
+          "ZIP BAG",
+          "suitcase"
+        ],
+        "right": [
+          "ORIGINAL LABEL",
+          "rulebook"
+        ],
+        "loser": "left",
+        "stamp": "NO LABEL",
+        "note": "PACK IN CARRY-ON",
+        "source": "SOURCE: CDC"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "Bring copies of your prescriptions with the generic names, and enough medicine for the whole trip, plus extra for delays.",
+      "on_screen": "Bring backups",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_list",
+        "hero": "passport",
+        "expr": "happy",
+        "items": [
+          "PRESCRIPTION COPIES",
+          "GENERIC NAMES",
+          "EXTRA FOR DELAYS"
+        ],
+        "sticker": "PLAN FOR DELAYS",
+        "source": "SOURCE: CDC"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "Some medicines aren't allowed everywhere. Check with the embassy of your destination, and your layover countries too.",
+      "on_screen": "Check the rules",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_rules",
+        "hero": "globe",
+        "heading": "BEFORE YOU GO",
+        "checks": [
+          "DESTINATION EMBASSY",
+          "LAYOVER COUNTRIES",
+          "CARRY-ON ONLY"
+        ],
+        "source": "SOURCE: CDC",
+        "sticker": "LAYOVERS COUNT"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "Original box, carry-on, copies, and a little extra. Save this for your next trip!",
+      "on_screen": "Pack it right",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_cta",
+        "cast": [
+          "backpack",
+          "passport",
+          "globe"
+        ],
+        "sticker": "KEEP THE LABEL",
+        "note": "CARRY-ON + PRESCRIPTION COPIES",
+        "save": "SAVE FOR YOUR NEXT TRIP"
+      }
+    }
+  ]
+}

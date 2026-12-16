@@ -1,0 +1,162 @@
+{
+  "video_id": "TWA-20261217-1",
+  "version": 1,
+  "status": "SCRIPT_READY",
+  "pillar": "Health & Comfort",
+  "traveler_category": [
+    "solo",
+    "couples",
+    "families",
+    "friends"
+  ],
+  "geographic_scope": "Global; guidance from the US CDC",
+  "voice": "af_heart",
+  "research": {
+    "verified_on": "2026-12-17",
+    "revalidate_on": "2027-06-17",
+    "facts": [
+      {
+        "claim": "EPA-registered repellent ingredients include DEET, picaridin, IR3535, oil of lemon eucalyptus (OLE), para-menthane-diol (PMD) and 2-undecanone.",
+        "source": "https://www.cdc.gov/mosquitoes/modules/mosquito-bites/mosquito-bite-prevention-us-content.html",
+        "source_type": "government (US CDC)"
+      },
+      {
+        "claim": "If you are also using sunscreen, apply sunscreen first and insect repellent second.",
+        "source": "https://www.cdc.gov/mosquitoes/modules/mosquito-bites/mosquito-bite-prevention-us-content.html",
+        "source_type": "government (US CDC)"
+      },
+      {
+        "claim": "Always follow the product label instructions and reapply as directed.",
+        "source": "https://www.cdc.gov/mosquitoes/modules/mosquito-bites/mosquito-bite-prevention-us-content.html",
+        "source_type": "government (US CDC)"
+      },
+      {
+        "claim": "Do not apply repellent on the skin under clothing.",
+        "source": "https://www.cdc.gov/mosquitoes/modules/mosquito-bites/mosquito-bite-prevention-us-content.html",
+        "source_type": "government (US CDC)"
+      },
+      {
+        "claim": "Do not use OLE or PMD products on children under 3 years old.",
+        "source": "https://www.cdc.gov/mosquitoes/modules/mosquito-bites/mosquito-bite-prevention-us-content.html",
+        "source_type": "government (US CDC)"
+      }
+    ],
+    "exceptions": [
+      "General guidance, not medical advice."
+    ],
+    "risk_notes": "Ingredient list exactly as on the CDC page."
+  },
+  "publishing": {
+    "youtube_title": "Sunscreen and bug spray: which goes on first? #Shorts",
+    "youtube_description": "The CDC says: sunscreen first, insect repellent second. Pick an EPA-registered repellent such as DEET, picaridin, IR3535, oil of lemon eucalyptus, PMD or 2-undecanone, follow the label, reapply as directed, and don't spray under clothing.\n\nSource: CDC (cdc.gov)\n\nBetter Tips. Better Trips.\n\n#travel #traveltips #travelhealth #mosquito",
+    "facebook_caption": "Sunscreen and bug spray 🦟☀️ Which one goes on first? The CDC has a clear answer.\n\n#travel #traveltips #travelhealth #mosquito",
+    "disclosures": [
+      "Narration is AI-generated (synthetic voice). Visuals are original animation."
+    ]
+  },
+  "style": "flat",
+  "disclosure": "Narration is AI-generated (synthetic voice). Visuals are original animation.",
+  "voice_speed": 1.08,
+  "bed_volume": 0.3,
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "Tropical trip. You need sunscreen and bug spray. Which one goes on first?",
+      "on_screen": "Which first?",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_hook",
+        "hero": "bottle",
+        "context": [
+          "SUNSCREEN",
+          "OR BUG SPRAY?"
+        ],
+        "options": [
+          [
+            "SPRAY FIRST",
+            "backpack"
+          ],
+          [
+            "SUNSCREEN FIRST",
+            "bottle"
+          ]
+        ],
+        "sticker": "ORDER MATTERS"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "The CDC says sunscreen first, then insect repellent on top.",
+      "on_screen": "The order",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_versus",
+        "left": [
+          "SPRAY FIRST",
+          "backpack"
+        ],
+        "right": [
+          "SUNSCREEN FIRST",
+          "bottle"
+        ],
+        "loser": "left",
+        "stamp": "WRONG ORDER",
+        "note": "THEN REPELLENT",
+        "source": "SOURCE: CDC"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "Pick an EPA-registered repellent, like DEET, picaridin, or oil of lemon eucalyptus.",
+      "on_screen": "Pick the spray",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_list",
+        "hero": "bottle",
+        "expr": "happy",
+        "items": [
+          "DEET",
+          "PICARIDIN",
+          "OIL OF LEMON EUCALYPTUS"
+        ],
+        "sticker": "EPA-REGISTERED",
+        "source": "SOURCE: CDC"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "Follow the label, reapply as directed, and don't spray skin under your clothes.",
+      "on_screen": "Use it right",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_rules",
+        "hero": "rulebook",
+        "heading": "SPRAY RULES",
+        "checks": [
+          "READ THE LABEL",
+          "REAPPLY AS DIRECTED",
+          "NOT UNDER CLOTHES"
+        ],
+        "source": "SOURCE: CDC",
+        "sticker": "KIDS: CHECK LABEL"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "Sunscreen first, spray second. Save this for your next tropical trip!",
+      "on_screen": "Remember",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_cta",
+        "cast": [
+          "bottle",
+          "rulebook",
+          "globe"
+        ],
+        "sticker": "SUNSCREEN FIRST",
+        "note": "THEN REPELLENT",
+        "save": "SAVE FOR YOUR NEXT TRIP"
+      }
+    }
+  ]
+}
