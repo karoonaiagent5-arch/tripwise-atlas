@@ -1,0 +1,38 @@
+{
+  "batch_id": "B-20261217",
+  "date": "2026-12-17",
+  "sent_at": "2026-12-17T06:24:19+07:00",
+  "sent_from": "karoonaiagent@gmail.com",
+  "sent_to": "karoonaiagent5@gmail.com",
+  "gmail_message_id": "1a2812ba536d2a2e",
+  "gmail_thread_id": "1a2812ba536d2a2e",
+  "deadline": "2026-12-17T15:00:00+07:00",
+  "videos": [
+    {
+      "video_id": "TWA-20261217-1",
+      "version": 2,
+      "slot": 1,
+      "music": "futurebass",
+      "theme": "pop"
+    },
+    {
+      "video_id": "TWA-20261217-2",
+      "version": 2,
+      "slot": 2,
+      "music": "sneaky_clar",
+      "theme": "paper"
+    },
+    {
+      "video_id": "TWA-20261217-3",
+      "version": 2,
+      "slot": 3,
+      "music": "sneaky_lofi",
+      "theme": "vintage"
+    }
+  ],
+  "incidents": [
+    "v1 rendered with espeak-ng fallback (QC REVISE, real_narration false): torch 2.16.0+cpu on the PyTorch CPU index lacks torch.jit.script, breaking spaCy entry points used by Kokoro/misaki. Pinned torch==2.15.0 in render.yml; re-rendered as v2 (Kokoro, QC PASS)."
+  ],
+  "reminder_sent": false,
+  "closed": false
+}
