@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-15T12:08:29+00:00",
+  "at": "2026-12-16T12:12:58+00:00",
   "items": {
     "P-TWA-20261211-T1-YT-v6": {
       "url": "https://www.youtube.com/shorts/_IF1qgF5NO0",
@@ -435,6 +435,108 @@
           "status": "complete",
           "publish_status": "published",
           "publish_time": "2026-12-15T12:00:17+0000"
+        },
+        "copyright_check_status": {
+          "status": "complete",
+          "matches_found": false
+        }
+      },
+      "error": null
+    },
+    "P-TWA-20261216-1-YT-v1": {
+      "url": "https://www.youtube.com/shorts/csH6vWv9hZU",
+      "privacyStatus": "public",
+      "publishAt": null,
+      "uploadStatus": "processed",
+      "rejectionReason": null,
+      "failureReason": null,
+      "title": "Sunscreen once in the morning: enough for a beach day? #Shorts"
+    },
+    "P-TWA-20261216-1-FB-v1": {
+      "permalink_url": "/reel/2951533998553671/",
+      "published": true,
+      "scheduled_publish_time": null,
+      "status": {
+        "video_status": "ready",
+        "uploading_phase": {
+          "status": "complete",
+          "bytes_transferred": 14498061
+        },
+        "processing_phase": {
+          "status": "complete"
+        },
+        "publishing_phase": {
+          "status": "complete",
+          "publish_status": "published",
+          "publish_time": "2026-12-16T11:00:00+0000"
+        },
+        "copyright_check_status": {
+          "status": "complete",
+          "matches_found": false
+        }
+      },
+      "error": null
+    },
+    "P-TWA-20261216-2-YT-v1": {
+      "url": "https://www.youtube.com/shorts/-csrz3vx92A",
+      "privacyStatus": "public",
+      "publishAt": null,
+      "uploadStatus": "processed",
+      "rejectionReason": null,
+      "failureReason": null,
+      "title": "Landed abroad and your phone still works. Is it free? #Shorts"
+    },
+    "P-TWA-20261216-2-FB-v1": {
+      "permalink_url": "/reel/1101142239649658/",
+      "published": true,
+      "scheduled_publish_time": null,
+      "status": {
+        "video_status": "ready",
+        "uploading_phase": {
+          "status": "complete",
+          "bytes_transferred": 7895766
+        },
+        "processing_phase": {
+          "status": "complete"
+        },
+        "publishing_phase": {
+          "status": "complete",
+          "publish_status": "published",
+          "publish_time": "2026-12-16T11:40:01+0000"
+        },
+        "copyright_check_status": {
+          "status": "complete",
+          "matches_found": false
+        }
+      },
+      "error": null
+    },
+    "P-TWA-20261216-3-YT-v1": {
+      "url": "https://www.youtube.com/shorts/pxarhzgwWBY",
+      "privacyStatus": "public",
+      "publishAt": null,
+      "uploadStatus": "processed",
+      "rejectionReason": null,
+      "failureReason": null,
+      "title": "Dream rental, half the price, pay by gift card? #Shorts"
+    },
+    "P-TWA-20261216-3-FB-v1": {
+      "permalink_url": "/reel/29759035680447944/",
+      "published": true,
+      "scheduled_publish_time": null,
+      "status": {
+        "video_status": "ready",
+        "uploading_phase": {
+          "status": "complete",
+          "bytes_transferred": 4430705
+        },
+        "processing_phase": {
+          "status": "complete"
+        },
+        "publishing_phase": {
+          "status": "complete",
+          "publish_status": "published",
+          "publish_time": "2026-12-16T12:00:00+0000"
         },
         "copyright_check_status": {
           "status": "complete",
