@@ -1,0 +1,22 @@
+name: tts-check
+# Diagnostic only: installs the render Python stack and runs one Kokoro synthesis. No outputs, no secrets.
+on:
+  push:
+    paths: [".github/workflows/tts-check.yml", "tools/diag/**"]
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng
+      - run: |
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q -r pipeline/requirements.txt
+          pip freeze
+      - uses: actions/cache@v4
+        with: { path: ~/.cache/huggingface, key: kokoro-82m-v1 }
+      - run: python tools/diag/tts_check.py
