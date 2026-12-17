@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-16T12:12:58+00:00",
+  "at": "2026-12-17T12:13:04+00:00",
   "items": {
     "P-TWA-20261211-T1-YT-v6": {
       "url": "https://www.youtube.com/shorts/_IF1qgF5NO0",
@@ -537,6 +537,108 @@
           "status": "complete",
           "publish_status": "published",
           "publish_time": "2026-12-16T12:00:00+0000"
+        },
+        "copyright_check_status": {
+          "status": "complete",
+          "matches_found": false
+        }
+      },
+      "error": null
+    },
+    "P-TWA-20261217-1-YT-v2": {
+      "url": "https://www.youtube.com/shorts/TEIsEOyNxGU",
+      "privacyStatus": "public",
+      "publishAt": null,
+      "uploadStatus": "processed",
+      "rejectionReason": null,
+      "failureReason": null,
+      "title": "Sunscreen and bug spray: which goes on first? #Shorts"
+    },
+    "P-TWA-20261217-1-FB-v2": {
+      "permalink_url": "/reel/1219913593876810/",
+      "published": true,
+      "scheduled_publish_time": null,
+      "status": {
+        "video_status": "ready",
+        "uploading_phase": {
+          "status": "complete",
+          "bytes_transferred": 7195318
+        },
+        "processing_phase": {
+          "status": "complete"
+        },
+        "publishing_phase": {
+          "status": "complete",
+          "publish_status": "published",
+          "publish_time": "2026-12-17T11:00:01+0000"
+        },
+        "copyright_check_status": {
+          "status": "complete",
+          "matches_found": false
+        }
+      },
+      "error": null
+    },
+    "P-TWA-20261217-2-YT-v2": {
+      "url": "https://www.youtube.com/shorts/81zRXhYPx9c",
+      "privacyStatus": "public",
+      "publishAt": null,
+      "uploadStatus": "processed",
+      "rejectionReason": null,
+      "failureReason": null,
+      "title": "Flight cancelled and they offer a voucher. Do you have to take it? #Shorts"
+    },
+    "P-TWA-20261217-2-FB-v2": {
+      "permalink_url": "/reel/1705213051080487/",
+      "published": true,
+      "scheduled_publish_time": null,
+      "status": {
+        "video_status": "ready",
+        "uploading_phase": {
+          "status": "complete",
+          "bytes_transferred": 4129138
+        },
+        "processing_phase": {
+          "status": "complete"
+        },
+        "publishing_phase": {
+          "status": "complete",
+          "publish_status": "published",
+          "publish_time": "2026-12-17T11:40:01+0000"
+        },
+        "copyright_check_status": {
+          "status": "complete",
+          "matches_found": false
+        }
+      },
+      "error": null
+    },
+    "P-TWA-20261217-3-YT-v2": {
+      "url": "https://www.youtube.com/shorts/UbFZ8wObN1A",
+      "privacyStatus": "public",
+      "publishAt": null,
+      "uploadStatus": "processed",
+      "rejectionReason": null,
+      "failureReason": null,
+      "title": "Pills in a little zip bag for your trip: good idea? #Shorts"
+    },
+    "P-TWA-20261217-3-FB-v2": {
+      "permalink_url": "/reel/1465971218953113/",
+      "published": true,
+      "scheduled_publish_time": null,
+      "status": {
+        "video_status": "ready",
+        "uploading_phase": {
+          "status": "complete",
+          "bytes_transferred": 13946547
+        },
+        "processing_phase": {
+          "status": "complete"
+        },
+        "publishing_phase": {
+          "status": "complete",
+          "publish_status": "published",
+          "publish_time": "2026-12-17T12:00:42+0000"
         },
         "copyright_check_status": {
           "status": "complete",
