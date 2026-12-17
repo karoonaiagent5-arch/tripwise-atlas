@@ -34,5 +34,31 @@
     "v1 rendered with espeak-ng fallback (QC REVISE, real_narration false): torch 2.16.0+cpu on the PyTorch CPU index lacks torch.jit.script, breaking spaCy entry points used by Kokoro/misaki. Pinned torch==2.15.0 in render.yml; re-rendered as v2 (Kokoro, QC PASS)."
   ],
   "reminder_sent": false,
-  "closed": false
+  "closed": true,
+  "outcome": "APPROVED_ALL_SCHEDULED",
+  "approval_message_id": "1a281bfb2f18fe4a",
+  "approved_at": "2026-12-17T09:05:41+07:00",
+  "scheduled": [
+    {
+      "video_id": "TWA-20261217-1",
+      "version": 2,
+      "slot_time": "2026-12-17T18:00:00+07:00",
+      "youtube_id": "TEIsEOyNxGU",
+      "facebook_reel_id": "1219913593876810"
+    },
+    {
+      "video_id": "TWA-20261217-2",
+      "version": 2,
+      "slot_time": "2026-12-17T18:40:00+07:00",
+      "youtube_id": "81zRXhYPx9c",
+      "facebook_reel_id": "1705213051080487"
+    },
+    {
+      "video_id": "TWA-20261217-3",
+      "version": 2,
+      "slot_time": "2026-12-17T19:00:00+07:00",
+      "youtube_id": "UbFZ8wObN1A",
+      "facebook_reel_id": "1465971218953113"
+    }
+  ]
 }
