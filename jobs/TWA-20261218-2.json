@@ -1,0 +1,161 @@
+{
+  "video_id": "TWA-20261218-2",
+  "version": 1,
+  "status": "SCRIPT_READY",
+  "pillar": "Travel Insurance",
+  "traveler_category": [
+    "solo",
+    "couples",
+    "families",
+    "friends"
+  ],
+  "geographic_scope": "US travelers (State Department guidance)",
+  "voice": "af_heart",
+  "research": {
+    "verified_on": "2026-12-18",
+    "revalidate_on": "2027-06-18",
+    "facts": [
+      {
+        "claim": "US Medicare and Medicaid do not pay for medical care outside the United States.",
+        "source": "https://travel.state.gov/en/international-travel/planning/guidance/insurance.html",
+        "source_type": "government (US State Department)"
+      },
+      {
+        "claim": "The US government does not pay medical costs for US citizens traveling abroad.",
+        "source": "https://travel.state.gov/en/international-travel/planning/guidance/insurance.html",
+        "source_type": "government (US State Department)"
+      },
+      {
+        "claim": "Check with your health insurer; review the policy carefully.",
+        "source": "https://travel.state.gov/en/international-travel/planning/guidance/insurance.html",
+        "source_type": "government (US State Department)"
+      },
+      {
+        "claim": "Make sure the policy covers emergency medical care and medical transportation back to the United States; find out if the insurer has a 24-hour help line.",
+        "source": "https://travel.state.gov/en/international-travel/planning/guidance/insurance.html",
+        "source_type": "government (US State Department)"
+      },
+      {
+        "claim": "Medical evacuation insurance is strongly recommended for higher-risk areas or places with limited medical care.",
+        "source": "https://travel.state.gov/en/international-travel/planning/guidance/insurance.html",
+        "source_type": "government (US State Department)"
+      }
+    ],
+    "exceptions": [
+      "General information, not insurance advice."
+    ],
+    "risk_notes": "No costs stated. Medicare/Medicaid claim exactly as on the State Department page."
+  },
+  "publishing": {
+    "youtube_title": "Get sick abroad: does your health insurance pay? #Shorts",
+    "youtube_description": "The US State Department says Medicare and Medicaid don't pay for care outside the US, and the US government doesn't pay travelers' medical bills. Check your own policy before you go, and make sure it covers emergency care and medical transport home, ideally with a 24-hour help line.\n\nSource: U.S. Department of State (travel.state.gov)\n\nBetter Tips. Better Trips.\n\n#travel #traveltips #travelinsurance #travelhealth",
+    "facebook_caption": "Sick or hurt on a trip abroad 🏥 Who pays the bill? Probably not who you think. Check this before you fly.\n\n#travel #traveltips #travelinsurance #travelhealth",
+    "disclosures": [
+      "Narration is AI-generated (synthetic voice). Visuals are original animation."
+    ]
+  },
+  "style": "flat",
+  "disclosure": "Narration is AI-generated (synthetic voice). Visuals are original animation.",
+  "voice_speed": 1.08,
+  "bed_volume": 0.3,
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "You get sick on a trip abroad. Your health insurance pays, right? Not so fast.",
+      "on_screen": "Who pays?",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_hook",
+        "hero": "suitcase",
+        "context": [
+          "SICK ABROAD",
+          "WHO PAYS?"
+        ],
+        "options": [
+          [
+            "MY INSURANCE",
+            "suitcase"
+          ],
+          [
+            "CHECK FIRST",
+            "rulebook"
+          ]
+        ],
+        "sticker": "DON'T ASSUME"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "The US State Department says Medicare and Medicaid don't pay for care outside the US, and the government won't pay your bills either.",
+      "on_screen": "Not covered",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_versus",
+        "left": [
+          "ASSUME COVERED",
+          "suitcase"
+        ],
+        "right": [
+          "CHECK POLICY",
+          "rulebook"
+        ],
+        "loser": "left",
+        "stamp": "NOT ABROAD",
+        "note": "GOVERNMENT WON'T PAY",
+        "source": "SOURCE: US STATE DEPT"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "So before you go, check your own policy. Make sure it covers emergency care and medical transport home.",
+      "on_screen": "Check the policy",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_list",
+        "hero": "rulebook",
+        "expr": "happy",
+        "items": [
+          "EMERGENCY CARE",
+          "MEDICAL TRANSPORT HOME"
+        ],
+        "sticker": "READ IT CAREFULLY",
+        "source": "SOURCE: US STATE DEPT"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "Look for a twenty-four hour help line. And if you're going somewhere remote, evacuation cover is strongly recommended.",
+      "on_screen": "Extra checks",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_rules",
+        "hero": "globe",
+        "heading": "POLICY CHECK",
+        "checks": [
+          "24-HOUR HELP LINE",
+          "EVACUATION COVER",
+          "PRE-EXISTING CONDITIONS"
+        ],
+        "source": "SOURCE: US STATE DEPT",
+        "sticker": "REMOTE TRIP?"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "Five minutes with your policy now can save a huge bill later. Save this for your next trip!",
+      "on_screen": "Before you fly",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_cta",
+        "cast": [
+          "suitcase",
+          "rulebook",
+          "globe"
+        ],
+        "sticker": "CHECK YOUR POLICY",
+        "note": "EMERGENCY CARE + TRANSPORT HOME",
+        "save": "SAVE FOR YOUR NEXT TRIP"
+      }
+    }
+  ]
+}

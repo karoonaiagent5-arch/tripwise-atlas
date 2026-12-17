@@ -1,0 +1,156 @@
+{
+  "video_id": "TWA-20261218-1",
+  "version": 1,
+  "status": "SCRIPT_READY",
+  "pillar": "Road Trips & Scams",
+  "traveler_category": [
+    "solo",
+    "couples",
+    "families",
+    "friends"
+  ],
+  "geographic_scope": "US drivers going abroad (FTC guidance); rules differ by country",
+  "voice": "af_heart",
+  "research": {
+    "verified_on": "2026-12-18",
+    "revalidate_on": "2027-06-18",
+    "facts": [
+      {
+        "claim": "An International Driving Permit (IDP) translates the information in your driver's license into ten languages; you carry it along with your US driver's license.",
+        "source": "https://consumer.ftc.gov/consumer-alerts/2024/06/planning-drive-another-country-heres-how-avoid-international-drivers-permit-scams",
+        "source_type": "government (US Federal Trade Commission)"
+      },
+      {
+        "claim": "An IDP must be issued in the US, so apply before you travel.",
+        "source": "https://consumer.ftc.gov/consumer-alerts/2024/06/planning-drive-another-country-heres-how-avoid-international-drivers-permit-scams",
+        "source_type": "government (US Federal Trade Commission)"
+      },
+      {
+        "claim": "Only two organizations are authorized by the US State Department to issue IDPs: AAA and AATA.",
+        "source": "https://consumer.ftc.gov/consumer-alerts/2024/06/planning-drive-another-country-heres-how-avoid-international-drivers-permit-scams",
+        "source_type": "government (US Federal Trade Commission)"
+      },
+      {
+        "claim": "Scammers create websites to sell fake IDPs; a fake IDP is worthless and could cause legal problems and delays.",
+        "source": "https://consumer.ftc.gov/consumer-alerts/2024/06/planning-drive-another-country-heres-how-avoid-international-drivers-permit-scams",
+        "source_type": "government (US Federal Trade Commission)"
+      }
+    ],
+    "exceptions": [
+      "Applies to US license holders; other countries have their own issuers."
+    ],
+    "risk_notes": "Issuer list as on the FTC page (updated July 16, 2025). No prices stated."
+  },
+  "publishing": {
+    "youtube_title": "Renting a car abroad: is that online 'international license' real? #Shorts",
+    "youtube_description": "The FTC warns that scammers sell fake International Driving Permits online. In the US only two organizations are authorized by the State Department to issue IDPs: AAA and AATA. An IDP only works together with your own driver's license, and it must be issued in the US, so apply before you go.\n\nSource: U.S. Federal Trade Commission (consumer.ftc.gov)\n\nBetter Tips. Better Trips.\n\n#travel #traveltips #roadtrip #travelscams",
+    "facebook_caption": "Driving abroad? 🚗 That 'international license' website might be fake. Here's who can really issue one, per the FTC.\n\n#travel #traveltips #roadtrip #travelscams",
+    "disclosures": [
+      "Narration is AI-generated (synthetic voice). Visuals are original animation."
+    ]
+  },
+  "style": "flat",
+  "disclosure": "Narration is AI-generated (synthetic voice). Visuals are original animation.",
+  "voice_speed": 1.08,
+  "bed_volume": 0.3,
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "Renting a car abroad? You find a site selling an international driver's license online. Real, or fake?",
+      "on_screen": "Driving abroad?",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_hook",
+        "hero": "ticket",
+        "context": [
+          "IDP SOLD ONLINE",
+          "REAL OR FAKE?"
+        ],
+        "options": [
+          [
+            "BUY ONLINE",
+            "suitcase"
+          ],
+          [
+            "CHECK ISSUER",
+            "rulebook"
+          ]
+        ],
+        "sticker": "COULD BE A SCAM"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "The FTC warns that scammers build websites to sell fake permits. A fake one is worthless and can cause legal trouble.",
+      "on_screen": "Fake permits",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_versus",
+        "left": [
+          "RANDOM WEBSITE",
+          "suitcase"
+        ],
+        "right": [
+          "AUTHORIZED ISSUER",
+          "rulebook"
+        ],
+        "loser": "left",
+        "stamp": "WORTHLESS",
+        "note": "CAN CAUSE LEGAL TROUBLE",
+        "source": "SOURCE: FTC"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "For US drivers, only two groups are authorized by the State Department to issue them: AAA and AATA.",
+      "on_screen": "Only two",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_list",
+        "hero": "rulebook",
+        "expr": "happy",
+        "items": [
+          "AAA",
+          "AATA"
+        ],
+        "sticker": "ONLY THESE TWO",
+        "source": "SOURCE: FTC"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "The permit works only with your own license, and it must be issued at home, so apply before you go.",
+      "on_screen": "How it works",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_rules",
+        "hero": "passport",
+        "heading": "BEFORE YOU DRIVE",
+        "checks": [
+          "CARRY YOUR LICENSE",
+          "APPLY BEFORE YOU GO",
+          "CHECK COUNTRY RULES"
+        ],
+        "source": "SOURCE: FTC",
+        "sticker": "NOT A LICENSE ALONE"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "Check the issuer before you pay. Save this for your next road trip!",
+      "on_screen": "Check first",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_cta",
+        "cast": [
+          "ticket",
+          "rulebook",
+          "passport"
+        ],
+        "sticker": "AAA OR AATA ONLY",
+        "note": "PLUS YOUR OWN LICENSE",
+        "save": "SAVE FOR YOUR NEXT ROAD TRIP"
+      }
+    }
+  ]
+}

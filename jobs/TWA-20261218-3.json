@@ -1,0 +1,161 @@
+{
+  "video_id": "TWA-20261218-3",
+  "version": 1,
+  "status": "SCRIPT_READY",
+  "pillar": "Train Travel",
+  "traveler_category": [
+    "solo",
+    "couples",
+    "families",
+    "friends"
+  ],
+  "geographic_scope": "EU rail journeys (EU passenger rights)",
+  "voice": "af_heart",
+  "research": {
+    "verified_on": "2026-12-18",
+    "revalidate_on": "2027-06-18",
+    "facts": [
+      {
+        "claim": "If your train arrives 1 to 2 hours late you can get 25% of the ticket price; 2 hours or more, 50%.",
+        "source": "https://europa.eu/youreurope/citizens/travel/passenger-rights/rail/index_en.htm",
+        "source_type": "government (European Union, Your Europe)"
+      },
+      {
+        "claim": "For a cancellation or delay you can choose a refund within 30 days, or continue or re-route your journey under comparable conditions at no extra cost.",
+        "source": "https://europa.eu/youreurope/citizens/travel/passenger-rights/rail/index_en.htm",
+        "source_type": "government (European Union, Your Europe)"
+      },
+      {
+        "claim": "While waiting you are entitled to meals and refreshments proportionate to the waiting time, and a hotel where physically possible.",
+        "source": "https://europa.eu/youreurope/citizens/travel/passenger-rights/rail/index_en.htm",
+        "source_type": "government (European Union, Your Europe)"
+      },
+      {
+        "claim": "Extreme weather or natural disasters can exempt compensation, but strikes by rail company staff are not extraordinary circumstances.",
+        "source": "https://europa.eu/youreurope/citizens/travel/passenger-rights/rail/index_en.htm",
+        "source_type": "government (European Union, Your Europe)"
+      },
+      {
+        "claim": "No compensation if you were told about the delay before buying the ticket.",
+        "source": "https://europa.eu/youreurope/citizens/travel/passenger-rights/rail/index_en.htm",
+        "source_type": "government (European Union, Your Europe)"
+      }
+    ],
+    "exceptions": [
+      "EU rules; national exceptions may apply."
+    ],
+    "risk_notes": "Percentages exactly as on the Your Europe page."
+  },
+  "publishing": {
+    "youtube_title": "Train in Europe 2 hours late: can you get money back? #Shorts",
+    "youtube_description": "Under EU rail passenger rights, a 1-2 hour arrival delay can get you 25% of the ticket price back, and 2+ hours gets 50%. You can also choose a refund or re-routing, plus meals while you wait. Staff strikes don't cancel your rights, but extreme weather can.\n\nSource: European Union, Your Europe (europa.eu)\n\nBetter Tips. Better Trips.\n\n#travel #traveltips #europe #traintravel",
+    "facebook_caption": "Train in Europe running late 🚆 You might be owed money back. Here's how much, under EU rules.\n\n#travel #traveltips #europe #traintravel",
+    "disclosures": [
+      "Narration is AI-generated (synthetic voice). Visuals are original animation."
+    ]
+  },
+  "style": "flat",
+  "disclosure": "Narration is AI-generated (synthetic voice). Visuals are original animation.",
+  "voice_speed": 1.08,
+  "bed_volume": 0.3,
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "Your train in Europe arrives two hours late. Is that just bad luck, or do you get money back?",
+      "on_screen": "Train late?",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_hook",
+        "hero": "ticket",
+        "context": [
+          "TRAIN 2 HOURS LATE",
+          "MONEY BACK?"
+        ],
+        "options": [
+          [
+            "JUST BAD LUCK",
+            "suitcase"
+          ],
+          [
+            "CLAIM IT",
+            "rulebook"
+          ]
+        ],
+        "sticker": "KNOW YOUR RIGHTS"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "Under EU rules, arrive one to two hours late and you can get twenty-five percent back. Two hours or more, fifty percent.",
+      "on_screen": "How much",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_list",
+        "hero": "ticket",
+        "expr": "happy",
+        "items": [
+          "1-2 HRS: 25%",
+          "2+ HRS: 50%"
+        ],
+        "sticker": "OF THE TICKET PRICE",
+        "source": "SOURCE: EU YOUR EUROPE"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "You can also choose a refund or a new route at no extra cost, plus meals while you wait.",
+      "on_screen": "More rights",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_rules",
+        "hero": "rulebook",
+        "heading": "YOUR OPTIONS",
+        "checks": [
+          "REFUND IN 30 DAYS",
+          "RE-ROUTE FREE",
+          "MEALS WHILE WAITING"
+        ],
+        "source": "SOURCE: EU YOUR EUROPE",
+        "sticker": "EU TRAINS"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "Extreme weather can cancel compensation, but a strike by rail staff does not.",
+      "on_screen": "The exceptions",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_versus",
+        "left": [
+          "EXTREME WEATHER",
+          "globe"
+        ],
+        "right": [
+          "STAFF STRIKE",
+          "rulebook"
+        ],
+        "loser": "left",
+        "stamp": "NO COMPENSATION",
+        "note": "STRIKE STILL COUNTS",
+        "source": "SOURCE: EU YOUR EUROPE"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "Keep your ticket and claim it. Save this for your next train trip!",
+      "on_screen": "Claim it",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_cta",
+        "cast": [
+          "ticket",
+          "rulebook",
+          "suitcase"
+        ],
+        "sticker": "2+ HRS = 50% BACK",
+        "note": "KEEP YOUR TICKET",
+        "save": "SAVE FOR YOUR NEXT TRAIN TRIP"
+      }
+    }
+  ]
+}
