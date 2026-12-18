@@ -1,0 +1,162 @@
+{
+  "video_id": "TWA-20261219-1",
+  "version": 1,
+  "status": "SCRIPT_READY",
+  "pillar": "Health & Comfort",
+  "traveler_category": [
+    "solo",
+    "couples",
+    "families",
+    "friends"
+  ],
+  "geographic_scope": "Global; guidance from the CDC Yellow Book",
+  "voice": "af_heart",
+  "research": {
+    "verified_on": "2026-12-19",
+    "revalidate_on": "2027-06-19",
+    "facts": [
+      {
+        "claim": "Any unacclimatized traveler going to a sleeping altitude of 2,450 m (8,000 ft) or higher is at risk of altitude illness.",
+        "source": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/high-altitude-travel-and-altitude-illness.html",
+        "source_type": "government (US CDC Yellow Book)"
+      },
+      {
+        "claim": "Headache is the cardinal symptom of acute mountain sickness, usually with nausea, fatigue, dizziness or loss of appetite.",
+        "source": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/high-altitude-travel-and-altitude-illness.html",
+        "source_type": "government (US CDC Yellow Book)"
+      },
+      {
+        "claim": "Once above 3,000 m (9,800 ft), ascend no more than 500 m (1,650 ft) per night in sleeping altitude.",
+        "source": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/high-altitude-travel-and-altitude-illness.html",
+        "source_type": "government (US CDC Yellow Book)"
+      },
+      {
+        "claim": "Never ascend to sleep at a higher altitude when experiencing symptoms; descend if symptoms get worse despite rest.",
+        "source": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/high-altitude-travel-and-altitude-illness.html",
+        "source_type": "government (US CDC Yellow Book)"
+      },
+      {
+        "claim": "Avoid alcohol for the first 48 hours at high altitude.",
+        "source": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/high-altitude-travel-and-altitude-illness.html",
+        "source_type": "government (US CDC Yellow Book)"
+      }
+    ],
+    "exceptions": [
+      "General guidance, not medical advice."
+    ],
+    "risk_notes": "Altitudes and figures exactly as in the CDC Yellow Book."
+  },
+  "publishing": {
+    "youtube_title": "Headache on day one in the mountains: push on or wait? #Shorts",
+    "youtube_description": "The CDC Yellow Book says altitude illness is a risk from about 2,450 m (8,000 ft) sleeping altitude. Headache is the main symptom. Never go higher to sleep with symptoms, descend if they get worse, go up no more than 500 m per night above 3,000 m, and skip alcohol for the first 48 hours.\n\nSource: CDC Yellow Book (cdc.gov)\n\nBetter Tips. Better Trips.\n\n#travel #traveltips #hiking #travelhealth",
+    "facebook_caption": "Mountain trip ⛰️ Headache on day one? Don't push higher yet. The CDC's golden rule for altitude.\n\n#travel #traveltips #hiking #travelhealth",
+    "disclosures": [
+      "Narration is AI-generated (synthetic voice). Visuals are original animation."
+    ]
+  },
+  "style": "flat",
+  "disclosure": "Narration is AI-generated (synthetic voice). Visuals are original animation.",
+  "voice_speed": 1.08,
+  "bed_volume": 0.3,
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "High mountain trip. Day one, you wake up with a headache. Push higher, or wait?",
+      "on_screen": "Headache?",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_hook",
+        "hero": "backpack",
+        "context": [
+          "MOUNTAIN TRIP",
+          "HEADACHE DAY ONE"
+        ],
+        "options": [
+          [
+            "PUSH HIGHER",
+            "suitcase"
+          ],
+          [
+            "WAIT",
+            "rulebook"
+          ]
+        ],
+        "sticker": "ONE IS RISKY"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "The CDC says altitude illness can start once you sleep at around eight thousand feet. Headache is the main sign.",
+      "on_screen": "The signs",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_list",
+        "hero": "backpack",
+        "expr": "shock",
+        "items": [
+          "HEADACHE",
+          "NAUSEA",
+          "DIZZINESS"
+        ],
+        "sticker": "FROM 2,450 M",
+        "source": "SOURCE: CDC"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "The golden rule: never go higher to sleep with symptoms. If they get worse, go down.",
+      "on_screen": "Golden rule",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_versus",
+        "left": [
+          "GO HIGHER",
+          "suitcase"
+        ],
+        "right": [
+          "WAIT OR DESCEND",
+          "rulebook"
+        ],
+        "loser": "left",
+        "stamp": "NOT WITH SYMPTOMS",
+        "note": "WORSE? GO DOWN",
+        "source": "SOURCE: CDC"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "Above three thousand meters, sleep no more than five hundred meters higher each night, and skip alcohol for the first two days.",
+      "on_screen": "Go slow",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_rules",
+        "hero": "globe",
+        "heading": "CLIMB PLAN",
+        "checks": [
+          "MAX 500 M PER NIGHT",
+          "NO ALCOHOL 48 HRS",
+          "LISTEN TO YOUR BODY"
+        ],
+        "source": "SOURCE: CDC",
+        "sticker": "ABOVE 3,000 M"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "Slow is safe up high. Save this for your next mountain trip!",
+      "on_screen": "Go slow",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_cta",
+        "cast": [
+          "backpack",
+          "globe",
+          "rulebook"
+        ],
+        "sticker": "SYMPTOMS? DON'T CLIMB",
+        "note": "500 M PER NIGHT",
+        "save": "SAVE FOR YOUR NEXT TRIP"
+      }
+    }
+  ]
+}

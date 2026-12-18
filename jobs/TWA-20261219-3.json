@@ -1,0 +1,152 @@
+{
+  "video_id": "TWA-20261219-3",
+  "version": 1,
+  "status": "SCRIPT_READY",
+  "pillar": "Airport Security",
+  "traveler_category": [
+    "solo",
+    "couples",
+    "families",
+    "friends"
+  ],
+  "geographic_scope": "US airports (TSA rules)",
+  "voice": "af_heart",
+  "research": {
+    "verified_on": "2026-12-19",
+    "revalidate_on": "2027-06-19",
+    "facts": [
+      {
+        "claim": "Liquids in carry-on bags are limited to 3.4 oz (100 ml); liquid medications are allowed in checked bags.",
+        "source": "https://tsa.gov/travel/security-screening/whatcanibring/items/liquid-medications",
+        "source_type": "government (US Transportation Security Administration)"
+      },
+      {
+        "claim": "Medically necessary liquids, gels and aerosols are allowed in carry-on bags in larger amounts, in reasonable quantities for the trip.",
+        "source": "https://tsa.gov/travel/security-screening/whatcanibring/items/liquid-medications",
+        "source_type": "government (US Transportation Security Administration)"
+      },
+      {
+        "claim": "You must declare medically necessary liquids to security officers at the checkpoint for inspection.",
+        "source": "https://tsa.gov/travel/security-screening/whatcanibring/items/liquid-medications",
+        "source_type": "government (US Transportation Security Administration)"
+      }
+    ],
+    "exceptions": [
+      "TSA rules for US checkpoints; other countries set their own rules."
+    ],
+    "risk_notes": "No quantity limit stated beyond 'reasonable for the trip'."
+  },
+  "publishing": {
+    "youtube_title": "Liquid medicine over 100 ml in your carry-on: allowed? #Shorts",
+    "youtube_description": "Under TSA rules, medically necessary liquids, gels and aerosols can go in your carry-on in amounts over 3.4 oz (100 ml), as long as the amount is reasonable for your trip. Tell the officer at the checkpoint so it can be inspected.\n\nSource: U.S. Transportation Security Administration (tsa.gov)\n\nBetter Tips. Better Trips.\n\n#travel #traveltips #airport #tsa",
+    "facebook_caption": "Liquid medicine bigger than 100 ml 💊 Does it have to go in your checked bag? Not under TSA rules. Here's what to do.\n\n#travel #traveltips #airport #tsa",
+    "disclosures": [
+      "Narration is AI-generated (synthetic voice). Visuals are original animation."
+    ]
+  },
+  "style": "flat",
+  "disclosure": "Narration is AI-generated (synthetic voice). Visuals are original animation.",
+  "voice_speed": 1.08,
+  "bed_volume": 0.3,
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "Your liquid medicine is bigger than one hundred milliliters. Does it have to go in your checked bag?",
+      "on_screen": "Too big?",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_hook",
+        "hero": "bottle",
+        "context": [
+          "LIQUID MEDICINE",
+          "OVER 100 ML"
+        ],
+        "options": [
+          [
+            "CHECK IT IN",
+            "suitcase"
+          ],
+          [
+            "CARRY IT ON",
+            "backpack"
+          ]
+        ],
+        "sticker": "THE 3-1-1 EXCEPTION"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "Normally carry-on liquids stop at one hundred milliliters. But under TSA rules, medically necessary liquids can be bigger.",
+      "on_screen": "The exception",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_versus",
+        "left": [
+          "NORMAL LIQUIDS",
+          "suitcase"
+        ],
+        "right": [
+          "MEDICAL LIQUIDS",
+          "bottle"
+        ],
+        "loser": "left",
+        "stamp": "100 ML MAX",
+        "note": "MEDICAL CAN BE BIGGER",
+        "source": "SOURCE: TSA"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "That covers liquids, gels, and aerosols, in amounts that are reasonable for your trip.",
+      "on_screen": "What counts",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_list",
+        "hero": "bottle",
+        "expr": "happy",
+        "items": [
+          "LIQUIDS",
+          "GELS",
+          "AEROSOLS"
+        ],
+        "sticker": "REASONABLE AMOUNT",
+        "source": "SOURCE: TSA"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "The key step: tell the officer at the checkpoint, so they can inspect it.",
+      "on_screen": "Tell the officer",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_rules",
+        "hero": "rulebook",
+        "heading": "AT SECURITY",
+        "checks": [
+          "TELL THE OFFICER",
+          "EXPECT INSPECTION",
+          "KEEP IT REASONABLE"
+        ],
+        "source": "SOURCE: TSA",
+        "sticker": "US AIRPORTS"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "Medicine stays with you. Save this for your next flight!",
+      "on_screen": "Keep it close",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_cta",
+        "cast": [
+          "bottle",
+          "backpack",
+          "rulebook"
+        ],
+        "sticker": "DECLARE IT",
+        "note": "MEDICAL LIQUIDS OVER 100 ML OK",
+        "save": "SAVE FOR YOUR NEXT FLIGHT"
+      }
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "video_id": "TWA-20261219-2",
+  "version": 1,
+  "status": "SCRIPT_READY",
+  "pillar": "Safety & Scams",
+  "traveler_category": [
+    "solo",
+    "couples",
+    "families",
+    "friends"
+  ],
+  "geographic_scope": "Global; guidance from the US FTC",
+  "voice": "af_heart",
+  "research": {
+    "verified_on": "2026-12-19",
+    "revalidate_on": "2027-06-19",
+    "facts": [
+      {
+        "claim": "Scammers send travel offers that look like they come from an airline or hotel you know.",
+        "source": "https://consumer.ftc.gov/consumer-alerts/2025/06/how-avoid-travel-website-scams",
+        "source_type": "government (US Federal Trade Commission)"
+      },
+      {
+        "claim": "Don't click links in unexpected emails or texts; type the real company's address yourself to check the deal.",
+        "source": "https://consumer.ftc.gov/consumer-alerts/2025/06/how-avoid-travel-website-scams",
+        "source_type": "government (US Federal Trade Commission)"
+      },
+      {
+        "claim": "Be wary of 'free' vacation offers that require you to pay fees or taxes first.",
+        "source": "https://consumer.ftc.gov/consumer-alerts/2025/06/how-avoid-travel-website-scams",
+        "source_type": "government (US Federal Trade Commission)"
+      },
+      {
+        "claim": "A travel site that demands wire transfer, gift card or cryptocurrency is a sign of a scam.",
+        "source": "https://consumer.ftc.gov/consumer-alerts/2025/06/how-avoid-travel-website-scams",
+        "source_type": "government (US Federal Trade Commission)"
+      }
+    ],
+    "exceptions": [
+      "General consumer guidance."
+    ],
+    "risk_notes": "No claim about specific companies."
+  },
+  "publishing": {
+    "youtube_title": "Airline email: 'You won a free trip!' Click or not? #Shorts",
+    "youtube_description": "The FTC warns that scammers send travel deals that look like they're from airlines or hotels you know. Don't click the link: type the company's real address yourself. A 'free' trip that needs fees first, or a site that wants wire, gift card or crypto, is a red flag.\n\nSource: U.S. Federal Trade Commission (consumer.ftc.gov)\n\nBetter Tips. Better Trips.\n\n#travel #traveltips #travelscams #phishing",
+    "facebook_caption": "'You won a free trip!' ✈️ from your favorite airline? Don't click yet. Here's the FTC's 10-second check.\n\n#travel #traveltips #travelscams #phishing",
+    "disclosures": [
+      "Narration is AI-generated (synthetic voice). Visuals are original animation."
+    ]
+  },
+  "style": "flat",
+  "disclosure": "Narration is AI-generated (synthetic voice). Visuals are original animation.",
+  "voice_speed": 1.08,
+  "bed_volume": 0.3,
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "An email from your favorite airline: you won a free trip! Just click the link. Do you?",
+      "on_screen": "Free trip?",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_hook",
+        "hero": "ticket",
+        "context": [
+          "YOU WON A FREE TRIP",
+          "CLICK HERE"
+        ],
+        "options": [
+          [
+            "CLICK LINK",
+            "suitcase"
+          ],
+          [
+            "CHECK FIRST",
+            "rulebook"
+          ]
+        ],
+        "sticker": "TOO GOOD?"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "The FTC warns that scammers send deals that look like they're from airlines and hotels you know.",
+      "on_screen": "Fake senders",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_list",
+        "hero": "ticket",
+        "expr": "shock",
+        "items": [
+          "FAKE AIRLINE EMAIL",
+          "FAKE HOTEL TEXT"
+        ],
+        "sticker": "LOOKS REAL",
+        "source": "SOURCE: FTC"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "Don't click the link. Type the company's real address yourself and look for the deal there.",
+      "on_screen": "Safe check",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_versus",
+        "left": [
+          "CLICK THE LINK",
+          "suitcase"
+        ],
+        "right": [
+          "TYPE REAL ADDRESS",
+          "rulebook"
+        ],
+        "loser": "left",
+        "stamp": "RISKY",
+        "note": "CHECK ON THE REAL SITE",
+        "source": "SOURCE: FTC"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "Red flags: a free trip that needs fees first, or a site that wants a wire, gift card, or crypto.",
+      "on_screen": "Red flags",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_rules",
+        "hero": "rulebook",
+        "heading": "RED FLAGS",
+        "checks": [
+          "PAY FEES FOR 'FREE'",
+          "WIRE OR GIFT CARD",
+          "CRYPTO ONLY"
+        ],
+        "source": "SOURCE: FTC",
+        "sticker": "WALK AWAY"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "Ten seconds of checking can save your trip. Save this before you book!",
+      "on_screen": "Check first",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_cta",
+        "cast": [
+          "ticket",
+          "rulebook",
+          "suitcase"
+        ],
+        "sticker": "DON'T CLICK, TYPE IT",
+        "note": "FREE + FEES = SCAM",
+        "save": "SAVE BEFORE YOU BOOK"
+      }
+    }
+  ]
+}
