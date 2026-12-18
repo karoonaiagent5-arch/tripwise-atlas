@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-17T12:13:04+00:00",
+  "at": "2026-12-18T12:13:05+00:00",
   "items": {
     "P-TWA-20261211-T1-YT-v6": {
       "url": "https://www.youtube.com/shorts/_IF1qgF5NO0",
@@ -639,6 +639,108 @@
           "status": "complete",
           "publish_status": "published",
           "publish_time": "2026-12-17T12:00:42+0000"
+        },
+        "copyright_check_status": {
+          "status": "complete",
+          "matches_found": false
+        }
+      },
+      "error": null
+    },
+    "P-TWA-20261218-1-YT-v1": {
+      "url": "https://www.youtube.com/shorts/LY4gi1GpZlg",
+      "privacyStatus": "public",
+      "publishAt": null,
+      "uploadStatus": "processed",
+      "rejectionReason": null,
+      "failureReason": null,
+      "title": "Renting a car abroad: is that online 'international license' real? #Shorts"
+    },
+    "P-TWA-20261218-1-FB-v1": {
+      "permalink_url": "/reel/1183457834167325/",
+      "published": true,
+      "scheduled_publish_time": null,
+      "status": {
+        "video_status": "ready",
+        "uploading_phase": {
+          "status": "complete",
+          "bytes_transferred": 4212581
+        },
+        "processing_phase": {
+          "status": "complete"
+        },
+        "publishing_phase": {
+          "status": "complete",
+          "publish_status": "published",
+          "publish_time": "2026-12-18T11:00:09+0000"
+        },
+        "copyright_check_status": {
+          "status": "complete",
+          "matches_found": false
+        }
+      },
+      "error": null
+    },
+    "P-TWA-20261218-2-YT-v1": {
+      "url": "https://www.youtube.com/shorts/ecFwPgOTsLQ",
+      "privacyStatus": "public",
+      "publishAt": null,
+      "uploadStatus": "processed",
+      "rejectionReason": null,
+      "failureReason": null,
+      "title": "Get sick abroad: does your health insurance pay? #Shorts"
+    },
+    "P-TWA-20261218-2-FB-v1": {
+      "permalink_url": "/reel/1542589491037072/",
+      "published": true,
+      "scheduled_publish_time": null,
+      "status": {
+        "video_status": "ready",
+        "uploading_phase": {
+          "status": "complete",
+          "bytes_transferred": 14818065
+        },
+        "processing_phase": {
+          "status": "complete"
+        },
+        "publishing_phase": {
+          "status": "complete",
+          "publish_status": "published",
+          "publish_time": "2026-12-18T11:40:00+0000"
+        },
+        "copyright_check_status": {
+          "status": "complete",
+          "matches_found": false
+        }
+      },
+      "error": null
+    },
+    "P-TWA-20261218-3-YT-v1": {
+      "url": "https://www.youtube.com/shorts/YLuqOoHwOfI",
+      "privacyStatus": "public",
+      "publishAt": null,
+      "uploadStatus": "processed",
+      "rejectionReason": null,
+      "failureReason": null,
+      "title": "Train in Europe 2 hours late: can you get money back? #Shorts"
+    },
+    "P-TWA-20261218-3-FB-v1": {
+      "permalink_url": "/reel/1168157072275913/",
+      "published": true,
+      "scheduled_publish_time": null,
+      "status": {
+        "video_status": "ready",
+        "uploading_phase": {
+          "status": "complete",
+          "bytes_transferred": 7696760
+        },
+        "processing_phase": {
+          "status": "complete"
+        },
+        "publishing_phase": {
+          "status": "complete",
+          "publish_status": "published",
+          "publish_time": "2026-12-18T12:00:15+0000"
         },
         "copyright_check_status": {
           "status": "complete",
