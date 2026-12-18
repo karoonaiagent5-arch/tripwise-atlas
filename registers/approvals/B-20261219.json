@@ -1,0 +1,38 @@
+{
+  "batch_id": "B-20261219",
+  "date": "2026-12-19",
+  "sent_at": "2026-12-19T06:10:12+07:00",
+  "sent_from": "karoonaiagent@gmail.com",
+  "sent_to": "karoonaiagent5@gmail.com",
+  "gmail_message_id": "1a28b6b8c0af1c7f",
+  "gmail_thread_id": "1a28b6b8c0af1c7f",
+  "deadline": "2026-12-19T15:00:00+07:00",
+  "videos": [
+    {
+      "video_id": "TWA-20261219-1",
+      "version": 2,
+      "slot": 1,
+      "music": "futurebass",
+      "theme": "vintage"
+    },
+    {
+      "video_id": "TWA-20261219-2",
+      "version": 1,
+      "slot": 2,
+      "music": "sneaky_clar",
+      "theme": "pop"
+    },
+    {
+      "video_id": "TWA-20261219-3",
+      "version": 1,
+      "slot": 3,
+      "music": "sneaky_lofi",
+      "theme": "paper"
+    }
+  ],
+  "incidents": [
+    "TWA-20261219-1 v1: stamp text 'NOT WITH SYMPTOMS' clipped at the left frame edge; shortened to 'NOT NOW' and re-rendered as v2."
+  ],
+  "reminder_sent": false,
+  "closed": false
+}
