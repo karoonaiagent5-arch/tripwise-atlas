@@ -1,0 +1,61 @@
+{
+  "video_id": "TWA-20261217-1",
+  "version": 1,
+  "started": "2026-12-16T22:47:38.324770+00:00",
+  "scenes": [
+    {
+      "id": 1,
+      "speech_s": 5.46,
+      "rights": null,
+      "graphic": "obj_hook",
+      "footage_wanted": false
+    },
+    {
+      "id": 2,
+      "speech_s": 4.32,
+      "rights": null,
+      "graphic": "obj_versus",
+      "footage_wanted": false
+    },
+    {
+      "id": 3,
+      "speech_s": 5.61,
+      "rights": null,
+      "graphic": "obj_list",
+      "footage_wanted": false
+    },
+    {
+      "id": 4,
+      "speech_s": 4.95,
+      "rights": null,
+      "graphic": "obj_rules",
+      "footage_wanted": false
+    },
+    {
+      "id": 5,
+      "speech_s": 5.01,
+      "rights": null,
+      "graphic": "obj_cta",
+      "footage_wanted": false
+    }
+  ],
+  "warnings": [
+    "kokoro unavailable: AttributeError: module 'torch.jit' has no attribute 'script'",
+    "kokoro unavailable: AttributeError: module 'torch.jit' has no attribute 'script'",
+    "kokoro unavailable: AttributeError: module 'torch.jit' has no attribute 'script'",
+    "kokoro unavailable: AttributeError: module 'torch.jit' has no attribute 'script'",
+    "kokoro unavailable: AttributeError: module 'torch.jit' has no attribute 'script'"
+  ],
+  "tts_engine": "espeak-ng (fallback)",
+  "audio_bed": {
+    "music": "original ukulele loop synthesised in code",
+    "sfx_cues": 25
+  },
+  "exports": {
+    "9:16": "TWA-20261217-1_v1.mp4",
+    "16:9": "TWA-20261217-1_v1_16x9.mp4",
+    "4:5": "TWA-20261217-1_v1_4x5.mp4"
+  },
+  "sha256": "a926f75b6d06406b17d48762e45791870a22e0e5a9e4957c526e615a6e9253ac",
+  "finished": "2026-12-16T22:50:22.669159+00:00"
+}

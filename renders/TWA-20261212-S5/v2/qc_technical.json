@@ -1,0 +1,25 @@
+{
+  "video_id": "TWA-20261212-S5",
+  "version": 2,
+  "stage": "F_technical (deterministic)",
+  "duration_s": 39.9,
+  "integrated_lufs": -14.2,
+  "true_peak_dbfs": -2.0,
+  "checks": {
+    "resolution_1080x1920": true,
+    "codec_h264": true,
+    "pix_fmt_yuv420p": true,
+    "fps_30": true,
+    "audio_aac": true,
+    "audio_48k": true,
+    "duration_15_60": true,
+    "decodes_cleanly": true,
+    "loudness_-14_lufs_pm1.5": true,
+    "true_peak_le_-1": true,
+    "real_narration": true,
+    "visuals_complete": true
+  },
+  "decision": "PASS",
+  "note": "Deterministic checks only. Editorial, factual and rights review (A10) and Director review follow.",
+  "sha256": "38d5d343753fe7551a03dee6d143382fe64e30cbd6d77d62370f2dc20a459f7f"
+}

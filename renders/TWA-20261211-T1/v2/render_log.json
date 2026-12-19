@@ -1,0 +1,259 @@
+{
+  "video_id": "TWA-20261211-T1",
+  "version": 2,
+  "started": "2026-12-11T09:03:16.285237+00:00",
+  "scenes": [
+    {
+      "id": 1,
+      "speech_s": 7.03,
+      "rights": {
+        "asset_id": "pixabay-209456",
+        "source": "Pixabay",
+        "source_url": "https://pixabay.com/videos/id-209456/",
+        "creator": "adria_moreno",
+        "license": "Pixabay Content License",
+        "license_url": "https://pixabay.com/service/license-summary/",
+        "commercial_ok": true,
+        "attribution_required": false,
+        "downloaded_on": "2026-12-11",
+        "tags": "flower market, florist, bouquet, rose, red rose, flower, payment terminal, card payment, contactless payment, cashless payment, customer, vendor, hand, purchase, retail, shopping, flower shop, floral arrangement, pink, red",
+        "query": "card payment terminal",
+        "resolution": "1920x1080",
+        "restrictions": "No standalone redistribution; no commercial use of recognisable trademarks; check recognisable people"
+      },
+      "graphic": "terminal_choice",
+      "footage_wanted": true
+    },
+    {
+      "id": 2,
+      "speech_s": 7.62,
+      "rights": null,
+      "graphic": "flow",
+      "footage_wanted": false
+    },
+    {
+      "id": 3,
+      "speech_s": 5.88,
+      "rights": null,
+      "graphic": "cost_bars",
+      "footage_wanted": false
+    },
+    {
+      "id": 4,
+      "speech_s": 8.12,
+      "rights": null,
+      "graphic": "verdict",
+      "footage_wanted": false
+    },
+    {
+      "id": 5,
+      "speech_s": 8.2,
+      "rights": {
+        "asset_id": "pixabay-99429",
+        "source": "Pixabay",
+        "source_url": "https://pixabay.com/videos/id-99429/",
+        "creator": "Engin_Akyurt",
+        "license": "Pixabay Content License",
+        "license_url": "https://pixabay.com/service/license-summary/",
+        "commercial_ok": true,
+        "attribution_required": false,
+        "downloaded_on": "2026-12-11",
+        "tags": "Antalya, Turkey, mosque, minaret, square, city, architecture, historic, Islamic, urban, palm tree, tree, autumn, person, walking, tourist, tourism, travel, public space, park, urban greenery, overcast sky, landmark, old town",
+        "query": "tourist city walking",
+        "resolution": "3840x2160",
+        "restrictions": "No standalone redistribution; no commercial use of recognisable trademarks; check recognisable people"
+      },
+      "graphic": "cta",
+      "footage_wanted": true
+    }
+  ],
+  "tts_engine": "kokoro-82m:af_heart",
+  "footage_candidates": [
+    [
+      {
+        "id": 209456,
+        "query": "card payment terminal",
+        "rel": 3,
+        "tags": "flower market, florist, bouquet, rose, red rose, flower, payment terminal, card payment, contactless payment, cashless p"
+      },
+      {
+        "id": 71809,
+        "query": "card payment terminal",
+        "rel": 3,
+        "tags": "public transport, contactless payment, transit card, card reader, ticket validator, hand, card tapping, green checkmark,"
+      },
+      {
+        "id": 71810,
+        "query": "card payment terminal",
+        "rel": 3,
+        "tags": "payment terminal, fare validator, contactless payment, transit card, card reader, NFC, public transport, bus, tram, tick"
+      },
+      {
+        "id": 1383,
+        "query": "card payment terminal",
+        "rel": -1,
+        "tags": "airport, terminal, passenger, silhouette, waiting, window, glass, runway, tarmac, travel, departure, gate, lounge, backl"
+      },
+      {
+        "id": 3593,
+        "query": "card payment terminal",
+        "rel": -1,
+        "tags": "moving-walkway, travelator, airport, terminal, corridor, transport, passenger, traveler, motion, perspective, low-angle,"
+      },
+      {
+        "id": 31782,
+        "query": "card payment terminal",
+        "rel": 2,
+        "tags": "metro, Bangkok, Thailand, public transport, passenger, fare gate, turnstile, ticket, travel card, contactless payment, t"
+      },
+      {
+        "id": 14214,
+        "query": "card payment terminal",
+        "rel": -1,
+        "tags": "programming, source code, computer, screen, software, system, failure, error, debugging, technology, data, terminal, cod"
+      },
+      {
+        "id": 30870,
+        "query": "card payment terminal",
+        "rel": -1,
+        "tags": "airport, terminal, passenger, traveler, suitcase, luggage, walking, departure, boarding, airplane, runway, window, silho"
+      },
+      {
+        "id": 32945,
+        "query": "card payment terminal",
+        "rel": -1,
+        "tags": "airliner, airplane, landing, runway, airport, passenger, jet, aviation, aircraft, snow, winter, sunset, dusk, taxiing, f"
+      },
+      {
+        "id": 23008,
+        "query": "card payment terminal",
+        "rel": 1,
+        "tags": "container, port, cargo, crane, container ship, harbor, shipping, logistics, freight, seaport, maritime, export, import, "
+      },
+      {
+        "id": 50622,
+        "query": "card payment terminal",
+        "rel": 1,
+        "tags": "money, cash, dollar, banknote, currency, counting, counting money, hand, woman, finance, payment, income, wage, savings,"
+      },
+      {
+        "id": 109146,
+        "query": "card payment terminal",
+        "rel": 1,
+        "tags": "cash, money, banknote, US dollar, counting, man, hand, finance, saving, wealth, currency, stack, budget, income, investm"
+      },
+      {
+        "id": 28877,
+        "query": "card payment terminal",
+        "rel": 1,
+        "tags": "Liverpool, Mersey, ferry-terminal, terminal-building, Mersey Ferries, modern-architecture, architecture, building, water"
+      },
+      {
+        "id": 1197,
+        "query": "card payment terminal",
+        "rel": -1,
+        "tags": "Ecuador, tourism, travel, Guayaquil, Quito, cityscape, waterfront, skyline, dusk, railway, train, Andes, mountain, airpo"
+      },
+      {
+        "id": 10874,
+        "query": "card payment terminal",
+        "rel": -1,
+        "tags": "airport, terminal, passenger, waiting, traveler, departure lounge, silhouette, backlighting, walking, luggage, seat, win"
+      }
+    ],
+    [
+      {
+        "id": 28303,
+        "query": "tourist city walking",
+        "rel": 3,
+        "tags": "Venice, Italy, alley, pedestrian-street, tourist, crowd, walking, architecture, historic, building, shop, storefront, ci"
+      },
+      {
+        "id": 28200,
+        "query": "tourist city walking",
+        "rel": 3,
+        "tags": "Venice, Italy, tourist, woman, walking, crowd, square, St Mark's Basilica, architecture, facade, marble, arch, historic,"
+      },
+      {
+        "id": 8133,
+        "query": "tourist city walking",
+        "rel": 3,
+        "tags": "Eiffel Tower, Paris, France, landmark, tourist attraction, tower, Europe, capital city, tourist, sightseeing, travel, to"
+      },
+      {
+        "id": 29162,
+        "query": "tourist city walking",
+        "rel": 3,
+        "tags": "London, England, Piccadilly Circus, city, street, square, pedestrian, crowd, tourist, traffic, vehicle, architecture, hi"
+      },
+      {
+        "id": 148501,
+        "query": "tourist city walking",
+        "rel": 3,
+        "tags": "street market, market, Verona, Italy, pedestrian street, walking, shopper, tourist, clothing, souvenir, market stall, ca"
+      },
+      {
+        "id": 31661,
+        "query": "tourist city walking",
+        "rel": 2,
+        "tags": "Monaco, street, pedestrian-street, tourist, crowd, shopping, travel, architecture, historic, alley, Europe, Mediterranea"
+      },
+      {
+        "id": 99429,
+        "query": "tourist city walking",
+        "rel": 3,
+        "tags": "Antalya, Turkey, mosque, minaret, square, city, architecture, historic, Islamic, urban, palm tree, tree, autumn, person,"
+      },
+      {
+        "id": 48688,
+        "query": "tourist city walking",
+        "rel": 2,
+        "tags": "Barcelona, narrow street, pedestrian, crowd, tourist, walking, historic center, architecture, building, Europe, Spain, C"
+      },
+      {
+        "id": 34018,
+        "query": "tourist city walking",
+        "rel": 3,
+        "tags": "Paris, France, Arc de Triomphe, triumphal arch, monument, plaza, tourist, pedestrian, bus, traffic, architecture, Parisi"
+      },
+      {
+        "id": 23867,
+        "query": "tourist city walking",
+        "rel": 3,
+        "tags": "Ho Chi Minh City, Vietnam, city hall, colonial architecture, French colonial, landmark, plaza, pedestrian, walking, tour"
+      },
+      {
+        "id": 43252,
+        "query": "tourist city walking",
+        "rel": 2,
+        "tags": "Moscow, Red Square, Saint Basil's Cathedral, cathedral, onion dome, Russian architecture, landmark, Russia, tourism, tou"
+      },
+      {
+        "id": 31719,
+        "query": "tourist city walking",
+        "rel": 2,
+        "tags": "Monaco, alley, narrow street, old town, street, pedestrian, architecture, historic, building, facade, pastel, orange, pi"
+      },
+      {
+        "id": 120303,
+        "query": "tourist city walking",
+        "rel": 2,
+        "tags": "cathedral, Milan, Milan Cathedral, Gothic architecture, church, landmark, Italy, historic building, marble facade, spire"
+      },
+      {
+        "id": 267751,
+        "query": "tourist city walking",
+        "rel": 1,
+        "tags": "tents, stall, travel, traditional, tourism, street, shop, people, outdoor, holiday, food, festival, asian, asia, walk, u"
+      },
+      {
+        "id": 165338,
+        "query": "tourist city walking",
+        "rel": 3,
+        "tags": "Amsterdam, Dam Square, Royal Palace, Historic architecture, City square, Pedestrian, Walking, Pigeon, Tourist, Urban, Ne"
+      }
+    ]
+  ],
+  "sha256": "ff25baf846983d8b6272b1467dfa59967de458506bb82f7bac4714206f677742",
+  "finished": "2026-12-11T09:05:29.271347+00:00"
+}
