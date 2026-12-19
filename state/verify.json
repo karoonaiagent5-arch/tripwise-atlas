@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-18T12:13:05+00:00",
+  "at": "2026-12-19T12:13:12+00:00",
   "items": {
     "P-TWA-20261211-T1-YT-v6": {
       "url": "https://www.youtube.com/shorts/_IF1qgF5NO0",
@@ -741,6 +741,108 @@
           "status": "complete",
           "publish_status": "published",
           "publish_time": "2026-12-18T12:00:15+0000"
+        },
+        "copyright_check_status": {
+          "status": "complete",
+          "matches_found": false
+        }
+      },
+      "error": null
+    },
+    "P-TWA-20261219-1-YT-v2": {
+      "url": "https://www.youtube.com/shorts/m_rZYcSwjU4",
+      "privacyStatus": "public",
+      "publishAt": null,
+      "uploadStatus": "processed",
+      "rejectionReason": null,
+      "failureReason": null,
+      "title": "Headache on day one in the mountains: push on or wait? #Shorts"
+    },
+    "P-TWA-20261219-1-FB-v2": {
+      "permalink_url": "/reel/1161899190053379/",
+      "published": true,
+      "scheduled_publish_time": null,
+      "status": {
+        "video_status": "ready",
+        "uploading_phase": {
+          "status": "complete",
+          "bytes_transferred": 12391293
+        },
+        "processing_phase": {
+          "status": "complete"
+        },
+        "publishing_phase": {
+          "status": "complete",
+          "publish_status": "published",
+          "publish_time": "2026-12-19T11:00:03+0000"
+        },
+        "copyright_check_status": {
+          "status": "complete",
+          "matches_found": false
+        }
+      },
+      "error": null
+    },
+    "P-TWA-20261219-2-YT-v1": {
+      "url": "https://www.youtube.com/shorts/gI6DcdC8t-8",
+      "privacyStatus": "public",
+      "publishAt": null,
+      "uploadStatus": "processed",
+      "rejectionReason": null,
+      "failureReason": null,
+      "title": "Airline email: 'You won a free trip!' Click or not? #Shorts"
+    },
+    "P-TWA-20261219-2-FB-v1": {
+      "permalink_url": "/reel/1509112277852001/",
+      "published": true,
+      "scheduled_publish_time": null,
+      "status": {
+        "video_status": "ready",
+        "uploading_phase": {
+          "status": "complete",
+          "bytes_transferred": 7194418
+        },
+        "processing_phase": {
+          "status": "complete"
+        },
+        "publishing_phase": {
+          "status": "complete",
+          "publish_status": "published",
+          "publish_time": "2026-12-19T11:40:00+0000"
+        },
+        "copyright_check_status": {
+          "status": "complete",
+          "matches_found": false
+        }
+      },
+      "error": null
+    },
+    "P-TWA-20261219-3-YT-v1": {
+      "url": "https://www.youtube.com/shorts/fwjmp1hyP1s",
+      "privacyStatus": "public",
+      "publishAt": null,
+      "uploadStatus": "processed",
+      "rejectionReason": null,
+      "failureReason": null,
+      "title": "Liquid medicine over 100 ml in your carry-on: allowed? #Shorts"
+    },
+    "P-TWA-20261219-3-FB-v1": {
+      "permalink_url": "/reel/1795499891554345/",
+      "published": true,
+      "scheduled_publish_time": null,
+      "status": {
+        "video_status": "ready",
+        "uploading_phase": {
+          "status": "complete",
+          "bytes_transferred": 3770679
+        },
+        "processing_phase": {
+          "status": "complete"
+        },
+        "publishing_phase": {
+          "status": "complete",
+          "publish_status": "published",
+          "publish_time": "2026-12-19T12:00:03+0000"
         },
         "copyright_check_status": {
           "status": "complete",
