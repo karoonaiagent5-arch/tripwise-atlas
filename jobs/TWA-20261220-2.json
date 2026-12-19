@@ -1,6 +1,6 @@
 {
   "video_id": "TWA-20261220-2",
-  "version": 1,
+  "version": 2,
   "status": "SCRIPT_READY",
   "pillar": "Family Travel",
   "traveler_category": [
@@ -95,7 +95,7 @@
           "rulebook"
         ],
         "loser": "left",
-        "stamp": "MAY NOT BE ENOUGH",
+        "stamp": "NOT ENOUGH",
         "note": "OR PROOF OF CUSTODY",
         "source": "SOURCE: US STATE DEPT"
       }
