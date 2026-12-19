@@ -34,5 +34,31 @@
     "TWA-20261219-1 v1: stamp text 'NOT WITH SYMPTOMS' clipped at the left frame edge; shortened to 'NOT NOW' and re-rendered as v2."
   ],
   "reminder_sent": false,
-  "closed": false
+  "closed": true,
+  "outcome": "APPROVED_ALL_SCHEDULED",
+  "approval_message_id": "1a28c0c88b666bff",
+  "approved_at": "2026-12-19T09:05:47+07:00",
+  "scheduled": [
+    {
+      "video_id": "TWA-20261219-1",
+      "version": 2,
+      "slot_time": "2026-12-19T18:00:00+07:00",
+      "youtube_id": "m_rZYcSwjU4",
+      "facebook_reel_id": "1161899190053379"
+    },
+    {
+      "video_id": "TWA-20261219-2",
+      "version": 1,
+      "slot_time": "2026-12-19T18:40:00+07:00",
+      "youtube_id": "gI6DcdC8t-8",
+      "facebook_reel_id": "1509112277852001"
+    },
+    {
+      "video_id": "TWA-20261219-3",
+      "version": 1,
+      "slot_time": "2026-12-19T19:00:00+07:00",
+      "youtube_id": "fwjmp1hyP1s",
+      "facebook_reel_id": "1795499891554345"
+    }
+  ]
 }
