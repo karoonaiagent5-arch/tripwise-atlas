@@ -1,0 +1,21 @@
+{
+  "batch_id": "B-20261220",
+  "date": "2026-12-20",
+  "sent_at": "2026-12-20T06:13:30+07:00",
+  "sent_from": "karoonaiagent@gmail.com",
+  "sent_to": "karoonaiagent5@gmail.com",
+  "gmail_message_id": "1a290950dc17c028",
+  "gmail_thread_id": "1a290950dc17c028",
+  "deadline": "2026-12-20T15:00:00+07:00",
+  "videos": [
+    {"video_id": "TWA-20261220-1", "version": 2, "slot": 1, "music": "sneaky", "theme": "pop"},
+    {"video_id": "TWA-20261220-2", "version": 2, "slot": 2, "music": "tropical", "theme": "paper"},
+    {"video_id": "TWA-20261220-3", "version": 1, "slot": 3, "music": "sneaky_glock", "theme": "vintage"}
+  ],
+  "incidents": [
+    "Pre-render check: stamps 'LOST IN THE DARK' (clip 1) and 'MAY NOT BE ENOUGH' (clip 2) were long enough to clip at the frame edge; shortened to 'RISKY' and 'NOT ENOUGH' and versions bumped to v2 before rendering."
+  ],
+  "reminder_sent": false,
+  "closed": false,
+  "outcome": null
+}
