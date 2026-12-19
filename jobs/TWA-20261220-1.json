@@ -1,0 +1,161 @@
+{
+  "video_id": "TWA-20261220-1",
+  "version": 1,
+  "status": "SCRIPT_READY",
+  "pillar": "Hotels & Safety",
+  "traveler_category": [
+    "solo",
+    "couples",
+    "families",
+    "friends"
+  ],
+  "geographic_scope": "Global; guidance from the US Fire Administration",
+  "voice": "af_heart",
+  "research": {
+    "verified_on": "2026-12-20",
+    "revalidate_on": "2027-06-20",
+    "facts": [
+      {
+        "claim": "Stay in hotels that have hard-wired smoke alarms and an automatic fire sprinkler system in each guest room.",
+        "source": "https://www.usfa.fema.gov/prevention/hotel-fires/",
+        "source_type": "government (US Fire Administration, FEMA)"
+      },
+      {
+        "claim": "Read the evacuation plan carefully.",
+        "source": "https://www.usfa.fema.gov/prevention/hotel-fires/",
+        "source_type": "government (US Fire Administration, FEMA)"
+      },
+      {
+        "claim": "Find the 2 closest exits from your room.",
+        "source": "https://www.usfa.fema.gov/prevention/hotel-fires/",
+        "source_type": "government (US Fire Administration, FEMA)"
+      },
+      {
+        "claim": "Count the number of doors between your room and the exits; this helps if you need to get out in the dark.",
+        "source": "https://www.usfa.fema.gov/prevention/hotel-fires/",
+        "source_type": "government (US Fire Administration, FEMA)"
+      },
+      {
+        "claim": "Find the fire alarms on your floor.",
+        "source": "https://www.usfa.fema.gov/prevention/hotel-fires/",
+        "source_type": "government (US Fire Administration, FEMA)"
+      }
+    ],
+    "exceptions": [
+      "General safety guidance."
+    ],
+    "risk_notes": "Tips exactly as listed on the USFA page."
+  },
+  "publishing": {
+    "youtube_title": "New hotel room: the 30-second check most people skip #Shorts",
+    "youtube_description": "The US Fire Administration says: read the evacuation plan, find the 2 closest exits, and count the doors between your room and each exit so you can get out in the dark. Find the fire alarms on your floor, and choose hotels with smoke alarms and sprinklers in every room.\n\nSource: U.S. Fire Administration (usfa.fema.gov)\n\nBetter Tips. Better Trips.\n\n#travel #traveltips #hotel #travelsafety",
+    "facebook_caption": "Just checked into your hotel 🏨 Before you unpack, do this 30-second check from the US Fire Administration.\n\n#travel #traveltips #hotel #travelsafety",
+    "disclosures": [
+      "Narration is AI-generated (synthetic voice). Visuals are original animation."
+    ]
+  },
+  "style": "flat",
+  "disclosure": "Narration is AI-generated (synthetic voice). Visuals are original animation.",
+  "voice_speed": 1.08,
+  "bed_volume": 0.3,
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "You just checked into your hotel. Bags down, straight to the bed? Wait. There's a thirty second check first.",
+      "on_screen": "Checked in?",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_hook",
+        "hero": "suitcase",
+        "context": [
+          "NEW HOTEL ROOM",
+          "FIRST 30 SECONDS"
+        ],
+        "options": [
+          [
+            "UNPACK FIRST",
+            "backpack"
+          ],
+          [
+            "CHECK EXITS",
+            "rulebook"
+          ]
+        ],
+        "sticker": "MOST PEOPLE SKIP IT"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "The US Fire Administration says read the evacuation plan, and find the two closest exits from your room.",
+      "on_screen": "Find the exits",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_list",
+        "hero": "rulebook",
+        "expr": "happy",
+        "items": [
+          "READ THE PLAN",
+          "2 CLOSEST EXITS"
+        ],
+        "sticker": "ON THE DOOR",
+        "source": "SOURCE: US FIRE ADMIN"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "Then count the doors between your room and each exit. If it's dark or smoky, you can feel your way out.",
+      "on_screen": "Count the doors",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_versus",
+        "left": [
+          "JUST GUESS",
+          "backpack"
+        ],
+        "right": [
+          "COUNT DOORS",
+          "rulebook"
+        ],
+        "loser": "left",
+        "stamp": "LOST IN THE DARK",
+        "note": "FEEL YOUR WAY OUT",
+        "source": "SOURCE: US FIRE ADMIN"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "Find the fire alarms on your floor, and choose hotels with smoke alarms and sprinklers in every room.",
+      "on_screen": "Before you book",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_rules",
+        "hero": "suitcase",
+        "heading": "HOTEL CHECK",
+        "checks": [
+          "FIRE ALARM LOCATION",
+          "SMOKE ALARMS",
+          "SPRINKLERS IN ROOM"
+        ],
+        "source": "SOURCE: US FIRE ADMIN",
+        "sticker": "ASK WHEN BOOKING"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "Thirty seconds now could matter later. Save this for your next hotel stay!",
+      "on_screen": "Do it every time",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_cta",
+        "cast": [
+          "suitcase",
+          "rulebook",
+          "backpack"
+        ],
+        "sticker": "COUNT THE DOORS",
+        "note": "2 EXITS + FIRE ALARM",
+        "save": "SAVE FOR YOUR NEXT STAY"
+      }
+    }
+  ]
+}

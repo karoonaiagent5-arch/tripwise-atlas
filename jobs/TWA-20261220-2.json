@@ -1,0 +1,156 @@
+{
+  "video_id": "TWA-20261220-2",
+  "version": 1,
+  "status": "SCRIPT_READY",
+  "pillar": "Family Travel",
+  "traveler_category": [
+    "solo",
+    "couples",
+    "families",
+    "friends"
+  ],
+  "geographic_scope": "Families traveling internationally (US State Department guidance); entry rules vary by country",
+  "voice": "af_heart",
+  "research": {
+    "verified_on": "2026-12-20",
+    "revalidate_on": "2027-06-20",
+    "facts": [
+      {
+        "claim": "If a child travels with only one parent, you may need a signed and notarized letter from the other parent, or proof of sole legal custody.",
+        "source": "https://travel.state.gov/en/international-travel/planning/personal-needs/minors.html",
+        "source_type": "government (US State Department)"
+      },
+      {
+        "claim": "When a child travels with someone who is not a parent or legal guardian, some countries require a notarized written permission letter.",
+        "source": "https://travel.state.gov/en/international-travel/planning/personal-needs/minors.html",
+        "source_type": "government (US State Department)"
+      },
+      {
+        "claim": "Always bring a copy of each child's birth certificate or other evidence of your legal relationship to each child.",
+        "source": "https://travel.state.gov/en/international-travel/planning/personal-needs/minors.html",
+        "source_type": "government (US State Department)"
+      },
+      {
+        "claim": "Research your destination and review the entry or exit requirements that apply to your family.",
+        "source": "https://travel.state.gov/en/international-travel/planning/personal-needs/minors.html",
+        "source_type": "government (US State Department)"
+      }
+    ],
+    "exceptions": [
+      "Requirements differ by country; check before travel."
+    ],
+    "risk_notes": "Uses 'may need' wording as on the State Department page."
+  },
+  "publishing": {
+    "youtube_title": "Traveling abroad with your kid, without the other parent? #Shorts",
+    "youtube_description": "The US State Department says that if a child travels with only one parent, you may need a signed, notarized letter from the other parent or proof of sole custody. Some countries require a notarized letter when kids travel with someone else. Always carry a copy of each child's birth certificate, and check your destination's entry rules.\n\nSource: U.S. Department of State (travel.state.gov)\n\nBetter Tips. Better Trips.\n\n#travel #traveltips #familytravel #travelwithkids",
+    "facebook_caption": "Solo parent trip abroad with your kid 👨‍👧 You might need a letter you've never heard of. Here's what the State Department says.\n\n#travel #traveltips #familytravel #travelwithkids",
+    "disclosures": [
+      "Narration is AI-generated (synthetic voice). Visuals are original animation."
+    ]
+  },
+  "style": "flat",
+  "disclosure": "Narration is AI-generated (synthetic voice). Visuals are original animation.",
+  "voice_speed": 1.08,
+  "bed_volume": 0.3,
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "Taking your child abroad, but the other parent stays home. Passports are enough, right? Maybe not.",
+      "on_screen": "Solo parent trip?",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_hook",
+        "hero": "passport",
+        "context": [
+          "ONE PARENT",
+          "CHILD ABROAD"
+        ],
+        "options": [
+          [
+            "PASSPORTS ONLY",
+            "suitcase"
+          ],
+          [
+            "BRING A LETTER",
+            "rulebook"
+          ]
+        ],
+        "sticker": "DON'T GET STUCK"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "The US State Department says you may need a signed, notarized letter from the other parent, or proof of sole custody.",
+      "on_screen": "The letter",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_versus",
+        "left": [
+          "PASSPORTS ONLY",
+          "suitcase"
+        ],
+        "right": [
+          "NOTARIZED LETTER",
+          "rulebook"
+        ],
+        "loser": "left",
+        "stamp": "MAY NOT BE ENOUGH",
+        "note": "OR PROOF OF CUSTODY",
+        "source": "SOURCE: US STATE DEPT"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "Traveling with grandparents or friends instead? Some countries require a notarized permission letter too.",
+      "on_screen": "Not a parent?",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_list",
+        "hero": "rulebook",
+        "expr": "happy",
+        "items": [
+          "GRANDPARENTS",
+          "FRIENDS OR RELATIVES"
+        ],
+        "sticker": "LETTER MAY BE REQUIRED",
+        "source": "SOURCE: US STATE DEPT"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "Always carry a copy of each child's birth certificate, and check your destination's entry rules before you go.",
+      "on_screen": "Pack these",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_rules",
+        "hero": "passport",
+        "heading": "FAMILY DOCS",
+        "checks": [
+          "BIRTH CERTIFICATE COPY",
+          "CONSENT LETTER",
+          "CHECK ENTRY RULES"
+        ],
+        "source": "SOURCE: US STATE DEPT",
+        "sticker": "EVERY CHILD"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "A little paperwork can save a ruined trip. Save this before your family trip!",
+      "on_screen": "Be ready",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_cta",
+        "cast": [
+          "passport",
+          "rulebook",
+          "suitcase"
+        ],
+        "sticker": "BRING THE LETTER",
+        "note": "+ BIRTH CERTIFICATE COPY",
+        "save": "SAVE FOR YOUR FAMILY TRIP"
+      }
+    }
+  ]
+}

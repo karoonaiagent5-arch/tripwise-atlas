@@ -1,0 +1,157 @@
+{
+  "video_id": "TWA-20261220-3",
+  "version": 1,
+  "status": "SCRIPT_READY",
+  "pillar": "Emergency Preparation",
+  "traveler_category": [
+    "solo",
+    "couples",
+    "families",
+    "friends"
+  ],
+  "geographic_scope": "US citizens traveling abroad (US State Department STEP)",
+  "voice": "af_heart",
+  "research": {
+    "verified_on": "2026-12-20",
+    "revalidate_on": "2027-06-20",
+    "facts": [
+      {
+        "claim": "The Smart Traveler Enrollment Program (STEP) is a free service from the US Department of State.",
+        "source": "https://www.usa.gov/travel-advisory",
+        "source_type": "government (USA.gov, US State Department STEP)"
+      },
+      {
+        "claim": "Enrolled travelers receive emails with news, alerts and travel advisories for their destination.",
+        "source": "https://www.usa.gov/travel-advisory",
+        "source_type": "government (USA.gov, US State Department STEP)"
+      },
+      {
+        "claim": "The local embassy can provide instructions during an emergency, help family and friends contact you, and speed the process to report a lost passport and get a temporary one.",
+        "source": "https://www.usa.gov/travel-advisory",
+        "source_type": "government (USA.gov, US State Department STEP)"
+      },
+      {
+        "claim": "Travel advisory levels: 1 exercise normal caution, 2 exercise increased caution, 3 reconsider travel, 4 do not travel.",
+        "source": "https://www.usa.gov/travel-advisory",
+        "source_type": "government (USA.gov, US State Department STEP)"
+      }
+    ],
+    "exceptions": [
+      "For US citizens; other countries run similar programs."
+    ],
+    "risk_notes": "Benefits and level names exactly as on USA.gov."
+  },
+  "publishing": {
+    "youtube_title": "The free 5-minute signup to do before any trip abroad #Shorts",
+    "youtube_description": "STEP, the Smart Traveler Enrollment Program, is a free US State Department service. You get alerts for your destination, the embassy can send instructions in an emergency and help family reach you, and it can speed up getting a temporary passport if yours is lost. Also check the 4 travel advisory levels before you go.\n\nSource: USA.gov / U.S. Department of State\n\nBetter Tips. Better Trips.\n\n#travel #traveltips #travelsafety #embassy",
+    "facebook_caption": "A free signup that helps the embassy reach you in an emergency 🌍 Most travelers have never heard of it. Here's STEP.\n\n#travel #traveltips #travelsafety",
+    "disclosures": [
+      "Narration is AI-generated (synthetic voice). Visuals are original animation."
+    ]
+  },
+  "style": "flat",
+  "disclosure": "Narration is AI-generated (synthetic voice). Visuals are original animation.",
+  "voice_speed": 1.08,
+  "bed_volume": 0.3,
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "There's a free signup that helps your embassy find you in an emergency. Most travelers have never heard of it.",
+      "on_screen": "Free signup?",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_hook",
+        "hero": "globe",
+        "context": [
+          "FREE SIGNUP",
+          "EMBASSY CAN REACH YOU"
+        ],
+        "options": [
+          [
+            "SKIP IT",
+            "suitcase"
+          ],
+          [
+            "SIGN UP",
+            "rulebook"
+          ]
+        ],
+        "sticker": "5 MINUTES"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "It's called STEP, a free service from the US State Department. You get alerts and advisories for where you're going.",
+      "on_screen": "What it is",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_list",
+        "hero": "globe",
+        "expr": "happy",
+        "items": [
+          "FREE",
+          "DESTINATION ALERTS",
+          "TRAVEL ADVISORIES"
+        ],
+        "sticker": "STEP",
+        "source": "SOURCE: US STATE DEPT"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "In an emergency, the embassy can send you instructions, help family reach you, and speed up a temporary passport.",
+      "on_screen": "Why it helps",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_rules",
+        "hero": "passport",
+        "heading": "IN AN EMERGENCY",
+        "checks": [
+          "INSTRUCTIONS",
+          "FAMILY CAN REACH YOU",
+          "FASTER TEMP PASSPORT"
+        ],
+        "source": "SOURCE: US STATE DEPT",
+        "sticker": "US CITIZENS"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "And check the advisory level first. Level one, normal caution. Level four, do not travel.",
+      "on_screen": "Check the level",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_versus",
+        "left": [
+          "LEVEL 4",
+          "suitcase"
+        ],
+        "right": [
+          "LEVEL 1",
+          "globe"
+        ],
+        "loser": "left",
+        "stamp": "DO NOT TRAVEL",
+        "note": "1 = NORMAL CAUTION",
+        "source": "SOURCE: US STATE DEPT"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "Five minutes before you fly. Save this for your next trip abroad!",
+      "on_screen": "Sign up",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_cta",
+        "cast": [
+          "globe",
+          "passport",
+          "rulebook"
+        ],
+        "sticker": "ENROLL IN STEP",
+        "note": "FREE + EMBASSY ALERTS",
+        "save": "SAVE FOR YOUR NEXT TRIP"
+      }
+    }
+  ]
+}
