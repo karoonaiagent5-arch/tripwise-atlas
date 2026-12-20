@@ -8,14 +8,57 @@
   "gmail_thread_id": "1a290950dc17c028",
   "deadline": "2026-12-20T15:00:00+07:00",
   "videos": [
-    {"video_id": "TWA-20261220-1", "version": 2, "slot": 1, "music": "sneaky", "theme": "pop"},
-    {"video_id": "TWA-20261220-2", "version": 2, "slot": 2, "music": "tropical", "theme": "paper"},
-    {"video_id": "TWA-20261220-3", "version": 1, "slot": 3, "music": "sneaky_glock", "theme": "vintage"}
+    {
+      "video_id": "TWA-20261220-1",
+      "version": 2,
+      "slot": 1,
+      "music": "sneaky",
+      "theme": "pop"
+    },
+    {
+      "video_id": "TWA-20261220-2",
+      "version": 2,
+      "slot": 2,
+      "music": "tropical",
+      "theme": "paper"
+    },
+    {
+      "video_id": "TWA-20261220-3",
+      "version": 1,
+      "slot": 3,
+      "music": "sneaky_glock",
+      "theme": "vintage"
+    }
   ],
   "incidents": [
     "Pre-render check: stamps 'LOST IN THE DARK' (clip 1) and 'MAY NOT BE ENOUGH' (clip 2) were long enough to clip at the frame edge; shortened to 'RISKY' and 'NOT ENOUGH' and versions bumped to v2 before rendering."
   ],
   "reminder_sent": false,
-  "closed": false,
-  "outcome": null
+  "closed": true,
+  "outcome": "APPROVED_ALL_SCHEDULED",
+  "approval_message_id": "1a2911f3853816c7",
+  "approved_at": "2026-12-20T08:44:18+07:00",
+  "scheduled": [
+    {
+      "video_id": "TWA-20261220-1",
+      "version": 2,
+      "slot_time": "2026-12-20T18:00:00+07:00",
+      "youtube_id": "NVF7DzT5034",
+      "facebook_reel_id": "1490400919808369"
+    },
+    {
+      "video_id": "TWA-20261220-2",
+      "version": 2,
+      "slot_time": "2026-12-20T18:40:00+07:00",
+      "youtube_id": "zG4OA3PwJ9w",
+      "facebook_reel_id": "1889503642075148"
+    },
+    {
+      "video_id": "TWA-20261220-3",
+      "version": 1,
+      "slot_time": "2026-12-20T19:00:00+07:00",
+      "youtube_id": "oIwAVvmLyhE",
+      "facebook_reel_id": "2236281677096740"
+    }
+  ]
 }
