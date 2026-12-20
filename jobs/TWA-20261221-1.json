@@ -1,0 +1,166 @@
+{
+  "video_id": "TWA-20261221-1",
+  "version": 1,
+  "status": "SCRIPT_READY",
+  "pillar": "Health & Wellness",
+  "traveler_category": [
+    "solo",
+    "couples",
+    "families",
+    "friends"
+  ],
+  "geographic_scope": "Global (CDC Yellow Book guidance)",
+  "voice": "af_heart",
+  "research": {
+    "verified_on": "2026-12-21",
+    "revalidate_on": "2027-06-21",
+    "facts": [
+      {
+        "claim": "Looking at the horizon gives some protection against motion sickness on ships, buses and cars.",
+        "source": "https://www.cdc.gov/yellow-book/hcp/travel-air-sea/motion-sickness.html",
+        "source_type": "government (CDC Yellow Book)"
+      },
+      {
+        "claim": "Avoiding reading or visual scanning helps reduce motion sickness.",
+        "source": "https://www.cdc.gov/yellow-book/hcp/travel-air-sea/motion-sickness.html",
+        "source_type": "government (CDC Yellow Book)"
+      },
+      {
+        "claim": "Sitting where motion is least, such as away from a ship's bow or near an aircraft's wings, helps.",
+        "source": "https://www.cdc.gov/yellow-book/hcp/travel-air-sea/motion-sickness.html",
+        "source_type": "government (CDC Yellow Book)"
+      },
+      {
+        "claim": "Avoid alcohol and smoking, and don't travel sleep-deprived.",
+        "source": "https://www.cdc.gov/yellow-book/hcp/travel-air-sea/motion-sickness.html",
+        "source_type": "government (CDC Yellow Book)"
+      },
+      {
+        "claim": "Fresh air on the face, music or pleasant scents may help as distractions.",
+        "source": "https://www.cdc.gov/yellow-book/hcp/travel-air-sea/motion-sickness.html",
+        "source_type": "government (CDC Yellow Book)"
+      },
+      {
+        "claim": "Motion sickness medication works best when taken before exposure, not after symptoms start.",
+        "source": "https://www.cdc.gov/yellow-book/hcp/travel-air-sea/motion-sickness.html",
+        "source_type": "government (CDC Yellow Book)"
+      }
+    ],
+    "exceptions": [
+      "Medication choice and dosing are for a doctor or pharmacist; not medical advice."
+    ],
+    "risk_notes": "No drug names or doses in the script; only the timing point from the CDC page."
+  },
+  "publishing": {
+    "youtube_title": "Get carsick or seasick? Where you sit matters #Shorts",
+    "youtube_description": "The CDC Yellow Book says: look at the horizon, avoid reading, and sit where motion is least, near the wings on a plane or away from the front of a ship. Skip alcohol, don't travel sleep-deprived, and get fresh air. If you use motion sickness medicine, it works best taken before the trip, not after you feel sick. Ask a pharmacist or doctor which one suits you.\n\nSource: CDC Yellow Book (cdc.gov)\n\nBetter Tips. Better Trips.\n\n#travel #traveltips #motionsickness #travelhealth",
+    "facebook_caption": "Boat, bus or plane and your stomach says no 🤢 Here's where to sit and what to skip, from the CDC.\n\n#travel #traveltips #motionsickness #travelhealth",
+    "disclosures": [
+      "Narration is AI-generated (synthetic voice). Visuals are original animation."
+    ]
+  },
+  "style": "flat",
+  "disclosure": "Narration is AI-generated (synthetic voice). Visuals are original animation.",
+  "voice_speed": 1.08,
+  "bed_volume": 0.3,
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "Boat trip day, and you always feel sick. Read on your phone to forget it? That makes it worse.",
+      "on_screen": "Feel sick on trips?",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_hook",
+        "hero": "backpack",
+        "context": [
+          "BOAT, BUS, PLANE",
+          "QUEASY?"
+        ],
+        "options": [
+          [
+            "READ YOUR PHONE",
+            "suitcase"
+          ],
+          [
+            "WATCH HORIZON",
+            "globe"
+          ]
+        ],
+        "sticker": "WHERE YOU SIT MATTERS"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "The CDC says look at the horizon, and avoid reading. Your eyes and your balance stay in sync.",
+      "on_screen": "Eyes up",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_versus",
+        "left": [
+          "READING",
+          "suitcase"
+        ],
+        "right": [
+          "HORIZON",
+          "globe"
+        ],
+        "loser": "left",
+        "stamp": "WORSE",
+        "note": "LOOK FAR AWAY",
+        "source": "SOURCE: CDC"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "Sit where motion is least. On a plane, near the wings. On a ship, away from the front.",
+      "on_screen": "Pick your seat",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_list",
+        "hero": "ticket",
+        "expr": "happy",
+        "items": [
+          "PLANE: NEAR WINGS",
+          "SHIP: AWAY FROM BOW"
+        ],
+        "sticker": "BOOK SMART",
+        "source": "SOURCE: CDC"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "Skip alcohol, don't travel short on sleep, and get fresh air. And if you take medicine, take it before you go.",
+      "on_screen": "Before you go",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_rules",
+        "hero": "bottle",
+        "heading": "CALM STOMACH",
+        "checks": [
+          "NO ALCOHOL",
+          "SLEEP WELL",
+          "MEDS BEFORE, NOT AFTER"
+        ],
+        "source": "SOURCE: CDC",
+        "sticker": "ASK A PHARMACIST"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "Eyes up, smart seat, early meds. Save this for your next boat trip!",
+      "on_screen": "Smooth ride",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_cta",
+        "cast": [
+          "backpack",
+          "globe",
+          "ticket"
+        ],
+        "sticker": "EYES ON THE HORIZON",
+        "note": "+ SEAT NEAR THE WINGS",
+        "save": "SAVE FOR YOUR NEXT TRIP"
+      }
+    }
+  ]
+}

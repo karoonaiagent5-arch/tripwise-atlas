@@ -1,0 +1,161 @@
+{
+  "video_id": "TWA-20261221-2",
+  "version": 1,
+  "status": "SCRIPT_READY",
+  "pillar": "Family Travel",
+  "traveler_category": [
+    "solo",
+    "couples",
+    "families",
+    "friends"
+  ],
+  "geographic_scope": "US flights (FAA guidance); airline policies vary",
+  "voice": "af_heart",
+  "research": {
+    "verified_on": "2026-12-21",
+    "revalidate_on": "2027-06-21",
+    "facts": [
+      {
+        "claim": "The FAA does not require child restraint systems (CRS) on commercial airplanes, but strongly recommends a CRS or another FAA-approved device based on the child's weight.",
+        "source": "https://www.faa.gov/faq/does-faa-require-children-commercial-flights-be-child-restraint-systems-crs",
+        "source_type": "government (US Federal Aviation Administration)"
+      },
+      {
+        "claim": "The FAA recommends children be secured in a CRS, not in your lap, for the entire flight.",
+        "source": "https://www.faa.gov/travelers/kids-corner",
+        "source_type": "government (US Federal Aviation Administration)"
+      },
+      {
+        "claim": "Unrestrained lap children are prone to in-flight injuries, particularly during meal service or turbulence.",
+        "source": "https://www.faa.gov/travelers/kids-corner",
+        "source_type": "government (US Federal Aviation Administration)"
+      },
+      {
+        "claim": "Buying a ticket for your child is the only way to guarantee your child can be secured in a CRS on that flight.",
+        "source": "https://www.faa.gov/travelers/kids-corner",
+        "source_type": "government (US Federal Aviation Administration)"
+      },
+      {
+        "claim": "The car seat must have a label saying it is certified for use in aircraft, and the child's weight and size must not exceed the manufacturer's limits.",
+        "source": "https://www.faa.gov/travelers/kids-corner",
+        "source_type": "government (US Federal Aviation Administration)"
+      }
+    ],
+    "exceptions": [
+      "Not required by the FAA; airline policies vary."
+    ],
+    "risk_notes": "States clearly that a CRS is recommended, not required."
+  },
+  "publishing": {
+    "youtube_title": "Baby on your lap for the whole flight? What the FAA says #Shorts",
+    "youtube_description": "The FAA doesn't require a car seat on a plane, but it strongly recommends one. Lap children can get hurt in turbulence or during meal service, and buying your child a seat is the only way to be sure the seat can be used. Check the label says it's certified for use in aircraft, and that your child fits its weight and size limits.\n\nSource: Federal Aviation Administration (faa.gov)\n\nBetter Tips. Better Trips.\n\n#travel #traveltips #familytravel #flyingwithkids",
+    "facebook_caption": "Flying with a little one 👶 Lap or car seat? Here's what the FAA recommends, and the label to check.\n\n#travel #traveltips #familytravel #flyingwithkids",
+    "disclosures": [
+      "Narration is AI-generated (synthetic voice). Visuals are original animation."
+    ]
+  },
+  "style": "flat",
+  "disclosure": "Narration is AI-generated (synthetic voice). Visuals are original animation.",
+  "voice_speed": 1.08,
+  "bed_volume": 0.3,
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "Flying with your toddler. Free on your lap, or a seat of their own? Here's what the FAA says.",
+      "on_screen": "Lap or seat?",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_hook",
+        "hero": "suitcase",
+        "context": [
+          "FLYING WITH KIDS",
+          "UNDER 2?"
+        ],
+        "options": [
+          [
+            "ON YOUR LAP",
+            "backpack"
+          ],
+          [
+            "OWN SEAT",
+            "ticket"
+          ]
+        ],
+        "sticker": "THE FAA RECOMMENDS"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "It's not required, but the FAA strongly recommends a car seat. Lap kids can get hurt in turbulence or meal service.",
+      "on_screen": "Turbulence risk",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_versus",
+        "left": [
+          "ON YOUR LAP",
+          "backpack"
+        ],
+        "right": [
+          "CAR SEAT",
+          "ticket"
+        ],
+        "loser": "left",
+        "stamp": "RISKY",
+        "note": "NOT REQUIRED, RECOMMENDED",
+        "source": "SOURCE: FAA"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "Buying your child a ticket is the only way to be sure the car seat can be used on that flight.",
+      "on_screen": "Book the seat",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_list",
+        "hero": "ticket",
+        "expr": "happy",
+        "items": [
+          "BUY A SEAT",
+          "BRING THE CAR SEAT"
+        ],
+        "sticker": "ONLY GUARANTEE",
+        "source": "SOURCE: FAA"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "Check the label says it's certified for use in aircraft, and that your child fits its weight and size limits.",
+      "on_screen": "Check the label",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_rules",
+        "hero": "rulebook",
+        "heading": "CAR SEAT CHECK",
+        "checks": [
+          "CERTIFIED FOR AIRCRAFT",
+          "WEIGHT LIMIT",
+          "SIZE LIMIT"
+        ],
+        "source": "SOURCE: FAA",
+        "sticker": "READ THE STICKER"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "A little seat, a lot safer. Save this before your family flight!",
+      "on_screen": "Fly safer",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_cta",
+        "cast": [
+          "ticket",
+          "suitcase",
+          "rulebook"
+        ],
+        "sticker": "SEAT, NOT LAP",
+        "note": "+ CHECK THE LABEL",
+        "save": "SAVE FOR YOUR FAMILY FLIGHT"
+      }
+    }
+  ]
+}

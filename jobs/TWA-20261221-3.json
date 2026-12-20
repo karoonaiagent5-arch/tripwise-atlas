@@ -1,0 +1,162 @@
+{
+  "video_id": "TWA-20261221-3",
+  "version": 1,
+  "status": "SCRIPT_READY",
+  "pillar": "Airport Tips",
+  "traveler_category": [
+    "solo",
+    "couples",
+    "families",
+    "friends"
+  ],
+  "geographic_scope": "US airport security (TSA)",
+  "voice": "af_heart",
+  "research": {
+    "verified_on": "2026-12-21",
+    "revalidate_on": "2027-06-21",
+    "facts": [
+      {
+        "claim": "Solid food items (not liquids or gels) can be transported in either your carry-on or checked baggage.",
+        "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/solid-foods",
+        "source_type": "government (US Transportation Security Administration)"
+      },
+      {
+        "claim": "Sandwiches, pies and cakes, and solid cheese are allowed in carry-on bags.",
+        "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/all-list",
+        "source_type": "government (US Transportation Security Administration)"
+      },
+      {
+        "claim": "Peanut butter, jam and jelly, and creamy cheese are allowed in carry-on only at 3.4 oz (100 ml) or less; larger amounts go in checked bags.",
+        "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/all-list",
+        "source_type": "government (US Transportation Security Administration)"
+      },
+      {
+        "claim": "TSA officers may ask you to separate items such as foods and powders from carry-on bags.",
+        "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/solid-foods",
+        "source_type": "government (US Transportation Security Administration)"
+      },
+      {
+        "claim": "The final decision rests with the TSA officer on whether an item is allowed through the checkpoint.",
+        "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/solid-foods",
+        "source_type": "government (US Transportation Security Administration)"
+      }
+    ],
+    "exceptions": [
+      "US TSA checkpoints; other countries and customs have their own food rules."
+    ],
+    "risk_notes": "Item statuses as listed on the TSA 'What Can I Bring' list."
+  },
+  "publishing": {
+    "youtube_title": "Sandwich OK, peanut butter jar not? The TSA food rule #Shorts",
+    "youtube_description": "TSA says solid foods like sandwiches, cakes and solid cheese can go in your carry-on. Spreads like peanut butter, jam and creamy cheese count like liquids: 3.4 oz (100 ml) or less in carry-on, bigger jars in checked bags. Officers may ask you to take food out of your bag, and the officer has the final say.\n\nSource: TSA (tsa.gov)\n\nBetter Tips. Better Trips.\n\n#travel #traveltips #tsa #airport",
+    "facebook_caption": "Packing snacks for the flight 🥪 Your sandwich is fine. That jar of peanut butter? Maybe not. Here's the TSA rule.\n\n#travel #traveltips #tsa #airport",
+    "disclosures": [
+      "Narration is AI-generated (synthetic voice). Visuals are original animation."
+    ]
+  },
+  "style": "flat",
+  "disclosure": "Narration is AI-generated (synthetic voice). Visuals are original animation.",
+  "voice_speed": 1.08,
+  "bed_volume": 0.3,
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "Packing snacks for the flight. A sandwich and a big jar of peanut butter. One of them won't make it.",
+      "on_screen": "Snacks for the flight?",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_hook",
+        "hero": "backpack",
+        "context": [
+          "CARRY-ON SNACKS",
+          "US AIRPORTS"
+        ],
+        "options": [
+          [
+            "SANDWICH",
+            "suitcase"
+          ],
+          [
+            "BIG JAR SPREAD",
+            "bottle"
+          ]
+        ],
+        "sticker": "ONE GETS TAKEN"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "TSA says solid food can go in your carry-on. Sandwiches, cakes, and solid cheese are fine.",
+      "on_screen": "Solid is fine",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_list",
+        "hero": "backpack",
+        "expr": "happy",
+        "items": [
+          "SANDWICHES",
+          "PIES AND CAKES",
+          "SOLID CHEESE"
+        ],
+        "sticker": "CARRY-ON OK",
+        "source": "SOURCE: TSA"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "But spreads like peanut butter, jam, and creamy cheese follow the liquid rule. Over 3.4 ounces goes in your checked bag.",
+      "on_screen": "Spreads = liquid",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_versus",
+        "left": [
+          "BIG JAR",
+          "bottle"
+        ],
+        "right": [
+          "3.4 OZ OR LESS",
+          "backpack"
+        ],
+        "loser": "left",
+        "stamp": "TOO BIG",
+        "note": "BIG JAR = CHECKED BAG",
+        "source": "SOURCE: TSA"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "Officers may ask you to take food out of your bag, and the officer always has the final say.",
+      "on_screen": "At the checkpoint",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_rules",
+        "hero": "rulebook",
+        "heading": "SECURITY LINE",
+        "checks": [
+          "FOOD EASY TO REACH",
+          "SPREADS 3.4 OZ",
+          "OFFICER DECIDES"
+        ],
+        "source": "SOURCE: TSA",
+        "sticker": "PACK ON TOP"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "Solid snacks in, big jars checked. Save this before your next flight!",
+      "on_screen": "Snack smart",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_cta",
+        "cast": [
+          "backpack",
+          "suitcase",
+          "bottle"
+        ],
+        "sticker": "SOLID FOOD OK",
+        "note": "SPREADS: 3.4 OZ MAX",
+        "save": "SAVE FOR YOUR NEXT FLIGHT"
+      }
+    }
+  ]
+}
