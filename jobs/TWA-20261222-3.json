@@ -1,0 +1,156 @@
+{
+  "video_id": "TWA-20261222-3",
+  "version": 1,
+  "status": "SCRIPT_READY",
+  "pillar": "Booking & Money",
+  "traveler_category": [
+    "solo",
+    "couples",
+    "families",
+    "friends"
+  ],
+  "geographic_scope": "Flights covered by US DOT rules; tickets bought directly from the airline",
+  "voice": "af_heart",
+  "research": {
+    "verified_on": "2026-12-22",
+    "revalidate_on": "2027-06-22",
+    "facts": [
+      {
+        "claim": "For tickets purchased at least seven days before a flight's scheduled departure, airlines must either allow passengers to cancel within 24 hours for a full refund without penalty, or allow them to hold the reservation at the quoted price for 24 hours without payment.",
+        "source": "https://www.transportation.gov/individuals/aviation-consumer-protection/buying-ticket",
+        "source_type": "government (US Department of Transportation)"
+      },
+      {
+        "claim": "Airlines are not required to offer both a hold and a refund option.",
+        "source": "https://www.transportation.gov/individuals/aviation-consumer-protection/buying-ticket",
+        "source_type": "government (US Department of Transportation)"
+      },
+      {
+        "claim": "The requirement does not apply to tickets bought through online travel agencies, travel agents or other third-party agents.",
+        "source": "https://www.transportation.gov/individuals/aviation-consumer-protection/buying-ticket",
+        "source_type": "government (US Department of Transportation)"
+      },
+      {
+        "claim": "Advertised fares must include all applicable government taxes and fees and any mandatory carrier-imposed surcharges.",
+        "source": "https://www.transportation.gov/individuals/aviation-consumer-protection/buying-ticket",
+        "source_type": "government (US Department of Transportation)"
+      }
+    ],
+    "exceptions": [
+      "US DOT rule; booked direct with the airline; at least 7 days before departure."
+    ],
+    "risk_notes": "States both conditions (7 days, direct with airline) and that airlines choose hold or refund."
+  },
+  "publishing": {
+    "youtube_title": "Booked a flight and regret it? The 24-hour rule #Shorts",
+    "youtube_description": "Under US DOT rules, if you buy a ticket at least 7 days before departure, the airline must either let you cancel within 24 hours for a full refund, or let you hold the fare for 24 hours without paying. Airlines can choose which one. It doesn't apply to tickets bought through online travel agencies or other third parties.\n\nSource: U.S. Department of Transportation (transportation.gov)\n\nBetter Tips. Better Trips.\n\n#travel #traveltips #cheapflights #flights",
+    "facebook_caption": "Hit 'buy' on a flight and instantly regret it 😬 You may have 24 hours. Here's the DOT rule, and the catch.\n\n#travel #traveltips #flights",
+    "disclosures": [
+      "Narration is AI-generated (synthetic voice). Visuals are original animation."
+    ]
+  },
+  "style": "flat",
+  "disclosure": "Narration is AI-generated (synthetic voice). Visuals are original animation.",
+  "voice_speed": 1.08,
+  "bed_volume": 0.3,
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "You just booked a flight, and right away you regret it. Is your money gone? Maybe not.",
+      "on_screen": "Booking regret?",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_hook",
+        "hero": "ticket",
+        "context": [
+          "JUST BOOKED",
+          "CHANGED YOUR MIND"
+        ],
+        "options": [
+          [
+            "MONEY GONE",
+            "suitcase"
+          ],
+          [
+            "24 HOURS",
+            "rulebook"
+          ]
+        ],
+        "sticker": "THE 24-HOUR RULE"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "Under US DOT rules, the airline must let you cancel within 24 hours for a full refund, or hold the fare for 24 hours.",
+      "on_screen": "The rule",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_list",
+        "hero": "rulebook",
+        "expr": "happy",
+        "items": [
+          "CANCEL: FULL REFUND",
+          "OR HOLD THE FARE"
+        ],
+        "sticker": "AIRLINE PICKS ONE",
+        "source": "SOURCE: US DOT"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "The catch? You must book at least seven days before departure. And it doesn't cover online travel agencies.",
+      "on_screen": "The catch",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_versus",
+        "left": [
+          "TRAVEL AGENCY",
+          "suitcase"
+        ],
+        "right": [
+          "AIRLINE DIRECT",
+          "ticket"
+        ],
+        "loser": "left",
+        "stamp": "NOT COVERED",
+        "note": "BOOK 7+ DAYS AHEAD",
+        "source": "SOURCE: US DOT"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "And the advertised fare must already include taxes and mandatory fees.",
+      "on_screen": "Check the price",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_rules",
+        "hero": "ticket",
+        "heading": "BEFORE YOU BUY",
+        "checks": [
+          "7+ DAYS AHEAD",
+          "BOOK DIRECT",
+          "TAXES INCLUDED"
+        ],
+        "source": "SOURCE: US DOT",
+        "sticker": "READ THE FARE"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "Book direct, book early, and you get a 24 hour safety net. Save this for your next booking!",
+      "on_screen": "Book smart",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_cta",
+        "cast": [
+          "ticket",
+          "rulebook",
+          "suitcase"
+        ],
+        "sticker": "24-HOUR SAFETY NET",
+        "note": "DIRECT + 7 DAYS AHEAD",
+        "save": "SAVE FOR YOUR NEXT BOOKING"
+      }
+    }
+  ]
+}

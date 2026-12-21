@@ -1,0 +1,162 @@
+{
+  "video_id": "TWA-20261222-1",
+  "version": 1,
+  "status": "SCRIPT_READY",
+  "pillar": "Scams & Safety",
+  "traveler_category": [
+    "solo",
+    "couples",
+    "families",
+    "friends"
+  ],
+  "geographic_scope": "Global; FTC consumer guidance",
+  "voice": "af_heart",
+  "research": {
+    "verified_on": "2026-12-22",
+    "revalidate_on": "2027-06-22",
+    "facts": [
+      {
+        "claim": "Scammers search social media for travelers complaining about delays or cancellations and contact them from fake accounts posing as airline customer service.",
+        "source": "https://consumer.ftc.gov/consumer-alerts/2024/07/scammers-impersonate-airline-customer-service-representatives",
+        "source_type": "government (US Federal Trade Commission)"
+      },
+      {
+        "claim": "They ask for information such as a booking confirmation number, phone number or bank account, or send people to spoofed websites.",
+        "source": "https://consumer.ftc.gov/consumer-alerts/2024/07/scammers-impersonate-airline-customer-service-representatives",
+        "source_type": "government (US Federal Trade Commission)"
+      },
+      {
+        "claim": "Contact the airline through its official app, website, chat or phone number, or speak to a customer service representative in person at the airport.",
+        "source": "https://consumer.ftc.gov/consumer-alerts/2024/07/scammers-impersonate-airline-customer-service-representatives",
+        "source_type": "government (US Federal Trade Commission)"
+      },
+      {
+        "claim": "Find the airline's official social media page through its website and look for a verification badge; never give out personal information on social media.",
+        "source": "https://consumer.ftc.gov/consumer-alerts/2024/07/scammers-impersonate-airline-customer-service-representatives",
+        "source_type": "government (US Federal Trade Commission)"
+      },
+      {
+        "claim": "Report impostors at ReportFraud.ftc.gov.",
+        "source": "https://consumer.ftc.gov/consumer-alerts/2024/07/scammers-impersonate-airline-customer-service-representatives",
+        "source_type": "government (US Federal Trade Commission)"
+      }
+    ],
+    "exceptions": [
+      "Applies to any airline; reporting site is for the US."
+    ],
+    "risk_notes": "Scam pattern and tips as described in the FTC alert."
+  },
+  "publishing": {
+    "youtube_title": "Flight cancelled, you complain online, 'the airline' DMs you #Shorts",
+    "youtube_description": "The FTC warns that scammers watch social media for travelers complaining about delays, then message them pretending to be airline customer service. They ask for your booking code, phone number or bank details. Contact the airline only through its official app, website or phone number, or talk to staff at the airport. Never share personal information on social media.\n\nSource: U.S. Federal Trade Commission (consumer.ftc.gov)\n\nBetter Tips. Better Trips.\n\n#travel #traveltips #travelscam #airline",
+    "facebook_caption": "You post about your cancelled flight ✈️ and 'the airline' messages you in minutes. It might not be the airline. Here's what the FTC says.\n\n#travel #traveltips #travelscam #airline",
+    "disclosures": [
+      "Narration is AI-generated (synthetic voice). Visuals are original animation."
+    ]
+  },
+  "style": "flat",
+  "disclosure": "Narration is AI-generated (synthetic voice). Visuals are original animation.",
+  "voice_speed": 1.08,
+  "bed_volume": 0.3,
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "Your flight gets cancelled, so you complain online. Minutes later, the airline messages you. Or does it?",
+      "on_screen": "Airline DM?",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_hook",
+        "hero": "ticket",
+        "context": [
+          "FLIGHT CANCELLED",
+          "YOU POST ONLINE"
+        ],
+        "options": [
+          [
+            "REPLY TO DM",
+            "pin"
+          ],
+          [
+            "OFFICIAL APP",
+            "rulebook"
+          ]
+        ],
+        "sticker": "IT MIGHT BE A SCAM"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "The FTC says scammers watch social media for upset travelers, then pose as airline customer service.",
+      "on_screen": "The trick",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_list",
+        "hero": "pin",
+        "expr": "sad",
+        "items": [
+          "FAKE ACCOUNT",
+          "ASKS BOOKING CODE",
+          "ASKS BANK INFO"
+        ],
+        "sticker": "FAKE AGENT",
+        "source": "SOURCE: FTC"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "They ask for your booking code, phone number, or bank details, or send you to a fake website.",
+      "on_screen": "Don't reply",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_versus",
+        "left": [
+          "REPLY TO DM",
+          "pin"
+        ],
+        "right": [
+          "OFFICIAL APP",
+          "rulebook"
+        ],
+        "loser": "left",
+        "stamp": "SCAM",
+        "note": "NO DETAILS IN DMS",
+        "source": "SOURCE: FTC"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "Contact the airline only through its official app, website, or phone number, or talk to staff at the airport.",
+      "on_screen": "Go direct",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_rules",
+        "hero": "ticket",
+        "heading": "SAFE CONTACT",
+        "checks": [
+          "OFFICIAL APP OR SITE",
+          "AIRPORT DESK",
+          "VERIFIED BADGE"
+        ],
+        "source": "SOURCE: FTC",
+        "sticker": "YOU CALL THEM"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "They message you? You call them. Save this for your next delay!",
+      "on_screen": "Stay safe",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_cta",
+        "cast": [
+          "ticket",
+          "rulebook",
+          "passport"
+        ],
+        "sticker": "YOU CALL THEM",
+        "note": "NEVER SHARE IN DMS",
+        "save": "SAVE FOR YOUR NEXT DELAY"
+      }
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "video_id": "TWA-20261222-2",
+  "version": 1,
+  "status": "SCRIPT_READY",
+  "pillar": "Health & Wellness",
+  "traveler_category": [
+    "solo",
+    "couples",
+    "families",
+    "friends"
+  ],
+  "geographic_scope": "Global (CDC Yellow Book guidance)",
+  "voice": "af_heart",
+  "research": {
+    "verified_on": "2026-12-22",
+    "revalidate_on": "2027-06-22",
+    "facts": [
+      {
+        "claim": "Travelers should never pet, handle or feed unfamiliar animals, domestic or wild, even in captive settings.",
+        "source": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/zoonotic-exposures.html",
+        "source_type": "government (CDC Yellow Book)"
+      },
+      {
+        "claim": "Attacks by domestic animals such as stray dogs and cats are far more common than attacks by wildlife.",
+        "source": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/zoonotic-exposures.html",
+        "source_type": "government (CDC Yellow Book)"
+      },
+      {
+        "claim": "Most monkey injuries occur when people try to touch or feed them; they are known to open backpacks to get food.",
+        "source": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/zoonotic-exposures.html",
+        "source_type": "government (CDC Yellow Book)"
+      },
+      {
+        "claim": "After a bite or scratch, wash the wound with soap and running water for at least 20 minutes.",
+        "source": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/zoonotic-exposures.html",
+        "source_type": "government (CDC Yellow Book)"
+      },
+      {
+        "claim": "Seek professional medical care immediately rather than waiting until returning home, to assess the need for rabies post-exposure treatment.",
+        "source": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/zoonotic-exposures.html",
+        "source_type": "government (CDC Yellow Book)"
+      }
+    ],
+    "exceptions": [
+      "First aid summary only; a clinician decides on rabies treatment."
+    ],
+    "risk_notes": "No treatment details beyond 'see a doctor right away' as the CDC says."
+  },
+  "publishing": {
+    "youtube_title": "Cute street dog abroad wants a pet. Should you? #Shorts",
+    "youtube_description": "The CDC says never pet, handle or feed unfamiliar animals abroad, even in captive settings. Bites from stray dogs and cats are far more common than from wildlife, and monkeys often go for food in your bag. If you're bitten or scratched, wash with soap and running water for at least 20 minutes and see a doctor right away, not when you get home.\n\nSource: CDC Yellow Book (cdc.gov)\n\nBetter Tips. Better Trips.\n\n#travel #traveltips #travelhealth #travelsafety",
+    "facebook_caption": "That cute street dog or friendly monkey 🐒 The CDC says hands off. And if you get bitten, here's what to do first.\n\n#travel #traveltips #travelhealth #travelsafety",
+    "disclosures": [
+      "Narration is AI-generated (synthetic voice). Visuals are original animation."
+    ]
+  },
+  "style": "flat",
+  "disclosure": "Narration is AI-generated (synthetic voice). Visuals are original animation.",
+  "voice_speed": 1.08,
+  "bed_volume": 0.3,
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "A cute street dog walks up to you abroad. Just a quick pet? The CDC says no.",
+      "on_screen": "Quick pet?",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_hook",
+        "hero": "backpack",
+        "context": [
+          "STREET DOG",
+          "CUTE MONKEY"
+        ],
+        "options": [
+          [
+            "QUICK PET",
+            "suitcase"
+          ],
+          [
+            "HANDS OFF",
+            "rulebook"
+          ]
+        ],
+        "sticker": "THE CDC SAYS NO"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "Never pet, handle, or feed unfamiliar animals, even tame looking ones. Stray dogs and cats bite most often.",
+      "on_screen": "Hands off",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_versus",
+        "left": [
+          "PET OR FEED",
+          "suitcase"
+        ],
+        "right": [
+          "KEEP DISTANCE",
+          "rulebook"
+        ],
+        "loser": "left",
+        "stamp": "BITE RISK",
+        "note": "EVEN TAME ONES",
+        "source": "SOURCE: CDC"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "Monkeys go after food, and even open backpacks. Keep snacks out of sight.",
+      "on_screen": "Watch your bag",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_list",
+        "hero": "backpack",
+        "expr": "sad",
+        "items": [
+          "NO FEEDING",
+          "SNACKS HIDDEN"
+        ],
+        "sticker": "MONKEYS STEAL",
+        "source": "SOURCE: CDC"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "Bitten or scratched? Wash with soap and running water for twenty minutes, and see a doctor right away, not back home.",
+      "on_screen": "If bitten",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_rules",
+        "hero": "bottle",
+        "heading": "BITE FIRST AID",
+        "checks": [
+          "SOAP + WATER",
+          "20 MINUTES",
+          "DOCTOR TODAY"
+        ],
+        "source": "SOURCE: CDC",
+        "sticker": "DON'T WAIT"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "Look, don't touch. Save this for your next trip!",
+      "on_screen": "Look, don't touch",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_cta",
+        "cast": [
+          "backpack",
+          "bottle",
+          "rulebook"
+        ],
+        "sticker": "LOOK, DON'T TOUCH",
+        "note": "BITE? WASH 20 MIN",
+        "save": "SAVE FOR YOUR NEXT TRIP"
+      }
+    }
+  ]
+}
