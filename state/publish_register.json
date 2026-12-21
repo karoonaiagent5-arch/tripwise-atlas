@@ -595,6 +595,26 @@
       "state": "SCHEDULED",
       "found_existing": false,
       "publish_at": "2026-12-21T18:00:00+07:00"
+    },
+    "P-TWA-20261221-2-YT-v1": {
+      "status": "done",
+      "at": "2026-12-21T04:11:44+00:00",
+      "mode": "live",
+      "approval_message_id": "1a2961cd7b5110e4",
+      "platform_id": "3nzdHgeMp0k",
+      "privacy": "private",
+      "publish_at": "2026-12-21T11:40:00Z",
+      "found_existing": false
+    },
+    "P-TWA-20261221-2-FB-v1": {
+      "status": "done",
+      "at": "2026-12-21T04:12:14+00:00",
+      "mode": "live",
+      "approval_message_id": "1a2961cd7b5110e4",
+      "platform_id": "2437905610380331",
+      "state": "SCHEDULED",
+      "found_existing": false,
+      "publish_at": "2026-12-21T18:40:00+07:00"
     }
   }
 }
