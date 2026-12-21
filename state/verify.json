@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-20T12:12:57+00:00",
+  "at": "2026-12-21T12:12:54+00:00",
   "items": {
     "P-TWA-20261211-T1-YT-v6": {
       "url": "https://www.youtube.com/shorts/_IF1qgF5NO0",
@@ -945,6 +945,108 @@
           "status": "complete",
           "publish_status": "published",
           "publish_time": "2026-12-20T12:00:26+0000"
+        },
+        "copyright_check_status": {
+          "status": "complete",
+          "matches_found": false
+        }
+      },
+      "error": null
+    },
+    "P-TWA-20261221-1-YT-v1": {
+      "url": "https://www.youtube.com/shorts/7tsjCDsYefY",
+      "privacyStatus": "public",
+      "publishAt": null,
+      "uploadStatus": "processed",
+      "rejectionReason": null,
+      "failureReason": null,
+      "title": "Get carsick or seasick? Where you sit matters #Shorts"
+    },
+    "P-TWA-20261221-1-FB-v1": {
+      "permalink_url": "/reel/931488333323502/",
+      "published": true,
+      "scheduled_publish_time": null,
+      "status": {
+        "video_status": "ready",
+        "uploading_phase": {
+          "status": "complete",
+          "bytes_transferred": 3977943
+        },
+        "processing_phase": {
+          "status": "complete"
+        },
+        "publishing_phase": {
+          "status": "complete",
+          "publish_status": "published",
+          "publish_time": "2026-12-21T11:00:33+0000"
+        },
+        "copyright_check_status": {
+          "status": "complete",
+          "matches_found": false
+        }
+      },
+      "error": null
+    },
+    "P-TWA-20261221-2-YT-v1": {
+      "url": "https://www.youtube.com/shorts/3nzdHgeMp0k",
+      "privacyStatus": "public",
+      "publishAt": null,
+      "uploadStatus": "processed",
+      "rejectionReason": null,
+      "failureReason": null,
+      "title": "Baby on your lap for the whole flight? What the FAA says #Shorts"
+    },
+    "P-TWA-20261221-2-FB-v1": {
+      "permalink_url": "/reel/2437905610380331/",
+      "published": true,
+      "scheduled_publish_time": null,
+      "status": {
+        "video_status": "ready",
+        "uploading_phase": {
+          "status": "complete",
+          "bytes_transferred": 13220411
+        },
+        "processing_phase": {
+          "status": "complete"
+        },
+        "publishing_phase": {
+          "status": "complete",
+          "publish_status": "published",
+          "publish_time": "2026-12-21T11:40:00+0000"
+        },
+        "copyright_check_status": {
+          "status": "complete",
+          "matches_found": false
+        }
+      },
+      "error": null
+    },
+    "P-TWA-20261221-3-YT-v1": {
+      "url": "https://www.youtube.com/shorts/L4dAeXHFj6Q",
+      "privacyStatus": "public",
+      "publishAt": null,
+      "uploadStatus": "processed",
+      "rejectionReason": null,
+      "failureReason": null,
+      "title": "Sandwich OK, peanut butter jar not? The TSA food rule #Shorts"
+    },
+    "P-TWA-20261221-3-FB-v1": {
+      "permalink_url": "/reel/40800062226307902/",
+      "published": true,
+      "scheduled_publish_time": null,
+      "status": {
+        "video_status": "ready",
+        "uploading_phase": {
+          "status": "complete",
+          "bytes_transferred": 8154723
+        },
+        "processing_phase": {
+          "status": "complete"
+        },
+        "publishing_phase": {
+          "status": "complete",
+          "publish_status": "published",
+          "publish_time": "2026-12-21T12:00:01+0000"
         },
         "copyright_check_status": {
           "status": "complete",
