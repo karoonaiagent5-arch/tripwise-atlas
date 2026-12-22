@@ -1,0 +1,157 @@
+{
+  "video_id": "TWA-20261223-1",
+  "version": 1,
+  "status": "SCRIPT_READY",
+  "pillar": "Airport Tips",
+  "traveler_category": [
+    "solo",
+    "couples",
+    "families",
+    "friends"
+  ],
+  "geographic_scope": "US airport security (TSA holiday guidance)",
+  "voice": "af_heart",
+  "research": {
+    "verified_on": "2026-12-23",
+    "revalidate_on": "2027-06-23",
+    "facts": [
+      {
+        "claim": "Wrapped gifts that alarm at screening may have to be unwrapped for inspection; TSA suggests packing gifts unwrapped, using gift bags or boxes, or wrapping at your destination.",
+        "source": "https://www.tsa.gov/news/press/releases/2023/12/12/tsa-urges-passengers-pack-unwrapped-gifts-arrive-early-when",
+        "source_type": "government (US Transportation Security Administration)"
+      },
+      {
+        "claim": "Snow globes count as liquids; those over 3.4 ounces must go in checked bags.",
+        "source": "https://www.tsa.gov/news/press/releases/2023/12/12/tsa-urges-passengers-pack-unwrapped-gifts-arrive-early-when",
+        "source_type": "government (US Transportation Security Administration)"
+      },
+      {
+        "claim": "Liquids and spreadables such as egg nog, wine, maple syrup and preserves over 3.4 ounces belong in checked bags; solid foods like fruitcake, candy canes and chocolates can go in carry-on.",
+        "source": "https://www.tsa.gov/news/press/releases/2023/12/12/tsa-urges-passengers-pack-unwrapped-gifts-arrive-early-when",
+        "source_type": "government (US Transportation Security Administration)"
+      },
+      {
+        "claim": "Arrive at least two hours before domestic flights and three hours before international flights.",
+        "source": "https://www.tsa.gov/news/press/releases/2023/12/12/tsa-urges-passengers-pack-unwrapped-gifts-arrive-early-when",
+        "source_type": "government (US Transportation Security Administration)"
+      }
+    ],
+    "exceptions": [
+      "US TSA checkpoints; the officer decides at the checkpoint."
+    ],
+    "risk_notes": "Holiday guidance as stated in the TSA press release."
+  },
+  "publishing": {
+    "youtube_title": "Flying with wrapped gifts? TSA may unwrap them #Shorts",
+    "youtube_description": "TSA says wrapped gifts that alarm at screening may need to be unwrapped. Pack them unwrapped, use gift bags or boxes, or wrap them when you arrive. Snow globes count as liquids, so big ones go in checked bags, and so do drinks and spreads over 3.4 oz. Arrive 2 hours early for domestic flights and 3 for international.\n\nSource: TSA (tsa.gov)\n\nBetter Tips. Better Trips.\n\n#travel #traveltips #holidaytravel #tsa",
+    "facebook_caption": "Flying home for the holidays with gifts 🎁 Spend an hour wrapping, and security may open them. Here's the TSA tip.\n\n#travel #traveltips #holidaytravel #tsa",
+    "disclosures": [
+      "Narration is AI-generated (synthetic voice). Visuals are original animation."
+    ]
+  },
+  "style": "flat",
+  "disclosure": "Narration is AI-generated (synthetic voice). Visuals are original animation.",
+  "voice_speed": 1.08,
+  "bed_volume": 0.3,
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "Flying home with gifts? You spent an hour wrapping them. Security might open them.",
+      "on_screen": "Wrapped gifts?",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_hook",
+        "hero": "suitcase",
+        "context": [
+          "HOLIDAY FLIGHT",
+          "GIFTS IN CARRY-ON"
+        ],
+        "options": [
+          [
+            "WRAP AT HOME",
+            "backpack"
+          ],
+          [
+            "GIFT BAGS",
+            "rulebook"
+          ]
+        ],
+        "sticker": "TSA MAY UNWRAP"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "TSA says if a wrapped gift alarms, it may have to be unwrapped. Use gift bags or boxes, or wrap it when you arrive.",
+      "on_screen": "Skip the paper",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_versus",
+        "left": [
+          "WRAPPED",
+          "backpack"
+        ],
+        "right": [
+          "GIFT BAG",
+          "rulebook"
+        ],
+        "loser": "left",
+        "stamp": "UNWRAPPED",
+        "note": "WRAP WHEN YOU ARRIVE",
+        "source": "SOURCE: TSA"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "Snow globes count as liquids. Big ones go in your checked bag, and so do drinks and spreads over 3.4 ounces.",
+      "on_screen": "Sneaky liquids",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_list",
+        "hero": "bottle",
+        "expr": "shock",
+        "items": [
+          "SNOW GLOBES",
+          "SYRUP AND JAM",
+          "EGG NOG, WINE"
+        ],
+        "sticker": "OVER 3.4 OZ = CHECK",
+        "source": "SOURCE: TSA"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "Cookies, candy, and chocolate are fine in your carry-on. And arrive two hours early, three for international.",
+      "on_screen": "Fine to carry",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_rules",
+        "hero": "backpack",
+        "heading": "HOLIDAY CARRY-ON",
+        "checks": [
+          "SOLID TREATS OK",
+          "GIFTS UNWRAPPED",
+          "2 HRS EARLY"
+        ],
+        "source": "SOURCE: TSA",
+        "sticker": "3 HRS INTERNATIONAL"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "Bag it, don't wrap it. Save this for your holiday flight!",
+      "on_screen": "Happy travels",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_cta",
+        "cast": [
+          "suitcase",
+          "rulebook",
+          "bottle"
+        ],
+        "sticker": "BAG IT, DON'T WRAP IT",
+        "note": "+ SNOW GLOBES CHECKED",
+        "save": "SAVE FOR YOUR HOLIDAY FLIGHT"
+      }
+    }
+  ]
+}

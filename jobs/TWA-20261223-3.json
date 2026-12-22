@@ -1,0 +1,161 @@
+{
+  "video_id": "TWA-20261223-3",
+  "version": 1,
+  "status": "SCRIPT_READY",
+  "pillar": "Health & Safety",
+  "traveler_category": [
+    "solo",
+    "couples",
+    "families",
+    "friends"
+  ],
+  "geographic_scope": "Global (CDC Yellow Book guidance)",
+  "voice": "af_heart",
+  "research": {
+    "verified_on": "2026-12-23",
+    "revalidate_on": "2027-06-23",
+    "facts": [
+      {
+        "claim": "Motor vehicle crashes are the leading cause of non-natural deaths of US citizens abroad, accounting for 26%.",
+        "source": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/injury-and-death-during-travel.html",
+        "source_type": "government (CDC Yellow Book)"
+      },
+      {
+        "claim": "Travelers should always use seat belts, including in rear seats, and child safety seats.",
+        "source": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/injury-and-death-during-travel.html",
+        "source_type": "government (CDC Yellow Book)"
+      },
+      {
+        "claim": "Whenever possible, ride only in taxis with seat belts and choose the rear seats.",
+        "source": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/injury-and-death-during-travel.html",
+        "source_type": "government (CDC Yellow Book)"
+      },
+      {
+        "claim": "A good-quality helmet can reduce the risk of death by 40% and of severe injury by 70%; the CDC discourages riding motorcycles or motorbikes, including motorbike taxis.",
+        "source": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/injury-and-death-during-travel.html",
+        "source_type": "government (CDC Yellow Book)"
+      },
+      {
+        "claim": "Do not accept rides from an impaired driver.",
+        "source": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/injury-and-death-during-travel.html",
+        "source_type": "government (CDC Yellow Book)"
+      }
+    ],
+    "exceptions": [
+      "General safety guidance; local laws vary."
+    ],
+    "risk_notes": "Statistic (26%) and helmet figures as stated by CDC."
+  },
+  "publishing": {
+    "youtube_title": "Back seat of a taxi abroad: seat belt or no? #Shorts",
+    "youtube_description": "The CDC says car crashes are the top cause of non-natural deaths of US travelers abroad, about 26%. Always buckle up, even in the back seat, and pick taxis that have seat belts. The CDC advises against motorbike taxis; if you do ride, a good helmet cuts the risk of death by 40%. And never ride with a driver who's been drinking.\n\nSource: CDC Yellow Book (cdc.gov)\n\nBetter Tips. Better Trips.\n\n#travel #traveltips #travelsafety #roadsafety",
+    "facebook_caption": "Back seat of a taxi abroad 🚕 Do you buckle up? The CDC says crashes are the #1 cause of non-natural deaths for US travelers abroad.\n\n#travel #traveltips #travelsafety",
+    "disclosures": [
+      "Narration is AI-generated (synthetic voice). Visuals are original animation."
+    ]
+  },
+  "style": "flat",
+  "disclosure": "Narration is AI-generated (synthetic voice). Visuals are original animation.",
+  "voice_speed": 1.08,
+  "bed_volume": 0.3,
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "You hop into the back seat of a taxi abroad. Do you buckle up? Here's why you should.",
+      "on_screen": "Back seat belt?",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_hook",
+        "hero": "suitcase",
+        "context": [
+          "TAXI ABROAD",
+          "BACK SEAT"
+        ],
+        "options": [
+          [
+            "SKIP IT",
+            "backpack"
+          ],
+          [
+            "BUCKLE UP",
+            "rulebook"
+          ]
+        ],
+        "sticker": "THE TOP RISK"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "The CDC says car crashes are the top cause of non-natural deaths of US travelers abroad. About one in four.",
+      "on_screen": "The top risk",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_list",
+        "hero": "globe",
+        "expr": "sad",
+        "items": [
+          "CAR CRASHES",
+          "26% OF DEATHS"
+        ],
+        "sticker": "NUMBER ONE",
+        "source": "SOURCE: CDC"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "So buckle up in every seat, even the back. And pick taxis that actually have seat belts.",
+      "on_screen": "Every seat",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_versus",
+        "left": [
+          "NO BELT",
+          "backpack"
+        ],
+        "right": [
+          "BUCKLED UP",
+          "rulebook"
+        ],
+        "loser": "left",
+        "stamp": "DANGER",
+        "note": "BACK SEAT TOO",
+        "source": "SOURCE: CDC"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "The CDC advises against motorbike taxis. If you ride, a good helmet cuts the risk of death by forty percent. Never ride with a drunk driver.",
+      "on_screen": "Two wheels",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_rules",
+        "hero": "rulebook",
+        "heading": "RIDE SAFER",
+        "checks": [
+          "SEAT BELT ALWAYS",
+          "HELMET ON BIKES",
+          "SOBER DRIVER"
+        ],
+        "source": "SOURCE: CDC",
+        "sticker": "HELMET -40% RISK"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "Two seconds to click. Save this for your next trip!",
+      "on_screen": "Click it",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_cta",
+        "cast": [
+          "suitcase",
+          "rulebook",
+          "globe"
+        ],
+        "sticker": "BUCKLE UP, EVERY SEAT",
+        "note": "+ TAXIS WITH BELTS",
+        "save": "SAVE FOR YOUR NEXT TRIP"
+      }
+    }
+  ]
+}

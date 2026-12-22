@@ -1,0 +1,156 @@
+{
+  "video_id": "TWA-20261223-2",
+  "version": 1,
+  "status": "SCRIPT_READY",
+  "pillar": "Tech & Connectivity",
+  "traveler_category": [
+    "solo",
+    "couples",
+    "families",
+    "friends"
+  ],
+  "geographic_scope": "Global (CISA guidance)",
+  "voice": "af_heart",
+  "research": {
+    "verified_on": "2026-12-23",
+    "revalidate_on": "2027-06-23",
+    "facts": [
+      {
+        "claim": "Do not charge your device in a public USB port without a data blocker, which stops data transfer while still allowing power.",
+        "source": "https://www.cisa.gov/resources-tools/training/protect-physical-security-your-digital-devices",
+        "source_type": "government (US Cybersecurity and Infrastructure Security Agency)"
+      },
+      {
+        "claim": "Plugging into a car's infotainment system can copy your data, and rental cars may expose it to later renters.",
+        "source": "https://www.cisa.gov/resources-tools/training/protect-physical-security-your-digital-devices",
+        "source_type": "government (US Cybersecurity and Infrastructure Security Agency)"
+      },
+      {
+        "claim": "Do not leave your devices unattended, including in a car or hotel room; devices are commonly stolen there.",
+        "source": "https://www.cisa.gov/resources-tools/training/protect-physical-security-your-digital-devices",
+        "source_type": "government (US Cybersecurity and Infrastructure Security Agency)"
+      },
+      {
+        "claim": "Take your device with you when you step away, and watch for people reading your screen over your shoulder in cafes or airports.",
+        "source": "https://www.cisa.gov/resources-tools/training/protect-physical-security-your-digital-devices",
+        "source_type": "government (US Cybersecurity and Infrastructure Security Agency)"
+      }
+    ],
+    "exceptions": [
+      "General device security guidance."
+    ],
+    "risk_notes": "Advice as stated on the CISA page; no claims about specific attacks."
+  },
+  "publishing": {
+    "youtube_title": "Phone at 5% in the airport. Plug into that USB port? #Shorts",
+    "youtube_description": "CISA, the US cybersecurity agency, says don't charge in a public USB port without a data blocker, which lets power through but blocks data. Be careful plugging into a rental car's system too, since it can copy your data. And never leave your phone or laptop alone in a car or hotel room.\n\nSource: CISA (cisa.gov)\n\nBetter Tips. Better Trips.\n\n#travel #traveltips #cybersecurity #traveltech",
+    "facebook_caption": "Phone dying at the airport 🔋 That free USB port looks tempting. Here's what the US cybersecurity agency says first.\n\n#travel #traveltips #cybersecurity #traveltech",
+    "disclosures": [
+      "Narration is AI-generated (synthetic voice). Visuals are original animation."
+    ]
+  },
+  "style": "flat",
+  "disclosure": "Narration is AI-generated (synthetic voice). Visuals are original animation.",
+  "voice_speed": 1.08,
+  "bed_volume": 0.3,
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "Your phone is at five percent in the airport. There's a free USB port right there. Plug in?",
+      "on_screen": "Free USB port?",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_hook",
+        "hero": "powerbank",
+        "context": [
+          "PHONE AT 5%",
+          "AIRPORT USB PORT"
+        ],
+        "options": [
+          [
+            "PLUG IN",
+            "pin"
+          ],
+          [
+            "OWN CHARGER",
+            "powerbank"
+          ]
+        ],
+        "sticker": "THINK FIRST"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "CISA, the US cyber agency, says don't use a public USB port without a data blocker. It lets power in, but not data.",
+      "on_screen": "Block the data",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_versus",
+        "left": [
+          "PUBLIC USB",
+          "pin"
+        ],
+        "right": [
+          "DATA BLOCKER",
+          "powerbank"
+        ],
+        "loser": "left",
+        "stamp": "RISKY",
+        "note": "POWER IN, DATA OUT",
+        "source": "SOURCE: CISA"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "Rental car? Plugging your phone into its system can copy your data for the next renter.",
+      "on_screen": "Rental cars too",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_list",
+        "hero": "suitcase",
+        "expr": "shock",
+        "items": [
+          "CAR SCREEN SYNC",
+          "SAVED CONTACTS"
+        ],
+        "sticker": "CHARGE ONLY",
+        "source": "SOURCE: CISA"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "And never leave your phone or laptop alone in a car or hotel room. Take it with you, and watch who's looking at your screen.",
+      "on_screen": "Keep it close",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_rules",
+        "hero": "backpack",
+        "heading": "DEVICE SAFETY",
+        "checks": [
+          "NOT LEFT IN CAR",
+          "NOT LEFT IN ROOM",
+          "SCREEN PRIVATE"
+        ],
+        "source": "SOURCE: CISA",
+        "sticker": "TAKE IT WITH YOU"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "Your power, your data. Save this for your next trip!",
+      "on_screen": "Charge smart",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_cta",
+        "cast": [
+          "powerbank",
+          "backpack",
+          "suitcase"
+        ],
+        "sticker": "USE A DATA BLOCKER",
+        "note": "OR YOUR OWN POWER BANK",
+        "save": "SAVE FOR YOUR NEXT TRIP"
+      }
+    }
+  ]
+}
