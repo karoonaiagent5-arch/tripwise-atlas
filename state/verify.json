@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-22T12:13:10+00:00",
+  "at": "2026-12-23T12:13:10+00:00",
   "items": {
     "P-TWA-20261211-T1-YT-v6": {
       "url": "https://www.youtube.com/shorts/_IF1qgF5NO0",
@@ -1149,6 +1149,108 @@
           "status": "complete",
           "publish_status": "published",
           "publish_time": "2026-12-22T12:00:06+0000"
+        },
+        "copyright_check_status": {
+          "status": "complete",
+          "matches_found": false
+        }
+      },
+      "error": null
+    },
+    "P-TWA-20261223-1-YT-v1": {
+      "url": "https://www.youtube.com/shorts/47YKBhbg8ik",
+      "privacyStatus": "public",
+      "publishAt": null,
+      "uploadStatus": "processed",
+      "rejectionReason": null,
+      "failureReason": null,
+      "title": "Flying with wrapped gifts? TSA may unwrap them #Shorts"
+    },
+    "P-TWA-20261223-1-FB-v1": {
+      "permalink_url": "/reel/1113302241725777/",
+      "published": true,
+      "scheduled_publish_time": null,
+      "status": {
+        "video_status": "ready",
+        "uploading_phase": {
+          "status": "complete",
+          "bytes_transferred": 7547474
+        },
+        "processing_phase": {
+          "status": "complete"
+        },
+        "publishing_phase": {
+          "status": "complete",
+          "publish_status": "published",
+          "publish_time": "2026-12-23T11:00:01+0000"
+        },
+        "copyright_check_status": {
+          "status": "complete",
+          "matches_found": false
+        }
+      },
+      "error": null
+    },
+    "P-TWA-20261223-2-YT-v1": {
+      "url": "https://www.youtube.com/shorts/nB-xkOlX49Y",
+      "privacyStatus": "public",
+      "publishAt": null,
+      "uploadStatus": "processed",
+      "rejectionReason": null,
+      "failureReason": null,
+      "title": "Phone at 5% in the airport. Plug into that USB port? #Shorts"
+    },
+    "P-TWA-20261223-2-FB-v1": {
+      "permalink_url": "/reel/1903377701095391/",
+      "published": true,
+      "scheduled_publish_time": null,
+      "status": {
+        "video_status": "ready",
+        "uploading_phase": {
+          "status": "complete",
+          "bytes_transferred": 3984191
+        },
+        "processing_phase": {
+          "status": "complete"
+        },
+        "publishing_phase": {
+          "status": "complete",
+          "publish_status": "published",
+          "publish_time": "2026-12-23T11:40:01+0000"
+        },
+        "copyright_check_status": {
+          "status": "complete",
+          "matches_found": false
+        }
+      },
+      "error": null
+    },
+    "P-TWA-20261223-3-YT-v1": {
+      "url": "https://www.youtube.com/shorts/SKAO9RELyeQ",
+      "privacyStatus": "public",
+      "publishAt": null,
+      "uploadStatus": "processed",
+      "rejectionReason": null,
+      "failureReason": null,
+      "title": "Back seat of a taxi abroad: seat belt or no? #Shorts"
+    },
+    "P-TWA-20261223-3-FB-v1": {
+      "permalink_url": "/reel/2261794131066841/",
+      "published": true,
+      "scheduled_publish_time": null,
+      "status": {
+        "video_status": "ready",
+        "uploading_phase": {
+          "status": "complete",
+          "bytes_transferred": 13574056
+        },
+        "processing_phase": {
+          "status": "complete"
+        },
+        "publishing_phase": {
+          "status": "complete",
+          "publish_status": "published",
+          "publish_time": "2026-12-23T12:00:22+0000"
         },
         "copyright_check_status": {
           "status": "complete",
