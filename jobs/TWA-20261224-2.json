@@ -1,0 +1,162 @@
+{
+  "video_id": "TWA-20261224-2",
+  "version": 1,
+  "status": "SCRIPT_READY",
+  "pillar": "Tech & Connectivity",
+  "traveler_category": [
+    "solo",
+    "couples",
+    "families",
+    "friends"
+  ],
+  "geographic_scope": "EU/EEA mobile subscribers traveling in the EU/EEA",
+  "voice": "af_heart",
+  "research": {
+    "verified_on": "2026-12-24",
+    "revalidate_on": "2027-06-24",
+    "facts": [
+      {
+        "claim": "Under roam like at home, you don't pay additional charges to use your mobile phone in another EU country; calls, texts and data are charged at domestic rates.",
+        "source": "https://europa.eu/youreurope/citizens/consumers/internet-telecoms/mobile-roaming-costs/index_en.htm",
+        "source_type": "government (European Union, Your Europe)"
+      },
+      {
+        "claim": "Roam like at home also applies in Iceland, Liechtenstein and Norway.",
+        "source": "https://europa.eu/youreurope/citizens/consumers/internet-telecoms/mobile-roaming-costs/index_en.htm",
+        "source_type": "government (European Union, Your Europe)"
+      },
+      {
+        "claim": "Operators may apply limits on how much data you can use at domestic prices (fair use).",
+        "source": "https://europa.eu/youreurope/citizens/consumers/internet-telecoms/mobile-roaming-costs/index_en.htm",
+        "source_type": "government (European Union, Your Europe)"
+      },
+      {
+        "claim": "On ships and planes using satellite networks, EU roaming rules no longer apply and you can be charged.",
+        "source": "https://europa.eu/youreurope/citizens/consumers/internet-telecoms/mobile-roaming-costs/index_en.htm",
+        "source_type": "government (European Union, Your Europe)"
+      },
+      {
+        "claim": "Roaming outside the EU/EEA can be expensive; check with your provider.",
+        "source": "https://europa.eu/youreurope/citizens/consumers/internet-telecoms/mobile-roaming-costs/index_en.htm",
+        "source_type": "government (European Union, Your Europe)"
+      }
+    ],
+    "exceptions": [
+      "For EU/EEA phone plans; non-EU SIMs follow their own roaming fees."
+    ],
+    "risk_notes": "Covers only what the Your Europe page states; no price figures used."
+  },
+  "publishing": {
+    "youtube_title": "EU phone plan, trip to another EU country: roaming fees? #Shorts",
+    "youtube_description": "Under the EU's roam like at home rules, using your EU phone plan in another EU country costs the same as at home, and it also works in Iceland, Liechtenstein and Norway. Your operator can set a fair-use data limit. But on ferries and planes using satellite networks, EU rules don't apply and you can be charged.\n\nSource: Your Europe (europa.eu)\n\nBetter Tips. Better Trips.\n\n#travel #traveltips #europe #roaming",
+    "facebook_caption": "EU phone plan, weekend in another EU country 📱 Do you pay roaming? Here's the rule, and the one place it doesn't apply.\n\n#travel #traveltips #europe #roaming",
+    "disclosures": [
+      "Narration is AI-generated (synthetic voice). Visuals are original animation."
+    ]
+  },
+  "style": "flat",
+  "disclosure": "Narration is AI-generated (synthetic voice). Visuals are original animation.",
+  "voice_speed": 1.08,
+  "bed_volume": 0.3,
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "You have an EU phone plan and you're heading to another EU country. Turn off data to avoid roaming fees?",
+      "on_screen": "Roaming fees?",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_hook",
+        "hero": "powerbank",
+        "context": [
+          "EU PHONE PLAN",
+          "TRIP IN THE EU"
+        ],
+        "options": [
+          [
+            "DATA OFF",
+            "suitcase"
+          ],
+          [
+            "USE IT",
+            "globe"
+          ]
+        ],
+        "sticker": "ROAM LIKE AT HOME"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "Under EU rules, calls, texts, and data cost the same as at home. It also works in Iceland, Liechtenstein, and Norway.",
+      "on_screen": "Same as home",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_list",
+        "hero": "globe",
+        "expr": "happy",
+        "items": [
+          "CALLS",
+          "TEXTS",
+          "DATA"
+        ],
+        "sticker": "HOME PRICES",
+        "source": "SOURCE: EUROPA.EU"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "But on ferries and planes using satellite networks, EU rules don't apply, and you can be charged.",
+      "on_screen": "The catch",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_versus",
+        "left": [
+          "SHIP / PLANE",
+          "suitcase"
+        ],
+        "right": [
+          "ON LAND",
+          "globe"
+        ],
+        "loser": "left",
+        "stamp": "CHARGED",
+        "note": "SATELLITE NETWORKS",
+        "source": "SOURCE: EUROPA.EU"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "Your operator can set a fair use data limit. And outside the EU, roaming can be expensive. Check before you go.",
+      "on_screen": "Check your plan",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_rules",
+        "hero": "rulebook",
+        "heading": "BEFORE YOU GO",
+        "checks": [
+          "FAIR USE LIMIT",
+          "SHIP MODE OFF",
+          "NON-EU = CHECK"
+        ],
+        "source": "SOURCE: EUROPA.EU",
+        "sticker": "ASK YOUR OPERATOR"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "Roam like at home, but not at sea. Save this for your next Europe trip!",
+      "on_screen": "Stay connected",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_cta",
+        "cast": [
+          "powerbank",
+          "globe",
+          "rulebook"
+        ],
+        "sticker": "ROAM LIKE AT HOME",
+        "note": "NOT ON SHIPS OR PLANES",
+        "save": "SAVE FOR YOUR EUROPE TRIP"
+      }
+    }
+  ]
+}

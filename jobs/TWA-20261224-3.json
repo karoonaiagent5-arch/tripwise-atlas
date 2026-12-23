@@ -1,0 +1,157 @@
+{
+  "video_id": "TWA-20261224-3",
+  "version": 1,
+  "status": "SCRIPT_READY",
+  "pillar": "Customs & Borders",
+  "traveler_category": [
+    "solo",
+    "couples",
+    "families",
+    "friends"
+  ],
+  "geographic_scope": "Travelers entering the United States (CBP)",
+  "voice": "af_heart",
+  "research": {
+    "verified_on": "2026-12-24",
+    "revalidate_on": "2027-06-24",
+    "facts": [
+      {
+        "claim": "All travelers entering the United States are required to declare meats, fruits, vegetables, plants, seeds, soil and animals.",
+        "source": "https://www.cbp.gov/travel/clearing-cbp/bringing-agricultural-products-united-states",
+        "source_type": "government (US Customs and Border Protection)"
+      },
+      {
+        "claim": "Many fresh, dried and some canned meats and meat byproducts are prohibited entry into the United States.",
+        "source": "https://www.cbp.gov/travel/clearing-cbp/bringing-agricultural-products-united-states",
+        "source_type": "government (US Customs and Border Protection)"
+      },
+      {
+        "claim": "CBP agriculture specialists at ports of entry determine if declared items meet US entry requirements.",
+        "source": "https://www.cbp.gov/travel/clearing-cbp/bringing-agricultural-products-united-states",
+        "source_type": "government (US Customs and Border Protection)"
+      },
+      {
+        "claim": "Penalties for not declaring may range up to $1,000 per first-time offense for non-commercial quantities; undeclared prohibited items are confiscated and disposed of.",
+        "source": "https://www.cbp.gov/travel/clearing-cbp/bringing-agricultural-products-united-states",
+        "source_type": "government (US Customs and Border Protection)"
+      }
+    ],
+    "exceptions": [
+      "US entry rules; other countries have their own customs rules."
+    ],
+    "risk_notes": "Does not claim declaring avoids penalties; only that CBP checks declared items."
+  },
+  "publishing": {
+    "youtube_title": "Bringing snacks from abroad into the US? Declare them #Shorts",
+    "youtube_description": "US Customs and Border Protection says all travelers must declare meats, fruits, vegetables, plants, seeds, soil and animals. Many meats, even dried or some canned, aren't allowed in. CBP specialists check what you declare. Skip it and the penalty can be up to $1,000 for a first offense.\n\nSource: U.S. Customs and Border Protection (cbp.gov)\n\nBetter Tips. Better Trips.\n\n#travel #traveltips #customs #usa",
+    "facebook_caption": "Grandma's homemade sausage and some fresh fruit in your bag 🍎 Flying into the US? Here's the customs rule, and the fine.\n\n#travel #traveltips #customs",
+    "disclosures": [
+      "Narration is AI-generated (synthetic voice). Visuals are original animation."
+    ]
+  },
+  "style": "flat",
+  "disclosure": "Narration is AI-generated (synthetic voice). Visuals are original animation.",
+  "voice_speed": 1.08,
+  "bed_volume": 0.3,
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "Flying into the US with some fruit and dried sausage from home. Just a snack, no need to mention it, right?",
+      "on_screen": "Snacks at customs?",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_hook",
+        "hero": "suitcase",
+        "context": [
+          "ENTERING THE US",
+          "FOOD IN YOUR BAG"
+        ],
+        "options": [
+          [
+            "SAY NOTHING",
+            "backpack"
+          ],
+          [
+            "DECLARE IT",
+            "rulebook"
+          ]
+        ],
+        "sticker": "UP TO $1,000"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "US Customs says every traveler must declare meat, fruit, vegetables, plants, seeds, soil, and animals.",
+      "on_screen": "Declare it all",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_list",
+        "hero": "rulebook",
+        "expr": "happy",
+        "items": [
+          "MEAT",
+          "FRUIT AND VEG",
+          "PLANTS AND SEEDS"
+        ],
+        "sticker": "EVERY TRAVELER",
+        "source": "SOURCE: US CBP"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "Many meats are banned, even dried or some canned ones. Hide them, and the fine can be up to a thousand dollars.",
+      "on_screen": "Don't hide it",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_versus",
+        "left": [
+          "SAY NOTHING",
+          "backpack"
+        ],
+        "right": [
+          "DECLARE",
+          "rulebook"
+        ],
+        "loser": "left",
+        "stamp": "$1,000 FINE",
+        "note": "FIRST OFFENSE",
+        "source": "SOURCE: US CBP"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "Declare it, and a CBP specialist checks if it's allowed. If not, it stays at the border.",
+      "on_screen": "At the border",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_rules",
+        "hero": "passport",
+        "heading": "CUSTOMS FORM",
+        "checks": [
+          "TICK FOOD: YES",
+          "SHOW THE ITEM",
+          "OFFICER DECIDES"
+        ],
+        "source": "SOURCE: US CBP",
+        "sticker": "WHEN IN DOUBT, DECLARE"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "When in doubt, declare it. Save this for your next trip to the US!",
+      "on_screen": "Declare it",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_cta",
+        "cast": [
+          "suitcase",
+          "rulebook",
+          "passport"
+        ],
+        "sticker": "WHEN IN DOUBT, DECLARE",
+        "note": "MEAT, FRUIT, PLANTS",
+        "save": "SAVE FOR YOUR US TRIP"
+      }
+    }
+  ]
+}

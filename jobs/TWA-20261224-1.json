@@ -1,0 +1,161 @@
+{
+  "video_id": "TWA-20261224-1",
+  "version": 1,
+  "status": "SCRIPT_READY",
+  "pillar": "Health & Safety",
+  "traveler_category": [
+    "solo",
+    "couples",
+    "families",
+    "friends"
+  ],
+  "geographic_scope": "Global (CDC Yellow Book guidance)",
+  "voice": "af_heart",
+  "research": {
+    "verified_on": "2026-12-24",
+    "revalidate_on": "2027-06-24",
+    "facts": [
+      {
+        "claim": "Drowning is a leading cause of injury death to US citizens visiting countries where water recreation is a major activity.",
+        "source": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/injury-and-death-during-travel.html",
+        "source_type": "government (CDC Yellow Book)"
+      },
+      {
+        "claim": "Travelers should not swim alone or in unfamiliar waters.",
+        "source": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/injury-and-death-during-travel.html",
+        "source_type": "government (CDC Yellow Book)"
+      },
+      {
+        "claim": "Children and weak swimmers should always wear a lifejacket whenever boating.",
+        "source": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/injury-and-death-during-travel.html",
+        "source_type": "government (CDC Yellow Book)"
+      },
+      {
+        "claim": "An adult with swimming skills should stay within arm's length of infants and toddlers near pools or other water.",
+        "source": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/injury-and-death-during-travel.html",
+        "source_type": "government (CDC Yellow Book)"
+      },
+      {
+        "claim": "Rip currents can be especially dangerous.",
+        "source": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/injury-and-death-during-travel.html",
+        "source_type": "government (CDC Yellow Book)"
+      }
+    ],
+    "exceptions": [
+      "General safety guidance; follow local beach warnings."
+    ],
+    "risk_notes": "Advice as listed by CDC; no rip-current escape technique claimed."
+  },
+  "publishing": {
+    "youtube_title": "Empty beach, nobody around. Quick swim alone? #Shorts",
+    "youtube_description": "The CDC says drowning is a leading cause of injury death for US travelers in places where water activities are big. Don't swim alone or in unfamiliar water, rip currents can be especially dangerous. Kids and weak swimmers should wear a life jacket on boats, and keep toddlers within arm's reach near any water.\n\nSource: CDC Yellow Book (cdc.gov)\n\nBetter Tips. Better Trips.\n\n#travel #traveltips #beach #travelsafety",
+    "facebook_caption": "Perfect empty beach 🏖️ and no one else around. Quick solo swim? Here's what the CDC says first.\n\n#travel #traveltips #beach #travelsafety",
+    "disclosures": [
+      "Narration is AI-generated (synthetic voice). Visuals are original animation."
+    ]
+  },
+  "style": "flat",
+  "disclosure": "Narration is AI-generated (synthetic voice). Visuals are original animation.",
+  "voice_speed": 1.08,
+  "bed_volume": 0.3,
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "A perfect empty beach, and nobody else around. Quick swim on your own? Wait.",
+      "on_screen": "Swim alone?",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_hook",
+        "hero": "backpack",
+        "context": [
+          "EMPTY BEACH",
+          "NOBODY AROUND"
+        ],
+        "options": [
+          [
+            "SWIM ALONE",
+            "suitcase"
+          ],
+          [
+            "BUDDY UP",
+            "rulebook"
+          ]
+        ],
+        "sticker": "READ THIS FIRST"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "The CDC says drowning is a leading cause of injury death for US travelers where water sports are popular.",
+      "on_screen": "Real risk",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_list",
+        "hero": "globe",
+        "expr": "sad",
+        "items": [
+          "DROWNING",
+          "TOP INJURY RISK"
+        ],
+        "sticker": "BEACH DESTINATIONS",
+        "source": "SOURCE: CDC"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "Don't swim alone, or in water you don't know. Rip currents can be especially dangerous.",
+      "on_screen": "Not alone",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_versus",
+        "left": [
+          "ALONE",
+          "suitcase"
+        ],
+        "right": [
+          "WITH A BUDDY",
+          "rulebook"
+        ],
+        "loser": "left",
+        "stamp": "DANGER",
+        "note": "WATCH FOR RIP CURRENTS",
+        "source": "SOURCE: CDC"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "Kids and weak swimmers wear a life jacket on boats. And keep toddlers within arm's reach near any water.",
+      "on_screen": "Family rules",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_rules",
+        "hero": "rulebook",
+        "heading": "WATER SAFETY",
+        "checks": [
+          "NEVER SWIM ALONE",
+          "LIFE JACKET ON BOATS",
+          "TODDLERS: ARM'S REACH"
+        ],
+        "source": "SOURCE: CDC",
+        "sticker": "KNOWN WATERS ONLY"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "Swim smart, swim together. Save this for your beach trip!",
+      "on_screen": "Swim smart",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_cta",
+        "cast": [
+          "backpack",
+          "rulebook",
+          "globe"
+        ],
+        "sticker": "NEVER SWIM ALONE",
+        "note": "+ LIFE JACKETS FOR KIDS",
+        "save": "SAVE FOR YOUR BEACH TRIP"
+      }
+    }
+  ]
+}
