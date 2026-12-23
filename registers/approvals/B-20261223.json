@@ -8,12 +8,32 @@
   "gmail_thread_id": "1a2a0001152908a5",
   "deadline": "2026-12-23T15:00:00+07:00",
   "videos": [
-    {"video_id": "TWA-20261223-1", "version": 1, "slot": 1, "music": "futurebass", "theme": "pop"},
-    {"video_id": "TWA-20261223-2", "version": 1, "slot": 2, "music": "sneaky_clar", "theme": "paper"},
-    {"video_id": "TWA-20261223-3", "version": 1, "slot": 3, "music": "sneaky_lofi", "theme": "vintage"}
+    {
+      "video_id": "TWA-20261223-1",
+      "version": 1,
+      "slot": 1,
+      "music": "futurebass",
+      "theme": "pop"
+    },
+    {
+      "video_id": "TWA-20261223-2",
+      "version": 1,
+      "slot": 2,
+      "music": "sneaky_clar",
+      "theme": "paper"
+    },
+    {
+      "video_id": "TWA-20261223-3",
+      "version": 1,
+      "slot": 3,
+      "music": "sneaky_lofi",
+      "theme": "vintage"
+    }
   ],
   "incidents": [],
-  "reminder_sent": false,
+  "reminder_sent": true,
   "closed": false,
-  "outcome": null
+  "outcome": null,
+  "reminder_message_id": "1a2a184e565435cb",
+  "reminder_at": "2026-12-23T13:10:00+07:00"
 }
