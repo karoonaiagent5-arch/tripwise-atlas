@@ -1,6 +1,6 @@
 {
   "video_id": "TWA-20261225-2",
-  "version": 1,
+  "version": 2,
   "status": "SCRIPT_READY",
   "pillar": "Booking & Money",
   "traveler_category": [
@@ -133,7 +133,7 @@
           "TAXES BEFORE PAY"
         ],
         "source": "SOURCE: FTC",
-        "sticker": "COMPARE TOTALS"
+        "sticker": "TOTAL PRICE"
       }
     },
     {
