@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-23T12:13:10+00:00",
+  "at": "2026-12-24T12:13:13+00:00",
   "items": {
     "P-TWA-20261211-T1-YT-v6": {
       "url": "https://www.youtube.com/shorts/_IF1qgF5NO0",
@@ -1251,6 +1251,108 @@
           "status": "complete",
           "publish_status": "published",
           "publish_time": "2026-12-23T12:00:22+0000"
+        },
+        "copyright_check_status": {
+          "status": "complete",
+          "matches_found": false
+        }
+      },
+      "error": null
+    },
+    "P-TWA-20261224-1-YT-v2": {
+      "url": "https://www.youtube.com/shorts/9WQF_5dvXDo",
+      "privacyStatus": "public",
+      "publishAt": null,
+      "uploadStatus": "processed",
+      "rejectionReason": null,
+      "failureReason": null,
+      "title": "Empty beach, nobody around. Quick swim alone? #Shorts"
+    },
+    "P-TWA-20261224-1-FB-v2": {
+      "permalink_url": "/reel/2136581160443627/",
+      "published": true,
+      "scheduled_publish_time": null,
+      "status": {
+        "video_status": "ready",
+        "uploading_phase": {
+          "status": "complete",
+          "bytes_transferred": 3801922
+        },
+        "processing_phase": {
+          "status": "complete"
+        },
+        "publishing_phase": {
+          "status": "complete",
+          "publish_status": "published",
+          "publish_time": "2026-12-24T11:00:01+0000"
+        },
+        "copyright_check_status": {
+          "status": "complete",
+          "matches_found": false
+        }
+      },
+      "error": null
+    },
+    "P-TWA-20261224-2-YT-v1": {
+      "url": "https://www.youtube.com/shorts/cfTmFv4Eusc",
+      "privacyStatus": "public",
+      "publishAt": null,
+      "uploadStatus": "processed",
+      "rejectionReason": null,
+      "failureReason": null,
+      "title": "EU phone plan, trip to another EU country: roaming fees? #Shorts"
+    },
+    "P-TWA-20261224-2-FB-v1": {
+      "permalink_url": "/reel/1537176801712818/",
+      "published": true,
+      "scheduled_publish_time": null,
+      "status": {
+        "video_status": "ready",
+        "uploading_phase": {
+          "status": "complete",
+          "bytes_transferred": 15062956
+        },
+        "processing_phase": {
+          "status": "complete"
+        },
+        "publishing_phase": {
+          "status": "complete",
+          "publish_status": "published",
+          "publish_time": "2026-12-24T11:40:01+0000"
+        },
+        "copyright_check_status": {
+          "status": "complete",
+          "matches_found": false
+        }
+      },
+      "error": null
+    },
+    "P-TWA-20261224-3-YT-v1": {
+      "url": "https://www.youtube.com/shorts/UJMSIb12Rjg",
+      "privacyStatus": "public",
+      "publishAt": null,
+      "uploadStatus": "processed",
+      "rejectionReason": null,
+      "failureReason": null,
+      "title": "Bringing snacks from abroad into the US? Declare them #Shorts"
+    },
+    "P-TWA-20261224-3-FB-v1": {
+      "permalink_url": "/reel/1542775271065355/",
+      "published": true,
+      "scheduled_publish_time": null,
+      "status": {
+        "video_status": "ready",
+        "uploading_phase": {
+          "status": "complete",
+          "bytes_transferred": 7798620
+        },
+        "processing_phase": {
+          "status": "complete"
+        },
+        "publishing_phase": {
+          "status": "complete",
+          "publish_status": "published",
+          "publish_time": "2026-12-24T12:00:01+0000"
         },
         "copyright_check_status": {
           "status": "complete",
