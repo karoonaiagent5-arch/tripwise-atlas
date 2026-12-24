@@ -34,7 +34,32 @@
     "TWA-20261224-1 v1: sticker 'KNOWN WATERS ONLY' clipped at the right frame edge; shortened to 'KNOWN WATERS' and re-rendered as v2."
   ],
   "reminder_sent": true,
-  "closed": false,
-  "outcome": null,
-  "reminder_at": "2026-12-24T13:10:00+07:00"
+  "closed": true,
+  "outcome": "APPROVED_ALL_SCHEDULED",
+  "reminder_at": "2026-12-24T13:10:00+07:00",
+  "approval_message_id": "1a2a6d6aeebe1296",
+  "approved_at": "2026-12-24T13:56:44+07:00",
+  "scheduled": [
+    {
+      "video_id": "TWA-20261224-1",
+      "version": 2,
+      "slot_time": "2026-12-24T18:00:00+07:00",
+      "youtube_id": "9WQF_5dvXDo",
+      "facebook_reel_id": "2136581160443627"
+    },
+    {
+      "video_id": "TWA-20261224-2",
+      "version": 1,
+      "slot_time": "2026-12-24T18:40:00+07:00",
+      "youtube_id": "cfTmFv4Eusc",
+      "facebook_reel_id": "1537176801712818"
+    },
+    {
+      "video_id": "TWA-20261224-3",
+      "version": 1,
+      "slot_time": "2026-12-24T19:00:00+07:00",
+      "youtube_id": "UJMSIb12Rjg",
+      "facebook_reel_id": "1542775271065355"
+    }
+  ]
 }
