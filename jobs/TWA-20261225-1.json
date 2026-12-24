@@ -1,0 +1,162 @@
+{
+  "video_id": "TWA-20261225-1",
+  "version": 1,
+  "status": "SCRIPT_READY",
+  "pillar": "Visas & Entry",
+  "traveler_category": [
+    "solo",
+    "couples",
+    "families",
+    "friends"
+  ],
+  "geographic_scope": "Visitors to the UK (GOV.UK); depends on nationality",
+  "voice": "af_heart",
+  "research": {
+    "verified_on": "2026-12-25",
+    "revalidate_on": "2027-06-25",
+    "facts": [
+      {
+        "claim": "Most visitors to the UK need an ETA or a visa; people from Europe, the USA, Australia, Canada and certain other countries usually need an ETA.",
+        "source": "https://www.gov.uk/eta",
+        "source_type": "government (UK Government, GOV.UK)"
+      },
+      {
+        "claim": "An ETA costs £20 and lets you travel to the UK for tourism, visiting family and certain other reasons, for up to 6 months.",
+        "source": "https://www.gov.uk/eta",
+        "source_type": "government (UK Government, GOV.UK)"
+      },
+      {
+        "claim": "You need one if you pass through UK passport control while transiting.",
+        "source": "https://www.gov.uk/eta",
+        "source_type": "government (UK Government, GOV.UK)"
+      },
+      {
+        "claim": "British and Irish passport holders do not need an ETA.",
+        "source": "https://www.gov.uk/eta",
+        "source_type": "government (UK Government, GOV.UK)"
+      },
+      {
+        "claim": "Other websites may charge more; avoid sites imitating government services. An ETA does not guarantee entry.",
+        "source": "https://www.gov.uk/eta",
+        "source_type": "government (UK Government, GOV.UK)"
+      }
+    ],
+    "exceptions": [
+      "Rules depend on nationality; use the GOV.UK checker."
+    ],
+    "risk_notes": "Fee and conditions as shown on GOV.UK; viewers told to check their own case."
+  },
+  "publishing": {
+    "youtube_title": "Visiting the UK? You may need this before you fly #Shorts",
+    "youtube_description": "GOV.UK says most visitors now need an ETA or a visa to visit the UK. Travelers from Europe, the USA, Australia, Canada and some other countries usually need an ETA. It costs £20 and covers trips of up to 6 months. You may need one even to transit through UK passport control. Apply on GOV.UK, other sites may charge more.\n\nSource: GOV.UK\n\nBetter Tips. Better Trips.\n\n#travel #traveltips #uk #london",
+    "facebook_caption": "Trip to London coming up 🇬🇧 Passport ready... but do you have your ETA? Here's what GOV.UK says.\n\n#travel #traveltips #uk #london",
+    "disclosures": [
+      "Narration is AI-generated (synthetic voice). Visuals are original animation."
+    ]
+  },
+  "style": "flat",
+  "disclosure": "Narration is AI-generated (synthetic voice). Visuals are original animation.",
+  "voice_speed": 1.08,
+  "bed_volume": 0.3,
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "Trip to London booked. Passport in hand. Ready to go? You might need one more thing.",
+      "on_screen": "UK trip?",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_hook",
+        "hero": "passport",
+        "context": [
+          "VISITING THE UK",
+          "NO VISA NEEDED?"
+        ],
+        "options": [
+          [
+            "JUST PASSPORT",
+            "suitcase"
+          ],
+          [
+            "GET AN ETA",
+            "rulebook"
+          ]
+        ],
+        "sticker": "CHECK BEFORE YOU FLY"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "Most visitors now need an ETA or a visa. Travelers from Europe, the US, Australia, and Canada usually need an ETA.",
+      "on_screen": "Who needs it",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_list",
+        "hero": "globe",
+        "expr": "happy",
+        "items": [
+          "EUROPE",
+          "USA",
+          "AUSTRALIA, CANADA"
+        ],
+        "sticker": "AND MORE",
+        "source": "SOURCE: GOV.UK"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "It costs twenty pounds, and covers trips of up to six months. Even transit through UK passport control can need one.",
+      "on_screen": "The basics",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_rules",
+        "hero": "passport",
+        "heading": "UK ETA",
+        "checks": [
+          "£20",
+          "UP TO 6 MONTHS",
+          "TRANSIT TOO"
+        ],
+        "source": "SOURCE: GOV.UK",
+        "sticker": "NOT FOR UK/IRISH"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "Apply on GOV.UK. Other websites may charge more, and some copy government sites.",
+      "on_screen": "Official only",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_versus",
+        "left": [
+          "COPYCAT SITE",
+          "pin"
+        ],
+        "right": [
+          "GOV.UK",
+          "rulebook"
+        ],
+        "loser": "left",
+        "stamp": "OVERPRICED",
+        "note": "APPLY ON GOV.UK",
+        "source": "SOURCE: GOV.UK"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "Check, apply, then fly. Save this for your UK trip!",
+      "on_screen": "Ready to fly",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_cta",
+        "cast": [
+          "passport",
+          "rulebook",
+          "globe"
+        ],
+        "sticker": "GET YOUR ETA",
+        "note": "ONLY ON GOV.UK",
+        "save": "SAVE FOR YOUR UK TRIP"
+      }
+    }
+  ]
+}

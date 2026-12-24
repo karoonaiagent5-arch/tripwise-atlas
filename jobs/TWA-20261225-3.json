@@ -1,0 +1,157 @@
+{
+  "video_id": "TWA-20261225-3",
+  "version": 1,
+  "status": "SCRIPT_READY",
+  "pillar": "Health & Wellness",
+  "traveler_category": [
+    "solo",
+    "couples",
+    "families",
+    "friends"
+  ],
+  "geographic_scope": "Global (CDC Yellow Book guidance)",
+  "voice": "af_heart",
+  "research": {
+    "verified_on": "2026-12-25",
+    "revalidate_on": "2027-06-25",
+    "facts": [
+      {
+        "claim": "People with confirmed or suspected acute respiratory infections should delay travel until they are no longer thought to be contagious.",
+        "source": "https://www.cdc.gov/yellow-book/hcp/travel-air-sea/air-travel.html",
+        "source_type": "government (CDC Yellow Book)"
+      },
+      {
+        "claim": "Travelers with ear, nose or sinus infections or severe congestion might postpone flying or use oral or nasal decongestants.",
+        "source": "https://www.cdc.gov/yellow-book/hcp/travel-air-sea/air-travel.html",
+        "source_type": "government (CDC Yellow Book)"
+      },
+      {
+        "claim": "Cabin air is typically 10 to 20 percent humidity, which can dry the mucous membranes of the upper airway and the eyes.",
+        "source": "https://www.cdc.gov/yellow-book/hcp/travel-air-sea/air-travel.html",
+        "source_type": "government (CDC Yellow Book)"
+      },
+      {
+        "claim": "Travelers who have had recent abdominal, chest or eye surgery should consult their physician before flying.",
+        "source": "https://www.cdc.gov/yellow-book/hcp/travel-air-sea/air-travel.html",
+        "source_type": "government (CDC Yellow Book)"
+      }
+    ],
+    "exceptions": [
+      "Not medical advice; ask a doctor or pharmacist about medicines."
+    ],
+    "risk_notes": "Decongestants mentioned only as 'ask a pharmacist'; no product or dose."
+  },
+  "publishing": {
+    "youtube_title": "Blocked nose and a flight tomorrow. Fly or wait? #Shorts",
+    "youtube_description": "The CDC says if you might have a contagious respiratory infection, delay travel until you're no longer contagious. With an ear or sinus infection or bad congestion, consider postponing, or ask a pharmacist about a decongestant. Cabin air is only about 10 to 20% humidity, so your nose and eyes dry out. Had recent surgery? Check with your doctor before you fly.\n\nSource: CDC Yellow Book (cdc.gov)\n\nBetter Tips. Better Trips.\n\n#travel #traveltips #travelhealth #flying",
+    "facebook_caption": "Stuffy nose and a flight tomorrow 🤧 Push through or wait? Here's what the CDC says.\n\n#travel #traveltips #travelhealth",
+    "disclosures": [
+      "Narration is AI-generated (synthetic voice). Visuals are original animation."
+    ]
+  },
+  "style": "flat",
+  "disclosure": "Narration is AI-generated (synthetic voice). Visuals are original animation.",
+  "voice_speed": 1.08,
+  "bed_volume": 0.3,
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "Blocked nose, sore throat, and a flight tomorrow. Just push through?",
+      "on_screen": "Sick before a flight?",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_hook",
+        "hero": "suitcase",
+        "context": [
+          "BLOCKED NOSE",
+          "FLIGHT TOMORROW"
+        ],
+        "options": [
+          [
+            "PUSH THROUGH",
+            "backpack"
+          ],
+          [
+            "CHECK FIRST",
+            "rulebook"
+          ]
+        ],
+        "sticker": "THE CDC SAYS"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "The CDC says if you might have a contagious respiratory infection, delay travel until you're no longer contagious.",
+      "on_screen": "Contagious?",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_versus",
+        "left": [
+          "FLY SICK",
+          "backpack"
+        ],
+        "right": [
+          "WAIT IT OUT",
+          "rulebook"
+        ],
+        "loser": "left",
+        "stamp": "DELAY",
+        "note": "UNTIL NOT CONTAGIOUS",
+        "source": "SOURCE: CDC"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "Ear or sinus infection, or badly blocked? Consider postponing, or ask a pharmacist about a decongestant.",
+      "on_screen": "Ears and sinuses",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_list",
+        "hero": "bottle",
+        "expr": "sad",
+        "items": [
+          "EAR INFECTION",
+          "SINUS INFECTION",
+          "BAD CONGESTION"
+        ],
+        "sticker": "ASK A PHARMACIST",
+        "source": "SOURCE: CDC"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "Cabin air is only ten to twenty percent humidity, so your nose and eyes dry out. Recent surgery? Ask your doctor first.",
+      "on_screen": "Dry air",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_rules",
+        "hero": "rulebook",
+        "heading": "BEFORE YOU FLY",
+        "checks": [
+          "NOT CONTAGIOUS",
+          "SINUSES OK",
+          "SURGERY? ASK DOCTOR"
+        ],
+        "source": "SOURCE: CDC",
+        "sticker": "10-20% HUMIDITY"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "Feel better first, fly better later. Save this for your next trip!",
+      "on_screen": "Fly well",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_cta",
+        "cast": [
+          "suitcase",
+          "rulebook",
+          "bottle"
+        ],
+        "sticker": "FEEL BETTER, THEN FLY",
+        "note": "ASK BEFORE YOU GO",
+        "save": "SAVE FOR YOUR NEXT TRIP"
+      }
+    }
+  ]
+}

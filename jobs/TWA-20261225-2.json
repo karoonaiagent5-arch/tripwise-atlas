@@ -1,0 +1,157 @@
+{
+  "video_id": "TWA-20261225-2",
+  "version": 1,
+  "status": "SCRIPT_READY",
+  "pillar": "Booking & Money",
+  "traveler_category": [
+    "solo",
+    "couples",
+    "families",
+    "friends"
+  ],
+  "geographic_scope": "US short-term lodging and event tickets (FTC fee rule)",
+  "voice": "af_heart",
+  "research": {
+    "verified_on": "2026-12-25",
+    "revalidate_on": "2027-06-25",
+    "facts": [
+      {
+        "claim": "Under the FTC Rule on Unfair or Deceptive Fees, effective May 12, 2025, businesses offering short-term lodging must disclose the total price upfront.",
+        "source": "https://www.ftc.gov/business-guidance/resources/rule-unfair-or-deceptive-fees-frequently-asked-questions",
+        "source_type": "government (US Federal Trade Commission)"
+      },
+      {
+        "claim": "The total price includes all mandatory fees the business knows about and can calculate; a required resort fee must be included in the total price.",
+        "source": "https://www.ftc.gov/business-guidance/resources/rule-unfair-or-deceptive-fees-frequently-asked-questions",
+        "source_type": "government (US Federal Trade Commission)"
+      },
+      {
+        "claim": "Taxes and other government charges may be excluded from the displayed total, but must be disclosed before payment.",
+        "source": "https://www.ftc.gov/business-guidance/resources/rule-unfair-or-deceptive-fees-frequently-asked-questions",
+        "source_type": "government (US Federal Trade Commission)"
+      },
+      {
+        "claim": "The rule covers platforms, resellers and travel agents, including home shares and vacation rentals offered through platforms.",
+        "source": "https://www.ftc.gov/business-guidance/resources/rule-unfair-or-deceptive-fees-frequently-asked-questions",
+        "source_type": "government (US Federal Trade Commission)"
+      }
+    ],
+    "exceptions": [
+      "US rule; taxes can still be added before payment."
+    ],
+    "risk_notes": "Describes the rule as stated in FTC guidance; no claim about enforcement outcomes."
+  },
+  "publishing": {
+    "youtube_title": "Hotel shows $199, then a surprise resort fee? The US rule #Shorts",
+    "youtube_description": "Under the FTC's fee rule, in effect since May 12, 2025, US hotels and vacation rentals must show the total price upfront, including mandatory fees like resort fees. Taxes can be shown separately, but must appear before you pay. It covers booking platforms and travel agents too.\n\nSource: U.S. Federal Trade Commission (ftc.gov)\n\nBetter Tips. Better Trips.\n\n#travel #traveltips #hotel #junkfees",
+    "facebook_caption": "$199 a night... then a 'resort fee' at checkout 🏨 Here's the US rule that says the fee belongs in the price you see first.\n\n#travel #traveltips #hotel",
+    "disclosures": [
+      "Narration is AI-generated (synthetic voice). Visuals are original animation."
+    ]
+  },
+  "style": "flat",
+  "disclosure": "Narration is AI-generated (synthetic voice). Visuals are original animation.",
+  "voice_speed": 1.08,
+  "bed_volume": 0.3,
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "The hotel says one ninety nine a night. At checkout, a resort fee appears. Is that allowed in the US?",
+      "on_screen": "Surprise fee?",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_hook",
+        "hero": "suitcase",
+        "context": [
+          "$199 A NIGHT",
+          "+ RESORT FEE?"
+        ],
+        "options": [
+          [
+            "PAY IT",
+            "backpack"
+          ],
+          [
+            "KNOW THE RULE",
+            "rulebook"
+          ]
+        ],
+        "sticker": "TOTAL PRICE FIRST"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "Under the FTC's fee rule, since May 2025, hotels and vacation rentals must show the total price upfront.",
+      "on_screen": "The rule",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_list",
+        "hero": "rulebook",
+        "expr": "happy",
+        "items": [
+          "HOTELS",
+          "VACATION RENTALS",
+          "BOOKING SITES"
+        ],
+        "sticker": "SINCE MAY 2025",
+        "source": "SOURCE: FTC"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "Mandatory fees, like a required resort fee, must be in that total, not added at the end.",
+      "on_screen": "Fees included",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_versus",
+        "left": [
+          "FEE AT CHECKOUT",
+          "backpack"
+        ],
+        "right": [
+          "FEE IN PRICE",
+          "rulebook"
+        ],
+        "loser": "left",
+        "stamp": "NOT OK",
+        "note": "RESORT FEE = IN TOTAL",
+        "source": "SOURCE: FTC"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "Taxes can be shown separately, but must appear before you pay. That covers booking platforms and travel agents too.",
+      "on_screen": "Before you pay",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_rules",
+        "hero": "ticket",
+        "heading": "PRICE CHECK",
+        "checks": [
+          "TOTAL UPFRONT",
+          "FEES INCLUDED",
+          "TAXES BEFORE PAY"
+        ],
+        "source": "SOURCE: FTC",
+        "sticker": "COMPARE TOTALS"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "Compare total prices, not teaser rates. Save this for your next booking!",
+      "on_screen": "Book smart",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_cta",
+        "cast": [
+          "suitcase",
+          "rulebook",
+          "ticket"
+        ],
+        "sticker": "COMPARE TOTAL PRICES",
+        "note": "FEES BELONG IN THE PRICE",
+        "save": "SAVE FOR YOUR NEXT BOOKING"
+      }
+    }
+  ]
+}
