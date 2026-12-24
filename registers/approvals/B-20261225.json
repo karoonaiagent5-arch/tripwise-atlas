@@ -1,0 +1,23 @@
+{
+  "batch_id": "B-20261225",
+  "date": "2026-12-25",
+  "sent_at": "2026-12-25T06:16:30+07:00",
+  "sent_from": "karoonaiagent@gmail.com",
+  "sent_to": "karoonaiagent5@gmail.com",
+  "gmail_message_id": "1a2aa57e4f6a3824",
+  "gmail_thread_id": "1a2aa57e4f6a3824",
+  "deadline": "2026-12-25T15:00:00+07:00",
+  "videos": [
+    {"video_id": "TWA-20261225-1", "version": 1, "slot": 1, "music": "futurebass", "theme": "vintage"},
+    {"video_id": "TWA-20261225-2", "version": 2, "slot": 2, "music": "sneaky_clar", "theme": "pop"},
+    {"video_id": "TWA-20261225-3", "version": 2, "slot": 3, "music": "sneaky_lofi", "theme": "paper"}
+  ],
+  "incidents": [
+    "First render run failed on a transient 503 from the spaCy compatibility server; re-ran failed jobs, passed.",
+    "TWA-20261225-2 v1: sticker 'COMPARE TOTALS' clipped at the left frame edge; shortened to 'TOTAL PRICE' and re-rendered as v2.",
+    "TWA-20261225-3 v1: sticker '10-20% HUMIDITY' touched the right frame edge; shortened to 'DRY CABIN' and re-rendered as v2."
+  ],
+  "reminder_sent": false,
+  "closed": false,
+  "outcome": "PENDING"
+}
