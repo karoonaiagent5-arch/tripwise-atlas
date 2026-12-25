@@ -1,0 +1,152 @@
+{
+  "video_id": "TWA-20261226-1",
+  "version": 1,
+  "status": "SCRIPT_READY",
+  "pillar": "Visas & Entry",
+  "traveler_category": [
+    "solo",
+    "couples",
+    "families",
+    "friends"
+  ],
+  "geographic_scope": "Non-EU short-stay travellers to 29 European countries (EES)",
+  "voice": "af_heart",
+  "research": {
+    "verified_on": "2026-12-26",
+    "revalidate_on": "2027-06-26",
+    "facts": [
+      {
+        "claim": "The Entry/Exit System registers non-EU nationals on short stays each time they cross the external borders of 29 participating European countries.",
+        "source": "https://home-affairs.ec.europa.eu/policies/schengen/smart-borders/entry-exit-system_en",
+        "source_type": "government (European Commission, Migration and Home Affairs)"
+      },
+      {
+        "claim": "It records name, travel document data, fingerprints and facial images, and the date and place of entry and exit.",
+        "source": "https://home-affairs.ec.europa.eu/policies/schengen/smart-borders/entry-exit-system_en",
+        "source_type": "government (European Commission, Migration and Home Affairs)"
+      },
+      {
+        "claim": "Since 10 April 2026, EES replaces passport stamping and helps detect overstays automatically.",
+        "source": "https://home-affairs.ec.europa.eu/policies/schengen/smart-borders/entry-exit-system_en",
+        "source_type": "government (European Commission, Migration and Home Affairs)"
+      }
+    ],
+    "exceptions": [
+      "Applies to non-EU nationals on short stays."
+    ],
+    "risk_notes": "Facts limited to the Commission overview; no claims about queue times or fees."
+  },
+  "publishing": {
+    "youtube_title": "No more passport stamps in Europe? Here's what replaced them #Shorts",
+    "youtube_description": "Heading to Europe? For non-EU travellers on short stays, 29 European countries now use the Entry/Exit System (EES). At the border, your fingerprints and a face photo are recorded with your passport details and the date and place you enter and leave. Since 10 April 2026 it replaces passport stamps.\n\nSource: European Commission, Migration and Home Affairs\n\nBetter Tips. Better Trips.\n\n#travel #traveltips #europe #schengen",
+    "facebook_caption": "Wondering why there's no stamp in your passport after landing in Europe? 🇪🇺 Meet the EES.\n\n#travel #traveltips #europe",
+    "disclosures": [
+      "Narration is AI-generated (synthetic voice). Visuals are original animation."
+    ]
+  },
+  "style": "flat",
+  "disclosure": "Narration is AI-generated (synthetic voice). Visuals are original animation.",
+  "voice_speed": 1.08,
+  "bed_volume": 0.3,
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "Landing in Europe, and waiting for that passport stamp? It might not come.",
+      "on_screen": "No stamp?",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_hook",
+        "hero": "passport",
+        "context": [
+          "ENTERING EUROPE",
+          "WHERE'S MY STAMP?"
+        ],
+        "options": [
+          [
+            "STAMP",
+            "ticket"
+          ],
+          [
+            "EES SCAN",
+            "rulebook"
+          ]
+        ],
+        "sticker": "NEW BORDER SYSTEM"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "Twenty nine European countries now use the Entry Exit System for non-EU travellers on short stays.",
+      "on_screen": "Meet the EES",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_list",
+        "hero": "globe",
+        "expr": "happy",
+        "items": [
+          "NON-EU TRAVELLERS",
+          "SHORT STAYS",
+          "29 COUNTRIES"
+        ],
+        "sticker": "SINCE APRIL 2026",
+        "source": "SOURCE: EU COMMISSION"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "At the border, it records your fingerprints, a face photo, your passport details, and where and when you enter and leave.",
+      "on_screen": "What it records",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_rules",
+        "hero": "passport",
+        "heading": "EES RECORDS",
+        "checks": [
+          "FINGERPRINTS",
+          "FACE PHOTO",
+          "ENTRY + EXIT"
+        ],
+        "source": "SOURCE: EU COMMISSION",
+        "sticker": "EVERY CROSSING"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "It replaces passport stamps, and helps spot overstays automatically.",
+      "on_screen": "Stamps out",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_versus",
+        "left": [
+          "INK STAMP",
+          "ticket"
+        ],
+        "right": [
+          "DIGITAL RECORD",
+          "rulebook"
+        ],
+        "loser": "left",
+        "stamp": "REPLACED",
+        "note": "COUNTS YOUR DAYS",
+        "source": "SOURCE: EU COMMISSION"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "No stamp is normal now. Save this for your Europe trip!",
+      "on_screen": "Ready for Europe",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_cta",
+        "cast": [
+          "passport",
+          "globe",
+          "rulebook"
+        ],
+        "sticker": "NO STAMP? NORMAL",
+        "note": "EES AT THE BORDER",
+        "save": "SAVE FOR YOUR EUROPE TRIP"
+      }
+    }
+  ]
+}

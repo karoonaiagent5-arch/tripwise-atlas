@@ -1,0 +1,162 @@
+{
+  "video_id": "TWA-20261226-3",
+  "version": 1,
+  "status": "SCRIPT_READY",
+  "pillar": "Documents",
+  "traveler_category": [
+    "solo",
+    "couples",
+    "families",
+    "friends"
+  ],
+  "geographic_scope": "US passport applicants (State Department)",
+  "voice": "af_heart",
+  "research": {
+    "verified_on": "2026-12-26",
+    "revalidate_on": "2027-06-26",
+    "facts": [
+      {
+        "claim": "Unacceptable photos are the number one reason passport applications are put on hold.",
+        "source": "https://travel.state.gov/en/passports/apply/help/photos.html",
+        "source_type": "government (U.S. Department of State)"
+      },
+      {
+        "claim": "Submit one color photo taken in the last 6 months, 2 x 2 inches, on a plain white or off-white background.",
+        "source": "https://travel.state.gov/en/passports/apply/help/photos.html",
+        "source_type": "government (U.S. Department of State)"
+      },
+      {
+        "claim": "Take off eyeglasses, sunglasses or tinted glasses, and do not rest them on your head.",
+        "source": "https://travel.state.gov/en/passports/apply/help/photos.html",
+        "source_type": "government (U.S. Department of State)"
+      },
+      {
+        "claim": "Do not change the photo using software, phone apps or filters.",
+        "source": "https://travel.state.gov/en/passports/apply/help/photos.html",
+        "source_type": "government (U.S. Department of State)"
+      },
+      {
+        "claim": "You cannot wear headphones or wireless hands-free devices, or a uniform or camouflage clothing.",
+        "source": "https://travel.state.gov/en/passports/apply/help/photos.html",
+        "source_type": "government (U.S. Department of State)"
+      }
+    ],
+    "exceptions": [
+      "US passport rules; other countries differ."
+    ],
+    "risk_notes": "Rules quoted from travel.state.gov; medical/religious exceptions not covered in detail."
+  },
+  "publishing": {
+    "youtube_title": "The #1 reason passport applications get put on hold #Shorts",
+    "youtube_description": "The U.S. State Department says unacceptable photos are the number one reason passport applications go on hold. Use a color photo from the last 6 months, 2 x 2 inches, plain white or off-white background. Take your glasses off, not on your head. No filters or editing apps, no headphones, no uniforms or camo.\n\nSource: U.S. Department of State (travel.state.gov)\n\nBetter Tips. Better Trips.\n\n#travel #traveltips #passport",
+    "facebook_caption": "Your passport application is on hold... because of the photo? 📸 Here's the State Department checklist.\n\n#travel #traveltips #passport",
+    "disclosures": [
+      "Narration is AI-generated (synthetic voice). Visuals are original animation."
+    ]
+  },
+  "style": "flat",
+  "disclosure": "Narration is AI-generated (synthetic voice). Visuals are original animation.",
+  "voice_speed": 1.08,
+  "bed_volume": 0.3,
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "Your passport application is on hold. The reason? Your photo.",
+      "on_screen": "Photo fail?",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_hook",
+        "hero": "passport",
+        "context": [
+          "APPLICATION",
+          "ON HOLD"
+        ],
+        "options": [
+          [
+            "ANY PHOTO",
+            "backpack"
+          ],
+          [
+            "FOLLOW RULES",
+            "rulebook"
+          ]
+        ],
+        "sticker": "THE #1 REASON"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "The State Department says bad photos are the number one reason applications go on hold.",
+      "on_screen": "Number one",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_versus",
+        "left": [
+          "BAD PHOTO",
+          "backpack"
+        ],
+        "right": [
+          "GOOD PHOTO",
+          "passport"
+        ],
+        "loser": "left",
+        "stamp": "ON HOLD",
+        "note": "#1 HOLD REASON",
+        "source": "SOURCE: STATE DEPT"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "Use a color photo from the last six months, two by two inches, on a plain white or off-white background.",
+      "on_screen": "The basics",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_rules",
+        "hero": "passport",
+        "heading": "PHOTO RULES",
+        "checks": [
+          "LAST 6 MONTHS",
+          "2 X 2 INCHES",
+          "WHITE BACKGROUND"
+        ],
+        "source": "SOURCE: STATE DEPT",
+        "sticker": "IN COLOR"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "Glasses off, not on your head. No filters or editing apps, no headphones, and no uniforms or camo.",
+      "on_screen": "Skip these",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_list",
+        "hero": "rulebook",
+        "expr": "shock",
+        "items": [
+          "GLASSES",
+          "FILTERS",
+          "HEADPHONES"
+        ],
+        "sticker": "NO CAMO",
+        "source": "SOURCE: STATE DEPT"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "Get the photo right the first time. Save this before you apply!",
+      "on_screen": "Picture perfect",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_cta",
+        "cast": [
+          "passport",
+          "rulebook",
+          "ticket"
+        ],
+        "sticker": "PHOTO RIGHT",
+        "note": "NO HOLD, NO DELAY",
+        "save": "SAVE BEFORE YOU APPLY"
+      }
+    }
+  ]
+}

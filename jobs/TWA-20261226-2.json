@@ -1,0 +1,162 @@
+{
+  "video_id": "TWA-20261226-2",
+  "version": 1,
+  "status": "SCRIPT_READY",
+  "pillar": "Health & Wellness",
+  "traveler_category": [
+    "solo",
+    "couples",
+    "families",
+    "friends"
+  ],
+  "geographic_scope": "Global (CDC Travelers' Health)",
+  "voice": "af_heart",
+  "research": {
+    "verified_on": "2026-12-26",
+    "revalidate_on": "2027-06-26",
+    "facts": [
+      {
+        "claim": "Eat only foods that are cooked and served hot, and avoid food that has been sitting on a buffet.",
+        "source": "https://wwwnc.cdc.gov/travel/page/travelers-diarrhea",
+        "source_type": "government (CDC Travelers' Health)"
+      },
+      {
+        "claim": "Eat raw fruits and vegetables only if washed in clean water or peeled.",
+        "source": "https://wwwnc.cdc.gov/travel/page/travelers-diarrhea",
+        "source_type": "government (CDC Travelers' Health)"
+      },
+      {
+        "claim": "Only drink beverages from factory-sealed containers, and avoid ice, which may be made from unclean water.",
+        "source": "https://wwwnc.cdc.gov/travel/page/travelers-diarrhea",
+        "source_type": "government (CDC Travelers' Health)"
+      },
+      {
+        "claim": "Wash hands often with soap and water, especially after using the bathroom and before eating; use alcohol-based sanitizer if soap is not available.",
+        "source": "https://wwwnc.cdc.gov/travel/page/travelers-diarrhea",
+        "source_type": "government (CDC Travelers' Health)"
+      },
+      {
+        "claim": "If you get diarrhea, drink plenty of fluids; oral rehydration solution can replace fluids in serious cases.",
+        "source": "https://wwwnc.cdc.gov/travel/page/travelers-diarrhea",
+        "source_type": "government (CDC Travelers' Health)"
+      }
+    ],
+    "exceptions": [
+      "Not medical advice; severe cases need a doctor."
+    ],
+    "risk_notes": "No medicine names or doses; medicines mentioned only as 'ask a doctor or pharmacist'."
+  },
+  "publishing": {
+    "youtube_title": "Don't let your stomach ruin your trip #Shorts",
+    "youtube_description": "The CDC's tips to avoid travelers' diarrhea: eat food that's cooked and served hot, skip food that's been sitting on a buffet, peel fruit or wash it in clean water, and drink only from factory-sealed containers, no ice. Wash your hands before eating. If it still hits, drink plenty of fluids, oral rehydration solution helps in serious cases.\n\nSource: CDC Travelers' Health (cdc.gov)\n\nBetter Tips. Better Trips.\n\n#travel #traveltips #travelhealth #foodsafety",
+    "facebook_caption": "Holiday buffet, ice in your drink, fruit salad 🍉 Here's how the CDC says to keep your stomach happy on a trip.\n\n#travel #traveltips #travelhealth",
+    "disclosures": [
+      "Narration is AI-generated (synthetic voice). Visuals are original animation."
+    ]
+  },
+  "style": "flat",
+  "disclosure": "Narration is AI-generated (synthetic voice). Visuals are original animation.",
+  "voice_speed": 1.08,
+  "bed_volume": 0.3,
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "Buffet that's been out all afternoon, a drink full of ice. Your stomach has opinions.",
+      "on_screen": "Tummy trouble?",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_hook",
+        "hero": "bottle",
+        "context": [
+          "OLD BUFFET",
+          "DRINK WITH ICE"
+        ],
+        "options": [
+          [
+            "RISK IT",
+            "backpack"
+          ],
+          [
+            "EAT SMART",
+            "rulebook"
+          ]
+        ],
+        "sticker": "THE CDC SAYS"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "Eat food that's cooked and served hot. Skip food that's been sitting on a buffet.",
+      "on_screen": "Hot food",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_versus",
+        "left": [
+          "OLD BUFFET",
+          "backpack"
+        ],
+        "right": [
+          "SERVED HOT",
+          "rulebook"
+        ],
+        "loser": "left",
+        "stamp": "SKIP",
+        "note": "COOKED AND HOT",
+        "source": "SOURCE: CDC"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "Peel your fruit, or wash it in clean water. Drink from factory sealed containers, and skip the ice.",
+      "on_screen": "Smart sips",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_list",
+        "hero": "bottle",
+        "expr": "happy",
+        "items": [
+          "PEEL FRUIT",
+          "SEALED DRINKS",
+          "NO ICE"
+        ],
+        "sticker": "ICE CAN BE RISKY",
+        "source": "SOURCE: CDC"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "Wash your hands before eating. If it still hits, drink plenty of fluids. Rehydration solution helps in serious cases.",
+      "on_screen": "If it hits",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_rules",
+        "hero": "rulebook",
+        "heading": "STAY SAFE",
+        "checks": [
+          "WASH HANDS",
+          "DRINK FLUIDS",
+          "ORS IF SERIOUS"
+        ],
+        "source": "SOURCE: CDC",
+        "sticker": "SEE A DOCTOR"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "Eat hot, drink sealed, wash up. Save this for your next trip!",
+      "on_screen": "Happy stomach",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_cta",
+        "cast": [
+          "bottle",
+          "rulebook",
+          "suitcase"
+        ],
+        "sticker": "HOT. SEALED. CLEAN.",
+        "note": "HAPPY STOMACH",
+        "save": "SAVE FOR YOUR NEXT TRIP"
+      }
+    }
+  ]
+}
