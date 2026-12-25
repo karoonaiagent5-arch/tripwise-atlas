@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-24T12:13:13+00:00",
+  "at": "2026-12-25T12:13:03+00:00",
   "items": {
     "P-TWA-20261211-T1-YT-v6": {
       "url": "https://www.youtube.com/shorts/_IF1qgF5NO0",
@@ -27,10 +27,6 @@
           "status": "complete",
           "publish_status": "published",
           "publish_time": "2026-12-11T10:40:38+0000"
-        },
-        "copyright_check_status": {
-          "status": "complete",
-          "matches_found": false
         }
       },
       "error": null
@@ -1353,6 +1349,108 @@
           "status": "complete",
           "publish_status": "published",
           "publish_time": "2026-12-24T12:00:01+0000"
+        },
+        "copyright_check_status": {
+          "status": "complete",
+          "matches_found": false
+        }
+      },
+      "error": null
+    },
+    "P-TWA-20261225-1-YT-v1": {
+      "url": "https://www.youtube.com/shorts/4zIGLgKsN0I",
+      "privacyStatus": "public",
+      "publishAt": null,
+      "uploadStatus": "processed",
+      "rejectionReason": null,
+      "failureReason": null,
+      "title": "Visiting the UK? You may need this before you fly #Shorts"
+    },
+    "P-TWA-20261225-1-FB-v1": {
+      "permalink_url": "/reel/1709199787421664/",
+      "published": true,
+      "scheduled_publish_time": null,
+      "status": {
+        "video_status": "ready",
+        "uploading_phase": {
+          "status": "complete",
+          "bytes_transferred": 13637587
+        },
+        "processing_phase": {
+          "status": "complete"
+        },
+        "publishing_phase": {
+          "status": "complete",
+          "publish_status": "published",
+          "publish_time": "2026-12-25T11:00:03+0000"
+        },
+        "copyright_check_status": {
+          "status": "complete",
+          "matches_found": false
+        }
+      },
+      "error": null
+    },
+    "P-TWA-20261225-2-YT-v2": {
+      "url": "https://www.youtube.com/shorts/hwHRBB4vk6E",
+      "privacyStatus": "public",
+      "publishAt": null,
+      "uploadStatus": "processed",
+      "rejectionReason": null,
+      "failureReason": null,
+      "title": "Hotel shows $199, then a surprise resort fee? The US rule #Shorts"
+    },
+    "P-TWA-20261225-2-FB-v2": {
+      "permalink_url": "/reel/1500269872236195/",
+      "published": true,
+      "scheduled_publish_time": null,
+      "status": {
+        "video_status": "ready",
+        "uploading_phase": {
+          "status": "complete",
+          "bytes_transferred": 8645740
+        },
+        "processing_phase": {
+          "status": "complete"
+        },
+        "publishing_phase": {
+          "status": "complete",
+          "publish_status": "published",
+          "publish_time": "2026-12-25T11:40:01+0000"
+        },
+        "copyright_check_status": {
+          "status": "complete",
+          "matches_found": false
+        }
+      },
+      "error": null
+    },
+    "P-TWA-20261225-3-YT-v2": {
+      "url": "https://www.youtube.com/shorts/GQo5zRK42qg",
+      "privacyStatus": "public",
+      "publishAt": null,
+      "uploadStatus": "processed",
+      "rejectionReason": null,
+      "failureReason": null,
+      "title": "Blocked nose and a flight tomorrow. Fly or wait? #Shorts"
+    },
+    "P-TWA-20261225-3-FB-v2": {
+      "permalink_url": "/reel/1132268426438947/",
+      "published": true,
+      "scheduled_publish_time": null,
+      "status": {
+        "video_status": "ready",
+        "uploading_phase": {
+          "status": "complete",
+          "bytes_transferred": 4117584
+        },
+        "processing_phase": {
+          "status": "complete"
+        },
+        "publishing_phase": {
+          "status": "complete",
+          "publish_status": "published",
+          "publish_time": "2026-12-25T12:00:36+0000"
         },
         "copyright_check_status": {
           "status": "complete",
