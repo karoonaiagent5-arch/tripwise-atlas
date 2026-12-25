@@ -8,9 +8,27 @@
   "gmail_thread_id": "1a2aa57e4f6a3824",
   "deadline": "2026-12-25T15:00:00+07:00",
   "videos": [
-    {"video_id": "TWA-20261225-1", "version": 1, "slot": 1, "music": "futurebass", "theme": "vintage"},
-    {"video_id": "TWA-20261225-2", "version": 2, "slot": 2, "music": "sneaky_clar", "theme": "pop"},
-    {"video_id": "TWA-20261225-3", "version": 2, "slot": 3, "music": "sneaky_lofi", "theme": "paper"}
+    {
+      "video_id": "TWA-20261225-1",
+      "version": 1,
+      "slot": 1,
+      "music": "futurebass",
+      "theme": "vintage"
+    },
+    {
+      "video_id": "TWA-20261225-2",
+      "version": 2,
+      "slot": 2,
+      "music": "sneaky_clar",
+      "theme": "pop"
+    },
+    {
+      "video_id": "TWA-20261225-3",
+      "version": 2,
+      "slot": 3,
+      "music": "sneaky_lofi",
+      "theme": "paper"
+    }
   ],
   "incidents": [
     "First render run failed on a transient 503 from the spaCy compatibility server; re-ran failed jobs, passed.",
@@ -18,6 +36,31 @@
     "TWA-20261225-3 v1: sticker '10-20% HUMIDITY' touched the right frame edge; shortened to 'DRY CABIN' and re-rendered as v2."
   ],
   "reminder_sent": false,
-  "closed": false,
-  "outcome": "PENDING"
+  "closed": true,
+  "outcome": "APPROVED_ALL_SCHEDULED",
+  "approval_message_id": "1a2ab453f7c21cff",
+  "approved_at": "2026-12-25T10:35:58+07:00",
+  "scheduled": [
+    {
+      "video_id": "TWA-20261225-1",
+      "version": 1,
+      "slot_time": "2026-12-25T18:00:00+07:00",
+      "youtube_id": "4zIGLgKsN0I",
+      "facebook_reel_id": "1709199787421664"
+    },
+    {
+      "video_id": "TWA-20261225-2",
+      "version": 2,
+      "slot_time": "2026-12-25T18:40:00+07:00",
+      "youtube_id": "hwHRBB4vk6E",
+      "facebook_reel_id": "1500269872236195"
+    },
+    {
+      "video_id": "TWA-20261225-3",
+      "version": 2,
+      "slot_time": "2026-12-25T19:00:00+07:00",
+      "youtube_id": "GQo5zRK42qg",
+      "facebook_reel_id": "1132268426438947"
+    }
+  ]
 }
