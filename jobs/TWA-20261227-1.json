@@ -1,0 +1,162 @@
+{
+  "video_id": "TWA-20261227-1",
+  "version": 1,
+  "status": "SCRIPT_READY",
+  "pillar": "Visas & Entry",
+  "traveler_category": [
+    "solo",
+    "couples",
+    "families",
+    "friends"
+  ],
+  "geographic_scope": "Visa-exempt travellers flying to or through Canada (IRCC)",
+  "voice": "af_heart",
+  "research": {
+    "verified_on": "2026-12-27",
+    "revalidate_on": "2027-06-27",
+    "facts": [
+      {
+        "claim": "An eTA is an entry requirement for visa-exempt foreign nationals travelling to Canada by air, including transit through a Canadian airport.",
+        "source": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/eta/about.html",
+        "source_type": "government (Government of Canada, IRCC)"
+      },
+      {
+        "claim": "It costs CAN$7, and most applications are approved within minutes.",
+        "source": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/eta/apply.html",
+        "source_type": "government (Government of Canada, IRCC)"
+      },
+      {
+        "claim": "It is valid for up to 5 years or until your passport expires, whichever comes first.",
+        "source": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/eta/about.html",
+        "source_type": "government (Government of Canada, IRCC)"
+      },
+      {
+        "claim": "It is electronically linked to the passport you used to apply, which you must present at flight check-in; there is nothing to print.",
+        "source": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/eta/about.html",
+        "source_type": "government (Government of Canada, IRCC)"
+      },
+      {
+        "claim": "People with a valid Canadian visa do not need an eTA.",
+        "source": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/eta/about.html",
+        "source_type": "government (Government of Canada, IRCC)"
+      }
+    ],
+    "exceptions": [
+      "Only for visa-exempt nationals travelling by air; check canada.ca for your case."
+    ],
+    "risk_notes": "Scope limited to air travel as stated on canada.ca; no claims about land/sea or US citizens."
+  },
+  "publishing": {
+    "youtube_title": "Flying to Canada? Check this before check-in #Shorts",
+    "youtube_description": "If you're from a visa-exempt country and flying to Canada, or connecting through a Canadian airport, you need an eTA. It costs CAN$7 on canada.ca, and most are approved within minutes. It lasts up to 5 years or until your passport expires, and it's linked to the passport you applied with, so bring that one to check-in.\n\nSource: Government of Canada (canada.ca)\n\nBetter Tips. Better Trips.\n\n#travel #traveltips #canada",
+    "facebook_caption": "Flying to Canada or connecting in Toronto or Vancouver? ✈️🇨🇦 Here's the eTA in 30 seconds.\n\n#travel #traveltips #canada",
+    "disclosures": [
+      "Narration is AI-generated (synthetic voice). Visuals are original animation."
+    ]
+  },
+  "style": "flat",
+  "disclosure": "Narration is AI-generated (synthetic voice). Visuals are original animation.",
+  "voice_speed": 1.08,
+  "bed_volume": 0.3,
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "Flying to Canada, or just connecting in Toronto? Don't get stuck at check-in.",
+      "on_screen": "Canada flight?",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_hook",
+        "hero": "passport",
+        "context": [
+          "FLYING TO CANADA",
+          "OR CONNECTING"
+        ],
+        "options": [
+          [
+            "JUST FLY",
+            "suitcase"
+          ],
+          [
+            "GET AN ETA",
+            "rulebook"
+          ]
+        ],
+        "sticker": "CHECK FIRST"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "If you're from a visa-exempt country and flying in, or transiting a Canadian airport, you need an eTA.",
+      "on_screen": "Who needs it",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_list",
+        "hero": "globe",
+        "expr": "happy",
+        "items": [
+          "VISA-EXEMPT",
+          "FLYING IN",
+          "TRANSIT TOO"
+        ],
+        "sticker": "BY AIR",
+        "source": "SOURCE: CANADA.CA"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "It costs seven Canadian dollars, and most are approved within minutes. It lasts up to five years, or until your passport expires.",
+      "on_screen": "The basics",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_rules",
+        "hero": "passport",
+        "heading": "CANADA ETA",
+        "checks": [
+          "CAN$7",
+          "MINUTES",
+          "UP TO 5 YEARS"
+        ],
+        "source": "SOURCE: CANADA.CA",
+        "sticker": "ON CANADA.CA"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "It's linked to the passport you applied with. Bring that same passport to check-in.",
+      "on_screen": "Same passport",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_versus",
+        "left": [
+          "NEW PASSPORT",
+          "ticket"
+        ],
+        "right": [
+          "SAME PASSPORT",
+          "passport"
+        ],
+        "loser": "left",
+        "stamp": "NOT LINKED",
+        "note": "NOTHING TO PRINT",
+        "source": "SOURCE: CANADA.CA"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "Apply, then fly. Save this for your Canada trip!",
+      "on_screen": "Ready to fly",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_cta",
+        "cast": [
+          "passport",
+          "globe",
+          "rulebook"
+        ],
+        "sticker": "ETA BEFORE YOU FLY",
+        "note": "LINKED TO YOUR PASSPORT",
+        "save": "SAVE FOR YOUR CANADA TRIP"
+      }
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "video_id": "TWA-20261227-2",
+  "version": 1,
+  "status": "SCRIPT_READY",
+  "pillar": "Health & Wellness",
+  "traveler_category": [
+    "solo",
+    "couples",
+    "families",
+    "friends"
+  ],
+  "geographic_scope": "International travellers (CDC measles guidance)",
+  "voice": "af_heart",
+  "research": {
+    "verified_on": "2026-12-27",
+    "revalidate_on": "2027-06-27",
+    "facts": [
+      {
+        "claim": "Measles is highly contagious: up to 9 out of 10 unprotected close contacts of an infected person can become infected.",
+        "source": "https://www.cdc.gov/measles/travel/index.html",
+        "source_type": "government (CDC)"
+      },
+      {
+        "claim": "Anyone not fully vaccinated or without evidence of immunity should get MMR before international travel.",
+        "source": "https://www.cdc.gov/measles/travel/index.html",
+        "source_type": "government (CDC)"
+      },
+      {
+        "claim": "Ideally, get two doses at least 2 weeks before departure; infants 6 to 11 months should get an early dose.",
+        "source": "https://www.cdc.gov/measles/travel/index.html",
+        "source_type": "government (CDC)"
+      },
+      {
+        "claim": "Watch your health for 3 weeks after returning, and call your doctor right away if you get a rash and fever, telling them you traveled.",
+        "source": "https://www.cdc.gov/measles/travel/index.html",
+        "source_type": "government (CDC)"
+      }
+    ],
+    "exceptions": [
+      "Not medical advice; talk to a doctor about your vaccine record."
+    ],
+    "risk_notes": "Vaccine timing as on cdc.gov; viewers told to check with a doctor."
+  },
+  "publishing": {
+    "youtube_title": "Traveling abroad? Check this vaccine first #Shorts",
+    "youtube_description": "The CDC says measles is so contagious that up to 9 in 10 unprotected close contacts can catch it. Before international travel, anyone not fully vaccinated should get MMR, ideally both doses at least 2 weeks before you leave. Babies 6 to 11 months can get an early dose. After the trip, watch for 3 weeks, and call your doctor if you get a rash and fever.\n\nSource: CDC (cdc.gov)\n\nBetter Tips. Better Trips.\n\n#travel #traveltips #travelhealth",
+    "facebook_caption": "Not sure if you're protected against measles before your trip? 💉 Here's what the CDC recommends.\n\n#travel #traveltips #travelhealth",
+    "disclosures": [
+      "Narration is AI-generated (synthetic voice). Visuals are original animation."
+    ]
+  },
+  "style": "flat",
+  "disclosure": "Narration is AI-generated (synthetic voice). Visuals are original animation.",
+  "voice_speed": 1.08,
+  "bed_volume": 0.3,
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "Packed, booked, ready. But are you protected against measles?",
+      "on_screen": "Vaccine check",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_hook",
+        "hero": "suitcase",
+        "context": [
+          "TRIP BOOKED",
+          "MMR DONE?"
+        ],
+        "options": [
+          [
+            "NOT SURE",
+            "backpack"
+          ],
+          [
+            "CHECK RECORD",
+            "rulebook"
+          ]
+        ],
+        "sticker": "THE CDC SAYS"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "Measles spreads fast. Up to nine in ten unprotected close contacts can catch it.",
+      "on_screen": "Very contagious",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_versus",
+        "left": [
+          "UNPROTECTED",
+          "backpack"
+        ],
+        "right": [
+          "VACCINATED",
+          "rulebook"
+        ],
+        "loser": "left",
+        "stamp": "9 IN 10",
+        "note": "HIGHLY CONTAGIOUS",
+        "source": "SOURCE: CDC"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "Not fully vaccinated? Get MMR before you go, ideally both doses at least two weeks before departure.",
+      "on_screen": "Before you go",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_rules",
+        "hero": "rulebook",
+        "heading": "BEFORE TRAVEL",
+        "checks": [
+          "MMR CHECK",
+          "2 DOSES",
+          "2 WEEKS BEFORE"
+        ],
+        "source": "SOURCE: CDC",
+        "sticker": "ASK A DOCTOR"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "Babies six to eleven months can get an early dose. After the trip, watch for three weeks, and call a doctor about a rash and fever.",
+      "on_screen": "Babies and after",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_list",
+        "hero": "globe",
+        "expr": "happy",
+        "items": [
+          "BABY 6-11 MO",
+          "WATCH 3 WEEKS",
+          "RASH + FEVER"
+        ],
+        "sticker": "CALL A DOCTOR",
+        "source": "SOURCE: CDC"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "Check your record before you fly. Save this for your next trip!",
+      "on_screen": "Travel protected",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_cta",
+        "cast": [
+          "suitcase",
+          "rulebook",
+          "globe"
+        ],
+        "sticker": "CHECK YOUR MMR",
+        "note": "2 WEEKS BEFORE YOU FLY",
+        "save": "SAVE FOR YOUR NEXT TRIP"
+      }
+    }
+  ]
+}

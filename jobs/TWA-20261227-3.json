@@ -1,0 +1,157 @@
+{
+  "video_id": "TWA-20261227-3",
+  "version": 1,
+  "status": "SCRIPT_READY",
+  "pillar": "Health & Wellness",
+  "traveler_category": [
+    "solo",
+    "couples",
+    "families",
+    "friends"
+  ],
+  "geographic_scope": "Travellers to hot climates (CDC Travelers' Health)",
+  "voice": "af_heart",
+  "research": {
+    "verified_on": "2026-12-27",
+    "revalidate_on": "2027-06-27",
+    "facts": [
+      {
+        "claim": "To prevent heat illness, drink plenty of non-alcoholic fluids, plan outdoor activities for cooler parts of the day, and wear loose, lightweight, light-colored clothing.",
+        "source": "https://wwwnc.cdc.gov/travel/page/travel-to-hot-climates",
+        "source_type": "government (CDC)"
+      },
+      {
+        "claim": "Rest often and stay in the shade when outdoors.",
+        "source": "https://wwwnc.cdc.gov/travel/page/travel-to-hot-climates",
+        "source_type": "government (CDC)"
+      },
+      {
+        "claim": "Signs of heat exhaustion include excessive thirst, heavy sweating, headache, dizziness or confusion, and nausea; get out of the sun and cool off.",
+        "source": "https://wwwnc.cdc.gov/travel/page/travel-to-hot-climates",
+        "source_type": "government (CDC)"
+      },
+      {
+        "claim": "Heat stroke is the most serious heat-related illness; move the person somewhere cool, cool them quickly with water and cool air, and seek medical attention.",
+        "source": "https://wwwnc.cdc.gov/travel/page/travel-to-hot-climates",
+        "source_type": "government (CDC)"
+      }
+    ],
+    "exceptions": [
+      "Heat stroke can be life-threatening; get medical help."
+    ],
+    "risk_notes": "Wording kept to CDC page; no specific temperatures given."
+  },
+  "publishing": {
+    "youtube_title": "Hot trip? Know these heat warning signs #Shorts",
+    "youtube_description": "Heading somewhere hot? The CDC says drink plenty of non-alcoholic fluids, plan outdoor time for cooler parts of the day, wear loose light-colored clothes, and rest in the shade. Thirst, heavy sweating, headache, dizziness or nausea can mean heat exhaustion: get out of the sun and cool off. Heat stroke is the most serious, cool the person fast and get medical help.\n\nSource: CDC Travelers' Health (cdc.gov)\n\nBetter Tips. Better Trips.\n\n#travel #traveltips #travelhealth #summer",
+    "facebook_caption": "Beach, temples, city walks... in 35°C heat? ☀️ Here are the CDC's heat tips and warning signs.\n\n#travel #traveltips #travelhealth",
+    "disclosures": [
+      "Narration is AI-generated (synthetic voice). Visuals are original animation."
+    ]
+  },
+  "style": "flat",
+  "disclosure": "Narration is AI-generated (synthetic voice). Visuals are original animation.",
+  "voice_speed": 1.08,
+  "bed_volume": 0.3,
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "Midday sightseeing in serious heat. Push on, or slow down?",
+      "on_screen": "Too hot?",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_hook",
+        "hero": "bottle",
+        "context": [
+          "MIDDAY SUN",
+          "WALKING TOUR"
+        ],
+        "options": [
+          [
+            "PUSH ON",
+            "backpack"
+          ],
+          [
+            "SLOW DOWN",
+            "rulebook"
+          ]
+        ],
+        "sticker": "BEAT THE HEAT"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "Drink plenty of non-alcoholic fluids, plan outdoor time for cooler hours, and wear loose, light colored clothes.",
+      "on_screen": "Stay cool",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_list",
+        "hero": "bottle",
+        "expr": "happy",
+        "items": [
+          "DRINK WATER",
+          "COOLER HOURS",
+          "LIGHT CLOTHES"
+        ],
+        "sticker": "REST IN SHADE",
+        "source": "SOURCE: CDC"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "Thirst, heavy sweating, headache, dizziness, or nausea can mean heat exhaustion.",
+      "on_screen": "Warning signs",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_rules",
+        "hero": "rulebook",
+        "heading": "HEAT EXHAUSTION",
+        "checks": [
+          "THIRST",
+          "HEADACHE",
+          "DIZZY, NAUSEA"
+        ],
+        "source": "SOURCE: CDC",
+        "sticker": "COOL OFF"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "Get out of the sun and cool off. Heat stroke is the most serious. Cool the person fast and get medical help.",
+      "on_screen": "Act fast",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_versus",
+        "left": [
+          "KEEP GOING",
+          "backpack"
+        ],
+        "right": [
+          "COOL DOWN",
+          "bottle"
+        ],
+        "loser": "left",
+        "stamp": "STOP",
+        "note": "HEAT STROKE = GET HELP",
+        "source": "SOURCE: CDC"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "Slow down, drink up, find shade. Save this for your next hot trip!",
+      "on_screen": "Stay cool",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_cta",
+        "cast": [
+          "bottle",
+          "rulebook",
+          "suitcase"
+        ],
+        "sticker": "SHADE + WATER",
+        "note": "KNOW THE SIGNS",
+        "save": "SAVE FOR YOUR NEXT HOT TRIP"
+      }
+    }
+  ]
+}
