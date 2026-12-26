@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-25T12:13:03+00:00",
+  "at": "2026-12-26T12:13:16+00:00",
   "items": {
     "P-TWA-20261211-T1-YT-v6": {
       "url": "https://www.youtube.com/shorts/_IF1qgF5NO0",
@@ -57,10 +57,6 @@
           "status": "complete",
           "publish_status": "published",
           "publish_time": "2026-12-12T11:00:09+0000"
-        },
-        "copyright_check_status": {
-          "status": "complete",
-          "matches_found": false
         }
       },
       "error": null
@@ -91,10 +87,6 @@
           "status": "complete",
           "publish_status": "published",
           "publish_time": "2026-12-12T11:40:01+0000"
-        },
-        "copyright_check_status": {
-          "status": "complete",
-          "matches_found": false
         }
       },
       "error": null
@@ -125,10 +117,6 @@
           "status": "complete",
           "publish_status": "published",
           "publish_time": "2026-12-12T12:00:16+0000"
-        },
-        "copyright_check_status": {
-          "status": "complete",
-          "matches_found": false
         }
       },
       "error": null
@@ -1451,6 +1439,108 @@
           "status": "complete",
           "publish_status": "published",
           "publish_time": "2026-12-25T12:00:36+0000"
+        },
+        "copyright_check_status": {
+          "status": "complete",
+          "matches_found": false
+        }
+      },
+      "error": null
+    },
+    "P-TWA-20261226-1-YT-v1": {
+      "url": "https://www.youtube.com/shorts/lvDoD9PeCEo",
+      "privacyStatus": "public",
+      "publishAt": null,
+      "uploadStatus": "processed",
+      "rejectionReason": null,
+      "failureReason": null,
+      "title": "No more passport stamps in Europe? Here's what replaced them #Shorts"
+    },
+    "P-TWA-20261226-1-FB-v1": {
+      "permalink_url": "/reel/3512444718935875/",
+      "published": true,
+      "scheduled_publish_time": null,
+      "status": {
+        "video_status": "ready",
+        "uploading_phase": {
+          "status": "complete",
+          "bytes_transferred": 7273244
+        },
+        "processing_phase": {
+          "status": "complete"
+        },
+        "publishing_phase": {
+          "status": "complete",
+          "publish_status": "published",
+          "publish_time": "2026-12-26T11:00:06+0000"
+        },
+        "copyright_check_status": {
+          "status": "complete",
+          "matches_found": false
+        }
+      },
+      "error": null
+    },
+    "P-TWA-20261226-2-YT-v1": {
+      "url": "https://www.youtube.com/shorts/Z67WSMqCiJA",
+      "privacyStatus": "public",
+      "publishAt": null,
+      "uploadStatus": "processed",
+      "rejectionReason": null,
+      "failureReason": null,
+      "title": "Don't let your stomach ruin your trip #Shorts"
+    },
+    "P-TWA-20261226-2-FB-v1": {
+      "permalink_url": "/reel/1361334906107771/",
+      "published": true,
+      "scheduled_publish_time": null,
+      "status": {
+        "video_status": "ready",
+        "uploading_phase": {
+          "status": "complete",
+          "bytes_transferred": 3664390
+        },
+        "processing_phase": {
+          "status": "complete"
+        },
+        "publishing_phase": {
+          "status": "complete",
+          "publish_status": "published",
+          "publish_time": "2026-12-26T11:40:01+0000"
+        },
+        "copyright_check_status": {
+          "status": "complete",
+          "matches_found": false
+        }
+      },
+      "error": null
+    },
+    "P-TWA-20261226-3-YT-v1": {
+      "url": "https://www.youtube.com/shorts/QXvki-1cP0Y",
+      "privacyStatus": "public",
+      "publishAt": null,
+      "uploadStatus": "processed",
+      "rejectionReason": null,
+      "failureReason": null,
+      "title": "The #1 reason passport applications get put on hold #Shorts"
+    },
+    "P-TWA-20261226-3-FB-v1": {
+      "permalink_url": "/reel/1747274140321582/",
+      "published": true,
+      "scheduled_publish_time": null,
+      "status": {
+        "video_status": "ready",
+        "uploading_phase": {
+          "status": "complete",
+          "bytes_transferred": 12482997
+        },
+        "processing_phase": {
+          "status": "complete"
+        },
+        "publishing_phase": {
+          "status": "complete",
+          "publish_status": "published",
+          "publish_time": "2026-12-26T12:00:14+0000"
         },
         "copyright_check_status": {
           "status": "complete",
