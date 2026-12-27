@@ -1,0 +1,152 @@
+{
+  "video_id": "TWA-20261228-1",
+  "version": 1,
+  "status": "SCRIPT_READY",
+  "pillar": "Safety & Security",
+  "traveler_category": [
+    "solo",
+    "couples",
+    "families",
+    "friends"
+  ],
+  "geographic_scope": "US travellers (State Department travel advisories)",
+  "voice": "af_heart",
+  "research": {
+    "verified_on": "2026-12-28",
+    "revalidate_on": "2027-06-28",
+    "facts": [
+      {
+        "claim": "State Department travel advisories use four levels: Level 1 Exercise normal precautions, Level 2 Exercise increased caution, Level 3 Reconsider travel, Level 4 Do not travel.",
+        "source": "https://travel.state.gov/en/international-travel/travel-advisories.html",
+        "source_type": "government (U.S. Department of State)"
+      },
+      {
+        "claim": "Advisories carry risk indicators such as Unrest (U), Crime (C), Health (H), Kidnapping or hostage taking (K), Terrorism (T), Wrongful detention (D), Natural disaster (N) and Other (O).",
+        "source": "https://travel.state.gov/en/international-travel/travel-advisories.html",
+        "source_type": "government (U.S. Department of State)"
+      },
+      {
+        "claim": "Sign up for STEP to get email updates from the local U.S. embassy or consulate.",
+        "source": "https://travel.state.gov/en/international-travel/travel-advisories.html",
+        "source_type": "government (U.S. Department of State)"
+      }
+    ],
+    "exceptions": [
+      "Levels can differ by region inside a country; read the full advisory."
+    ],
+    "risk_notes": "Only level names and indicator letters as on travel.state.gov; no country examples."
+  },
+  "publishing": {
+    "youtube_title": "Travel advisory levels 1 to 4, explained in 30 seconds #Shorts",
+    "youtube_description": "The U.S. State Department rates destinations from Level 1, exercise normal precautions, to Level 2, increased caution, Level 3, reconsider travel, and Level 4, do not travel. Letters show why, like C for crime, H for health, N for natural disaster and T for terrorism. Check your destination before you book, and sign up for STEP for embassy updates.\n\nSource: U.S. Department of State (travel.state.gov)\n\nBetter Tips. Better Trips.\n\n#travel #traveltips #travelsafety",
+    "facebook_caption": "Level 2? Level 3? What do travel advisories actually mean? 🌍 Here's the State Department scale.\n\n#travel #traveltips #travelsafety",
+    "disclosures": [
+      "Narration is AI-generated (synthetic voice). Visuals are original animation."
+    ]
+  },
+  "style": "flat",
+  "disclosure": "Narration is AI-generated (synthetic voice). Visuals are original animation.",
+  "voice_speed": 1.08,
+  "bed_volume": 0.3,
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "Your dream destination says Level 2. Should you worry?",
+      "on_screen": "Level what?",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_hook",
+        "hero": "globe",
+        "context": [
+          "TRAVEL ADVISORY",
+          "LEVEL 2?"
+        ],
+        "options": [
+          [
+            "IGNORE IT",
+            "backpack"
+          ],
+          [
+            "READ IT",
+            "rulebook"
+          ]
+        ],
+        "sticker": "KNOW THE SCALE"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "The State Department uses four levels. One, normal precautions. Two, increased caution.",
+      "on_screen": "Levels 1 and 2",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_list",
+        "hero": "rulebook",
+        "expr": "happy",
+        "items": [
+          "1: NORMAL",
+          "2: CAUTION",
+          "3: RECONSIDER"
+        ],
+        "sticker": "4: DO NOT GO",
+        "source": "SOURCE: STATE DEPT"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "Three, reconsider travel. Four, do not travel.",
+      "on_screen": "Levels 3 and 4",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_versus",
+        "left": [
+          "LEVEL 4",
+          "backpack"
+        ],
+        "right": [
+          "LEVEL 1",
+          "globe"
+        ],
+        "loser": "left",
+        "stamp": "DO NOT GO",
+        "note": "READ THE DETAILS",
+        "source": "SOURCE: STATE DEPT"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "Letters show why. C for crime, H for health, N for natural disaster, T for terrorism.",
+      "on_screen": "The letters",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_rules",
+        "hero": "rulebook",
+        "heading": "RISK LETTERS",
+        "checks": [
+          "C = CRIME",
+          "H = HEALTH",
+          "N = DISASTER"
+        ],
+        "source": "SOURCE: STATE DEPT",
+        "sticker": "T = TERROR"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "Check before you book, and sign up for STEP. Save this for your next trip!",
+      "on_screen": "Check first",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_cta",
+        "cast": [
+          "globe",
+          "rulebook",
+          "passport"
+        ],
+        "sticker": "CHECK THE LEVEL",
+        "note": "STEP FOR EMBASSY ALERTS",
+        "save": "SAVE FOR YOUR NEXT TRIP"
+      }
+    }
+  ]
+}

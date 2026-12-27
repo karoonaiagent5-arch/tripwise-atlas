@@ -1,0 +1,157 @@
+{
+  "video_id": "TWA-20261228-2",
+  "version": 1,
+  "status": "SCRIPT_READY",
+  "pillar": "Health & Wellness",
+  "traveler_category": [
+    "solo",
+    "couples",
+    "families",
+    "friends"
+  ],
+  "geographic_scope": "Travellers in cold weather (CDC Travelers' Health)",
+  "voice": "af_heart",
+  "research": {
+    "verified_on": "2026-12-28",
+    "revalidate_on": "2027-06-28",
+    "facts": [
+      {
+        "claim": "Wear warm clothing in several loose layers, a wind-resistant coat, and mittens, hats and scarves.",
+        "source": "https://wwwnc.cdc.gov/travel/page/cold-weather-and-travel",
+        "source_type": "government (CDC Travelers' Health)"
+      },
+      {
+        "claim": "Stay dry: your body loses heat quickly when wet; remove layers when you start to sweat, and choose waterproof shoes with good traction in wet conditions.",
+        "source": "https://wwwnc.cdc.gov/travel/page/cold-weather-and-travel",
+        "source_type": "government (CDC Travelers' Health)"
+      },
+      {
+        "claim": "Early hypothermia signs include shivering, tiredness, clumsiness and confusion; early frostbite signs include numbness, tingling, stinging or pain in exposed areas.",
+        "source": "https://wwwnc.cdc.gov/travel/page/cold-weather-and-travel",
+        "source_type": "government (CDC Travelers' Health)"
+      },
+      {
+        "claim": "Seek medical care immediately for hypothermia or frostbite; if not available, get somewhere warm and remove wet clothing.",
+        "source": "https://wwwnc.cdc.gov/travel/page/cold-weather-and-travel",
+        "source_type": "government (CDC Travelers' Health)"
+      }
+    ],
+    "exceptions": [
+      "Not medical advice; get medical care for hypothermia or frostbite."
+    ],
+    "risk_notes": "Signs and steps as on cdc.gov; no temperatures or treatments beyond the page."
+  },
+  "publishing": {
+    "youtube_title": "Snow trip? Don't make this cold-weather mistake #Shorts",
+    "youtube_description": "Heading somewhere cold? The CDC says dress in loose layers with a wind-resistant coat, hat, mittens and scarf, and stay dry, because wet clothes pull heat away fast. Take a layer off when you start to sweat. Shivering, clumsiness or confusion can mean hypothermia; numbness or tingling can mean frostbite. Get medical care right away.\n\nSource: CDC Travelers' Health (cdc.gov)\n\nBetter Tips. Better Trips.\n\n#travel #traveltips #wintertravel",
+    "facebook_caption": "Snow trip coming up? ❄️ The CDC's tips to stay warm, stay dry and spot the warning signs.\n\n#travel #traveltips #wintertravel",
+    "disclosures": [
+      "Narration is AI-generated (synthetic voice). Visuals are original animation."
+    ]
+  },
+  "style": "flat",
+  "disclosure": "Narration is AI-generated (synthetic voice). Visuals are original animation.",
+  "voice_speed": 1.08,
+  "bed_volume": 0.3,
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "Snow trip! One giant puffy jacket over a T-shirt. Good plan?",
+      "on_screen": "Snow trip?",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_hook",
+        "hero": "suitcase",
+        "context": [
+          "SNOW TRIP",
+          "ONE BIG JACKET?"
+        ],
+        "options": [
+          [
+            "ONE JACKET",
+            "backpack"
+          ],
+          [
+            "LAYERS",
+            "rulebook"
+          ]
+        ],
+        "sticker": "THE CDC SAYS"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "Dress in several loose layers, with a wind resistant coat, a hat, mittens, and a scarf.",
+      "on_screen": "Layer up",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_list",
+        "hero": "suitcase",
+        "expr": "happy",
+        "items": [
+          "LOOSE LAYERS",
+          "WINDPROOF COAT",
+          "HAT + MITTENS"
+        ],
+        "sticker": "PLUS A SCARF",
+        "source": "SOURCE: CDC"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "Stay dry. Wet clothes pull heat away fast. Take a layer off when you start to sweat.",
+      "on_screen": "Stay dry",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_versus",
+        "left": [
+          "WET + SWEATY",
+          "backpack"
+        ],
+        "right": [
+          "DRY LAYERS",
+          "rulebook"
+        ],
+        "loser": "left",
+        "stamp": "TOO COLD",
+        "note": "WATERPROOF SHOES",
+        "source": "SOURCE: CDC"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "Shivering, clumsiness, or confusion can mean hypothermia. Numbness or tingling can mean frostbite. Get medical care right away.",
+      "on_screen": "Warning signs",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_rules",
+        "hero": "rulebook",
+        "heading": "COLD SIGNS",
+        "checks": [
+          "SHIVERING",
+          "CONFUSION",
+          "NUMB, TINGLING"
+        ],
+        "source": "SOURCE: CDC",
+        "sticker": "GET HELP"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "Layer up, stay dry, know the signs. Save this for your snow trip!",
+      "on_screen": "Stay warm",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_cta",
+        "cast": [
+          "suitcase",
+          "rulebook",
+          "bottle"
+        ],
+        "sticker": "LAYERS + DRY",
+        "note": "KNOW THE SIGNS",
+        "save": "SAVE FOR YOUR SNOW TRIP"
+      }
+    }
+  ]
+}

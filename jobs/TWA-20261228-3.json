@@ -1,0 +1,162 @@
+{
+  "video_id": "TWA-20261228-3",
+  "version": 1,
+  "status": "SCRIPT_READY",
+  "pillar": "Visas & Entry",
+  "traveler_category": [
+    "solo",
+    "couples",
+    "families",
+    "friends"
+  ],
+  "geographic_scope": "Visitors and transit passengers to New Zealand (Immigration NZ)",
+  "voice": "af_heart",
+  "research": {
+    "verified_on": "2026-12-28",
+    "revalidate_on": "2027-06-28",
+    "facts": [
+      {
+        "claim": "You may be able to get an NZeTA if you are a citizen of a visa waiver country, a cruise or cargo ship passenger, or transiting through New Zealand.",
+        "source": "https://www.immigration.govt.nz/visas/new-zealand-electronic-travel-authority-nzeta/",
+        "source_type": "government (Immigration New Zealand)"
+      },
+      {
+        "claim": "An NZeTA costs from NZD $17, and the official app is cheaper than the online form.",
+        "source": "https://www.immigration.govt.nz/visas/new-zealand-electronic-travel-authority-nzeta/",
+        "source_type": "government (Immigration New Zealand)"
+      },
+      {
+        "claim": "Allow 72 hours; checks can take up to 3 days, or longer if more investigation is needed.",
+        "source": "https://www.immigration.govt.nz/visas/new-zealand-electronic-travel-authority-nzeta/",
+        "source_type": "government (Immigration New Zealand)"
+      },
+      {
+        "claim": "It is valid for 2 years, with each stay up to 3 months (6 months for UK citizens).",
+        "source": "https://www.immigration.govt.nz/visas/new-zealand-electronic-travel-authority-nzeta/",
+        "source_type": "government (Immigration New Zealand)"
+      },
+      {
+        "claim": "Apply on the official NZeTA website or the official mobile app.",
+        "source": "https://www.immigration.govt.nz/visas/new-zealand-electronic-travel-authority-nzeta/",
+        "source_type": "government (Immigration New Zealand)"
+      }
+    ],
+    "exceptions": [
+      "Eligibility depends on nationality; check immigration.govt.nz."
+    ],
+    "risk_notes": "Fee shown as 'from NZD $17' as on the official page; no claims about levies."
+  },
+  "publishing": {
+    "youtube_title": "Going to New Zealand? Apply for this 3 days early #Shorts",
+    "youtube_description": "Visa waiver travellers, cruise passengers and transit passengers may need an NZeTA for New Zealand. It costs from NZD $17, and the official app is cheaper than the online form. Allow 72 hours for checks. It's valid for 2 years, with stays of up to 3 months each. Apply only through the official NZeTA website or app.\n\nSource: Immigration New Zealand (immigration.govt.nz)\n\nBetter Tips. Better Trips.\n\n#travel #traveltips #newzealand",
+    "facebook_caption": "New Zealand trip? 🇳🇿 Don't leave your NZeTA to the last minute. Here's what Immigration NZ says.\n\n#travel #traveltips #newzealand",
+    "disclosures": [
+      "Narration is AI-generated (synthetic voice). Visuals are original animation."
+    ]
+  },
+  "style": "flat",
+  "disclosure": "Narration is AI-generated (synthetic voice). Visuals are original animation.",
+  "voice_speed": 1.08,
+  "bed_volume": 0.3,
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "Flying to New Zealand tomorrow, and you just heard about the NZeTA. Uh oh.",
+      "on_screen": "NZ tomorrow?",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_hook",
+        "hero": "passport",
+        "context": [
+          "FLIGHT TOMORROW",
+          "NZETA?"
+        ],
+        "options": [
+          [
+            "LAST MINUTE",
+            "backpack"
+          ],
+          [
+            "3 DAYS EARLY",
+            "rulebook"
+          ]
+        ],
+        "sticker": "PLAN AHEAD"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "Visa waiver travellers, cruise passengers, and transit passengers may need one.",
+      "on_screen": "Who needs it",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_list",
+        "hero": "globe",
+        "expr": "happy",
+        "items": [
+          "VISA WAIVER",
+          "CRUISE",
+          "TRANSIT"
+        ],
+        "sticker": "CHECK YOURS",
+        "source": "SOURCE: IMMIGRATION NZ"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "Allow seventy two hours. Checks can take up to three days.",
+      "on_screen": "Allow 72 hours",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_versus",
+        "left": [
+          "LAST MINUTE",
+          "backpack"
+        ],
+        "right": [
+          "3 DAYS EARLY",
+          "rulebook"
+        ],
+        "loser": "left",
+        "stamp": "TOO LATE",
+        "note": "ALLOW 72 HOURS",
+        "source": "SOURCE: IMMIGRATION NZ"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "It costs from seventeen New Zealand dollars, cheaper on the official app, and lasts two years.",
+      "on_screen": "The basics",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_rules",
+        "hero": "passport",
+        "heading": "NZETA",
+        "checks": [
+          "FROM NZ$17",
+          "APP IS CHEAPER",
+          "2 YEARS"
+        ],
+        "source": "SOURCE: IMMIGRATION NZ",
+        "sticker": "OFFICIAL ONLY"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "Apply early, apply official. Save this for your New Zealand trip!",
+      "on_screen": "Kia ora",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_cta",
+        "cast": [
+          "passport",
+          "globe",
+          "rulebook"
+        ],
+        "sticker": "APPLY 3 DAYS EARLY",
+        "note": "OFFICIAL APP OR SITE",
+        "save": "SAVE FOR YOUR NZ TRIP"
+      }
+    }
+  ]
+}
