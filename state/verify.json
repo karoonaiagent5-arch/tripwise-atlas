@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-26T12:13:16+00:00",
+  "at": "2026-12-27T12:13:33+00:00",
   "items": {
     "P-TWA-20261211-T1-YT-v6": {
       "url": "https://www.youtube.com/shorts/_IF1qgF5NO0",
@@ -147,10 +147,6 @@
           "status": "complete",
           "publish_status": "published",
           "publish_time": "2026-12-13T11:00:06+0000"
-        },
-        "copyright_check_status": {
-          "status": "complete",
-          "matches_found": false
         }
       },
       "error": null
@@ -181,10 +177,6 @@
           "status": "complete",
           "publish_status": "published",
           "publish_time": "2026-12-13T11:40:00+0000"
-        },
-        "copyright_check_status": {
-          "status": "complete",
-          "matches_found": false
         }
       },
       "error": null
@@ -215,10 +207,6 @@
           "status": "complete",
           "publish_status": "published",
           "publish_time": "2026-12-13T12:00:14+0000"
-        },
-        "copyright_check_status": {
-          "status": "complete",
-          "matches_found": false
         }
       },
       "error": null
@@ -1541,6 +1529,108 @@
           "status": "complete",
           "publish_status": "published",
           "publish_time": "2026-12-26T12:00:14+0000"
+        },
+        "copyright_check_status": {
+          "status": "complete",
+          "matches_found": false
+        }
+      },
+      "error": null
+    },
+    "P-TWA-20261227-1-YT-v1": {
+      "url": "https://www.youtube.com/shorts/AwRBBwjOFwI",
+      "privacyStatus": "public",
+      "publishAt": null,
+      "uploadStatus": "processed",
+      "rejectionReason": null,
+      "failureReason": null,
+      "title": "Flying to Canada? Check this before check-in #Shorts"
+    },
+    "P-TWA-20261227-1-FB-v1": {
+      "permalink_url": "/reel/1524202609591744/",
+      "published": true,
+      "scheduled_publish_time": null,
+      "status": {
+        "video_status": "ready",
+        "uploading_phase": {
+          "status": "complete",
+          "bytes_transferred": 3703343
+        },
+        "processing_phase": {
+          "status": "complete"
+        },
+        "publishing_phase": {
+          "status": "complete",
+          "publish_status": "published",
+          "publish_time": "2026-12-27T11:00:12+0000"
+        },
+        "copyright_check_status": {
+          "status": "complete",
+          "matches_found": false
+        }
+      },
+      "error": null
+    },
+    "P-TWA-20261227-2-YT-v1": {
+      "url": "https://www.youtube.com/shorts/jpskLrAtx8w",
+      "privacyStatus": "public",
+      "publishAt": null,
+      "uploadStatus": "processed",
+      "rejectionReason": null,
+      "failureReason": null,
+      "title": "Traveling abroad? Check this vaccine first #Shorts"
+    },
+    "P-TWA-20261227-2-FB-v1": {
+      "permalink_url": "/reel/1631548362332819/",
+      "published": true,
+      "scheduled_publish_time": null,
+      "status": {
+        "video_status": "ready",
+        "uploading_phase": {
+          "status": "complete",
+          "bytes_transferred": 12305167
+        },
+        "processing_phase": {
+          "status": "complete"
+        },
+        "publishing_phase": {
+          "status": "complete",
+          "publish_status": "published",
+          "publish_time": "2026-12-27T11:40:01+0000"
+        },
+        "copyright_check_status": {
+          "status": "complete",
+          "matches_found": false
+        }
+      },
+      "error": null
+    },
+    "P-TWA-20261227-3-YT-v1": {
+      "url": "https://www.youtube.com/shorts/2jvxGXJWPSI",
+      "privacyStatus": "public",
+      "publishAt": null,
+      "uploadStatus": "processed",
+      "rejectionReason": null,
+      "failureReason": null,
+      "title": "Hot trip? Know these heat warning signs #Shorts"
+    },
+    "P-TWA-20261227-3-FB-v1": {
+      "permalink_url": "/reel/1477551094092199/",
+      "published": true,
+      "scheduled_publish_time": null,
+      "status": {
+        "video_status": "ready",
+        "uploading_phase": {
+          "status": "complete",
+          "bytes_transferred": 7355938
+        },
+        "processing_phase": {
+          "status": "complete"
+        },
+        "publishing_phase": {
+          "status": "complete",
+          "publish_status": "published",
+          "publish_time": "2026-12-27T12:00:03+0000"
         },
         "copyright_check_status": {
           "status": "complete",
