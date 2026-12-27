@@ -8,12 +8,55 @@
   "gmail_thread_id": "1a2b494cb23fa626",
   "deadline": "2026-12-27T15:00:00+07:00",
   "videos": [
-    {"video_id": "TWA-20261227-1", "version": 1, "slot": 1, "music": "futurebass", "theme": "paper"},
-    {"video_id": "TWA-20261227-2", "version": 1, "slot": 2, "music": "sneaky_clar", "theme": "vintage"},
-    {"video_id": "TWA-20261227-3", "version": 1, "slot": 3, "music": "sneaky_lofi", "theme": "pop"}
+    {
+      "video_id": "TWA-20261227-1",
+      "version": 1,
+      "slot": 1,
+      "music": "futurebass",
+      "theme": "paper"
+    },
+    {
+      "video_id": "TWA-20261227-2",
+      "version": 1,
+      "slot": 2,
+      "music": "sneaky_clar",
+      "theme": "vintage"
+    },
+    {
+      "video_id": "TWA-20261227-3",
+      "version": 1,
+      "slot": 3,
+      "music": "sneaky_lofi",
+      "theme": "pop"
+    }
   ],
   "incidents": [],
   "reminder_sent": false,
-  "closed": false,
-  "outcome": "PENDING"
+  "closed": true,
+  "outcome": "APPROVED_ALL_SCHEDULED",
+  "approval_message_id": "1a2b59ff9824e610",
+  "approved_at": "2026-12-27T10:51:16+07:00",
+  "scheduled": [
+    {
+      "video_id": "TWA-20261227-1",
+      "version": 1,
+      "slot_time": "2026-12-27T18:00:00+07:00",
+      "youtube_id": "AwRBBwjOFwI",
+      "facebook_reel_id": "1524202609591744"
+    },
+    {
+      "video_id": "TWA-20261227-2",
+      "version": 1,
+      "slot_time": "2026-12-27T18:40:00+07:00",
+      "youtube_id": "jpskLrAtx8w",
+      "facebook_reel_id": "1631548362332819"
+    },
+    {
+      "video_id": "TWA-20261227-3",
+      "version": 1,
+      "slot_time": "2026-12-27T19:00:00+07:00",
+      "youtube_id": "2jvxGXJWPSI",
+      "facebook_reel_id": "1477551094092199"
+    }
+  ]
 }
