@@ -1,0 +1,19 @@
+{
+  "batch_id": "B-20261228",
+  "date": "2026-12-28",
+  "sent_at": "2026-12-28T05:56:20+07:00",
+  "sent_from": "karoonaiagent@gmail.com",
+  "sent_to": "karoonaiagent5@gmail.com",
+  "gmail_message_id": "1a2b9b7d08b8eaf9",
+  "gmail_thread_id": "1a2b9b7d08b8eaf9",
+  "deadline": "2026-12-28T15:00:00+07:00",
+  "videos": [
+    {"video_id": "TWA-20261228-1", "version": 1, "slot": 1, "music": "sneaky", "theme": "vintage"},
+    {"video_id": "TWA-20261228-2", "version": 1, "slot": 2, "music": "tropical", "theme": "pop"},
+    {"video_id": "TWA-20261228-3", "version": 1, "slot": 3, "music": "sneaky_glock", "theme": "paper"}
+  ],
+  "incidents": [],
+  "reminder_sent": false,
+  "closed": false,
+  "outcome": "PENDING"
+}
