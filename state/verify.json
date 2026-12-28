@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-27T12:13:33+00:00",
+  "at": "2026-12-28T12:13:02+00:00",
   "items": {
     "P-TWA-20261211-T1-YT-v6": {
       "url": "https://www.youtube.com/shorts/_IF1qgF5NO0",
@@ -255,10 +255,6 @@
           "status": "complete",
           "publish_status": "published",
           "publish_time": "2026-12-14T11:00:11+0000"
-        },
-        "copyright_check_status": {
-          "status": "complete",
-          "matches_found": false
         }
       },
       "error": null
@@ -280,10 +276,6 @@
           "status": "complete",
           "publish_status": "published",
           "publish_time": "2026-12-14T11:40:00+0000"
-        },
-        "copyright_check_status": {
-          "status": "complete",
-          "matches_found": false
         }
       },
       "error": null
@@ -305,10 +297,6 @@
           "status": "complete",
           "publish_status": "published",
           "publish_time": "2026-12-14T12:00:07+0000"
-        },
-        "copyright_check_status": {
-          "status": "complete",
-          "matches_found": false
         }
       },
       "error": null
@@ -1631,6 +1619,108 @@
           "status": "complete",
           "publish_status": "published",
           "publish_time": "2026-12-27T12:00:03+0000"
+        },
+        "copyright_check_status": {
+          "status": "complete",
+          "matches_found": false
+        }
+      },
+      "error": null
+    },
+    "P-TWA-20261228-1-YT-v1": {
+      "url": "https://www.youtube.com/shorts/I8qvTpIh6pc",
+      "privacyStatus": "public",
+      "publishAt": null,
+      "uploadStatus": "processed",
+      "rejectionReason": null,
+      "failureReason": null,
+      "title": "Travel advisory levels 1 to 4, explained in 30 seconds #Shorts"
+    },
+    "P-TWA-20261228-1-FB-v1": {
+      "permalink_url": "/reel/1054567600282870/",
+      "published": true,
+      "scheduled_publish_time": null,
+      "status": {
+        "video_status": "ready",
+        "uploading_phase": {
+          "status": "complete",
+          "bytes_transferred": 10697897
+        },
+        "processing_phase": {
+          "status": "complete"
+        },
+        "publishing_phase": {
+          "status": "complete",
+          "publish_status": "published",
+          "publish_time": "2026-12-28T11:00:28+0000"
+        },
+        "copyright_check_status": {
+          "status": "complete",
+          "matches_found": false
+        }
+      },
+      "error": null
+    },
+    "P-TWA-20261228-2-YT-v1": {
+      "url": "https://www.youtube.com/shorts/kMLAg8FZpRM",
+      "privacyStatus": "public",
+      "publishAt": null,
+      "uploadStatus": "processed",
+      "rejectionReason": null,
+      "failureReason": null,
+      "title": "Snow trip? Don't make this cold-weather mistake #Shorts"
+    },
+    "P-TWA-20261228-2-FB-v1": {
+      "permalink_url": "/reel/1121361027599471/",
+      "published": true,
+      "scheduled_publish_time": null,
+      "status": {
+        "video_status": "ready",
+        "uploading_phase": {
+          "status": "complete",
+          "bytes_transferred": 6702649
+        },
+        "processing_phase": {
+          "status": "complete"
+        },
+        "publishing_phase": {
+          "status": "complete",
+          "publish_status": "published",
+          "publish_time": "2026-12-28T11:40:01+0000"
+        },
+        "copyright_check_status": {
+          "status": "complete",
+          "matches_found": false
+        }
+      },
+      "error": null
+    },
+    "P-TWA-20261228-3-YT-v1": {
+      "url": "https://www.youtube.com/shorts/rNSZzmK_KJs",
+      "privacyStatus": "public",
+      "publishAt": null,
+      "uploadStatus": "processed",
+      "rejectionReason": null,
+      "failureReason": null,
+      "title": "Going to New Zealand? Apply for this 3 days early #Shorts"
+    },
+    "P-TWA-20261228-3-FB-v1": {
+      "permalink_url": "/reel/2242739046315030/",
+      "published": true,
+      "scheduled_publish_time": null,
+      "status": {
+        "video_status": "ready",
+        "uploading_phase": {
+          "status": "complete",
+          "bytes_transferred": 3574781
+        },
+        "processing_phase": {
+          "status": "complete"
+        },
+        "publishing_phase": {
+          "status": "complete",
+          "publish_status": "published",
+          "publish_time": "2026-12-28T12:00:06+0000"
         },
         "copyright_check_status": {
           "status": "complete",
