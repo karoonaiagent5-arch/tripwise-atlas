@@ -1,0 +1,162 @@
+{
+  "video_id": "TWA-20261229-2",
+  "version": 1,
+  "status": "SCRIPT_READY",
+  "pillar": "Health & Wellness",
+  "traveler_category": [
+    "solo",
+    "couples",
+    "families",
+    "friends"
+  ],
+  "geographic_scope": "Pregnant travellers (CDC Travelers' Health)",
+  "voice": "af_heart",
+  "research": {
+    "verified_on": "2026-12-29",
+    "revalidate_on": "2027-06-29",
+    "facts": [
+      {
+        "claim": "See a healthcare provider or travel health specialist at least 4 to 6 weeks before you leave.",
+        "source": "https://wwwnc.cdc.gov/travel/page/pregnant-travelers",
+        "source_type": "government (CDC Travelers' Health)"
+      },
+      {
+        "claim": "Check airline or cruise policies: some airlines let you fly until 36 weeks, others have an earlier cutoff; cruises may not allow travel after 24 to 28 weeks.",
+        "source": "https://wwwnc.cdc.gov/travel/page/pregnant-travelers",
+        "source_type": "government (CDC Travelers' Health)"
+      },
+      {
+        "claim": "Check that your insurance covers pregnancy and newborn care overseas; consider travel health and medical evacuation insurance.",
+        "source": "https://wwwnc.cdc.gov/travel/page/pregnant-travelers",
+        "source_type": "government (CDC Travelers' Health)"
+      },
+      {
+        "claim": "If you are pregnant, do not travel to areas with risk of Zika.",
+        "source": "https://wwwnc.cdc.gov/travel/page/pregnant-travelers",
+        "source_type": "government (CDC Travelers' Health)"
+      },
+      {
+        "claim": "To lower blood clot risk, walk around about every hour; your doctor may recommend compression stockings or seated leg exercises.",
+        "source": "https://wwwnc.cdc.gov/travel/page/pregnant-travelers",
+        "source_type": "government (CDC Travelers' Health)"
+      }
+    ],
+    "exceptions": [
+      "Not medical advice; talk to your healthcare provider."
+    ],
+    "risk_notes": "Advice as on cdc.gov; viewers told to talk to their provider."
+  },
+  "publishing": {
+    "youtube_title": "Traveling while pregnant? Do these first #Shorts",
+    "youtube_description": "Planning a trip while pregnant? The CDC says see your healthcare provider at least 4 to 6 weeks before you go. Check airline and cruise cutoffs, some airlines allow flying until 36 weeks, others stop earlier. Make sure your insurance covers pregnancy care abroad. Skip areas with Zika risk, and on long trips walk around about every hour.\n\nSource: CDC Travelers' Health (cdc.gov)\n\nBetter Tips. Better Trips.\n\n#travel #traveltips #pregnancy",
+    "facebook_caption": "Babymoon coming up? 🤰✈️ Here's the CDC checklist for traveling while pregnant.\n\n#travel #traveltips #babymoon",
+    "disclosures": [
+      "Narration is AI-generated (synthetic voice). Visuals are original animation."
+    ]
+  },
+  "style": "flat",
+  "disclosure": "Narration is AI-generated (synthetic voice). Visuals are original animation.",
+  "voice_speed": 1.08,
+  "bed_volume": 0.3,
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "Babymoon booked! But have you checked these first?",
+      "on_screen": "Babymoon?",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_hook",
+        "hero": "suitcase",
+        "context": [
+          "BABYMOON",
+          "BOOKED!"
+        ],
+        "options": [
+          [
+            "JUST GO",
+            "backpack"
+          ],
+          [
+            "CHECK FIRST",
+            "rulebook"
+          ]
+        ],
+        "sticker": "THE CDC SAYS"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "See your healthcare provider at least four to six weeks before you go.",
+      "on_screen": "Plan ahead",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_rules",
+        "hero": "rulebook",
+        "heading": "BEFORE YOU GO",
+        "checks": [
+          "SEE A PROVIDER",
+          "4-6 WEEKS AHEAD",
+          "CHECK INSURANCE"
+        ],
+        "source": "SOURCE: CDC",
+        "sticker": "PLAN EARLY"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "Check airline and cruise cutoffs. Some airlines allow flying until thirty six weeks. Others stop earlier.",
+      "on_screen": "Cutoffs",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_list",
+        "hero": "ticket",
+        "expr": "happy",
+        "items": [
+          "AIRLINE RULES",
+          "36 WEEKS MAX",
+          "CRUISES: EARLIER"
+        ],
+        "sticker": "ASK FIRST",
+        "source": "SOURCE: CDC"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "Skip areas with Zika risk. On long trips, walk around about every hour.",
+      "on_screen": "On the trip",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_versus",
+        "left": [
+          "ZIKA AREA",
+          "backpack"
+        ],
+        "right": [
+          "SAFER PICK",
+          "rulebook"
+        ],
+        "loser": "left",
+        "stamp": "AVOID",
+        "note": "WALK EVERY HOUR",
+        "source": "SOURCE: CDC"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "Plan early, travel safe. Save this for your babymoon!",
+      "on_screen": "Travel safe",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_cta",
+        "cast": [
+          "suitcase",
+          "rulebook",
+          "ticket"
+        ],
+        "sticker": "PLAN WITH YOUR DOCTOR",
+        "note": "4-6 WEEKS BEFORE",
+        "save": "SAVE FOR YOUR BABYMOON"
+      }
+    }
+  ]
+}

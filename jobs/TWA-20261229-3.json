@@ -1,0 +1,162 @@
+{
+  "video_id": "TWA-20261229-3",
+  "version": 1,
+  "status": "SCRIPT_READY",
+  "pillar": "Flights & Airports",
+  "traveler_category": [
+    "solo",
+    "couples",
+    "families",
+    "friends"
+  ],
+  "geographic_scope": "US citizens and Canadian visitors arriving in the US (CBP)",
+  "voice": "af_heart",
+  "research": {
+    "verified_on": "2026-12-29",
+    "revalidate_on": "2027-06-29",
+    "facts": [
+      {
+        "claim": "Mobile Passport Control uses authorized apps to streamline arrival into the U.S. and is available to U.S. citizens and Canadian visitors.",
+        "source": "https://www.cbp.gov/travel/us-citizens/mobile-passport-control",
+        "source_type": "government (U.S. Customs and Border Protection)"
+      },
+      {
+        "claim": "The apps are free to use and do not require pre-approval.",
+        "source": "https://www.cbp.gov/travel/us-citizens/mobile-passport-control",
+        "source_type": "government (U.S. Customs and Border Protection)"
+      },
+      {
+        "claim": "On arrival you add your trip, a self-photo and answers to CBP questions, submit, and get a QR-coded receipt to show with your passport to a CBP officer.",
+        "source": "https://www.cbp.gov/travel/us-citizens/mobile-passport-control",
+        "source_type": "government (U.S. Customs and Border Protection)"
+      },
+      {
+        "claim": "Up to 12 family profiles can be created and one household can submit together.",
+        "source": "https://www.cbp.gov/travel/us-citizens/mobile-passport-control",
+        "source_type": "government (U.S. Customs and Border Protection)"
+      },
+      {
+        "claim": "It is available at listed U.S. airports and seaports; you still need your physical passport.",
+        "source": "https://www.cbp.gov/travel/us-citizens/mobile-passport-control",
+        "source_type": "government (U.S. Customs and Border Protection)"
+      }
+    ],
+    "exceptions": [
+      "Only at participating airports and seaports; check cbp.gov."
+    ],
+    "risk_notes": "Eligibility limited to what cbp.gov states; no wait-time claims."
+  },
+  "publishing": {
+    "youtube_title": "Free app for a faster US passport line #Shorts",
+    "youtube_description": "US citizens and Canadian visitors can use CBP's Mobile Passport Control at participating airports and seaports. The authorized apps are free and need no pre-approval. After landing, add your trip, a selfie and CBP's questions, submit, then show the QR receipt with your passport to the officer. One household can submit together, up to 12 profiles.\n\nSource: U.S. Customs and Border Protection (cbp.gov)\n\nBetter Tips. Better Trips.\n\n#travel #traveltips #airport",
+    "facebook_caption": "Landing back in the US? 🇺🇸📱 This free CBP app can make passport control easier. Here's how it works.\n\n#travel #traveltips #airport",
+    "disclosures": [
+      "Narration is AI-generated (synthetic voice). Visuals are original animation."
+    ]
+  },
+  "style": "flat",
+  "disclosure": "Narration is AI-generated (synthetic voice). Visuals are original animation.",
+  "voice_speed": 1.08,
+  "bed_volume": 0.3,
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "Long flight home, and now the passport line. Is there an easier way?",
+      "on_screen": "Long line?",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_hook",
+        "hero": "passport",
+        "context": [
+          "BACK IN THE US",
+          "PASSPORT LINE"
+        ],
+        "options": [
+          [
+            "WAIT IT OUT",
+            "backpack"
+          ],
+          [
+            "MPC APP",
+            "rulebook"
+          ]
+        ],
+        "sticker": "FREE APP"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "US citizens and Canadian visitors can use Mobile Passport Control at participating airports and seaports.",
+      "on_screen": "Who can use it",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_list",
+        "hero": "globe",
+        "expr": "happy",
+        "items": [
+          "US CITIZENS",
+          "CANADIAN VISITORS",
+          "SELECT PORTS"
+        ],
+        "sticker": "FREE",
+        "source": "SOURCE: CBP"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "The apps are free, and need no pre-approval. After landing, add your trip, a selfie, and answer CBP's questions.",
+      "on_screen": "How it works",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_rules",
+        "hero": "passport",
+        "heading": "MPC STEPS",
+        "checks": [
+          "ADD TRIP",
+          "SELFIE",
+          "ANSWER, SUBMIT"
+        ],
+        "source": "SOURCE: CBP",
+        "sticker": "NO PRE-APPROVAL"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "Show the QR receipt with your passport to the officer. One household can submit together.",
+      "on_screen": "At the desk",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_versus",
+        "left": [
+          "NO PASSPORT",
+          "ticket"
+        ],
+        "right": [
+          "QR + PASSPORT",
+          "passport"
+        ],
+        "loser": "left",
+        "stamp": "NEED BOTH",
+        "note": "UP TO 12 PROFILES",
+        "source": "SOURCE: CBP"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "Download before you fly home. Save this for your next trip!",
+      "on_screen": "Welcome home",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_cta",
+        "cast": [
+          "passport",
+          "rulebook",
+          "globe"
+        ],
+        "sticker": "TRY MPC",
+        "note": "PASSPORT STILL NEEDED",
+        "save": "SAVE FOR YOUR NEXT TRIP"
+      }
+    }
+  ]
+}

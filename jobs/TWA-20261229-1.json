@@ -1,0 +1,157 @@
+{
+  "video_id": "TWA-20261229-1",
+  "version": 1,
+  "status": "SCRIPT_READY",
+  "pillar": "Flights & Airports",
+  "traveler_category": [
+    "solo",
+    "couples",
+    "families",
+    "friends"
+  ],
+  "geographic_scope": "All air passengers (FAA)",
+  "voice": "af_heart",
+  "research": {
+    "verified_on": "2026-12-29",
+    "revalidate_on": "2027-06-29",
+    "facts": [
+      {
+        "claim": "Turbulence is air movement that normally cannot be seen, often occurs unexpectedly, and can occur when the sky appears clear.",
+        "source": "https://www.faa.gov/travelers/fly_safe/turbulence",
+        "source_type": "government (Federal Aviation Administration)"
+      },
+      {
+        "claim": "Turbulence can throw passengers who are not wearing seat belts from their seats without warning; the FAA advises keeping your seat belt buckled at all times.",
+        "source": "https://www.faa.gov/travelers/fly_safe/turbulence",
+        "source_type": "government (Federal Aviation Administration)"
+      },
+      {
+        "claim": "Listen to pilots and flight attendants, and follow your airline's carry-on restrictions.",
+        "source": "https://www.faa.gov/travelers/fly_safe/turbulence",
+        "source_type": "government (Federal Aviation Administration)"
+      },
+      {
+        "claim": "The safest place for children under two is a government-approved child seat or device.",
+        "source": "https://www.faa.gov/travelers/fly_safe/turbulence",
+        "source_type": "government (Federal Aviation Administration)"
+      }
+    ],
+    "exceptions": [
+      "General FAA guidance."
+    ],
+    "risk_notes": "No injury statistics used; advice quoted from faa.gov."
+  },
+  "publishing": {
+    "youtube_title": "Seat belt sign off? Keep it on anyway #Shorts",
+    "youtube_description": "The FAA says turbulence usually can't be seen, often comes without warning, and can happen even in clear skies. It can throw unbelted passengers from their seats, so keep your seat belt buckled whenever you're seated. Listen to the crew, follow carry-on rules, and put kids under 2 in an approved child seat.\n\nSource: Federal Aviation Administration (faa.gov)\n\nBetter Tips. Better Trips.\n\n#travel #traveltips #flying",
+    "facebook_caption": "Seat belt sign just went off... unbuckle or keep it on? ✈️ Here's what the FAA says about turbulence.\n\n#travel #traveltips #flying",
+    "disclosures": [
+      "Narration is AI-generated (synthetic voice). Visuals are original animation."
+    ]
+  },
+  "style": "flat",
+  "disclosure": "Narration is AI-generated (synthetic voice). Visuals are original animation.",
+  "voice_speed": 1.08,
+  "bed_volume": 0.3,
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "The seat belt sign just turned off. Time to unbuckle?",
+      "on_screen": "Sign off?",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_hook",
+        "hero": "ticket",
+        "context": [
+          "SEAT BELT SIGN",
+          "JUST WENT OFF"
+        ],
+        "options": [
+          [
+            "UNBUCKLE",
+            "backpack"
+          ],
+          [
+            "KEEP IT ON",
+            "rulebook"
+          ]
+        ],
+        "sticker": "THE FAA SAYS"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "Turbulence usually can't be seen, often comes without warning, and can happen even in clear skies.",
+      "on_screen": "No warning",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_list",
+        "hero": "globe",
+        "expr": "shock",
+        "items": [
+          "INVISIBLE",
+          "NO WARNING",
+          "CLEAR SKIES TOO"
+        ],
+        "sticker": "SURPRISE!",
+        "source": "SOURCE: FAA"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "It can throw unbelted passengers from their seats. Keep your belt buckled whenever you're seated.",
+      "on_screen": "Stay buckled",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_versus",
+        "left": [
+          "UNBUCKLED",
+          "backpack"
+        ],
+        "right": [
+          "BUCKLED",
+          "rulebook"
+        ],
+        "loser": "left",
+        "stamp": "RISKY",
+        "note": "BELT ON WHEN SEATED",
+        "source": "SOURCE: FAA"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "Listen to the crew, follow carry-on rules, and put kids under two in an approved child seat.",
+      "on_screen": "Fly safe",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_rules",
+        "hero": "rulebook",
+        "heading": "FLY SAFE",
+        "checks": [
+          "LISTEN TO CREW",
+          "CARRY-ON RULES",
+          "CHILD SEAT"
+        ],
+        "source": "SOURCE: FAA",
+        "sticker": "UNDER 2"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "Buckle up, even when the sign is off. Save this for your next flight!",
+      "on_screen": "Buckle up",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_cta",
+        "cast": [
+          "ticket",
+          "rulebook",
+          "suitcase"
+        ],
+        "sticker": "KEEP IT BUCKLED",
+        "note": "EVEN WHEN THE SIGN IS OFF",
+        "save": "SAVE FOR YOUR NEXT FLIGHT"
+      }
+    }
+  ]
+}
