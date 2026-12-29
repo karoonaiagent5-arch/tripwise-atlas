@@ -1,6 +1,6 @@
 {
   "video_id": "TWA-20261230-3",
-  "version": 1,
+  "version": 2,
   "status": "SCRIPT_READY",
   "pillar": "Health & Wellness",
   "traveler_category": [
@@ -126,18 +126,15 @@
       "on_screen": "Paid jabs",
       "fallback_color": "#142D3B",
       "graphic": {
-        "type": "obj_versus",
-        "left": [
-          "FREE AT GP",
-          "rulebook"
+        "type": "obj_list",
+        "hero": "bottle",
+        "expr": "happy",
+        "items": [
+          "RABIES",
+          "HEP B",
+          "YELLOW FEVER"
         ],
-        "right": [
-          "YOU PAY",
-          "bottle"
-        ],
-        "loser": "right",
-        "stamp": "PAID",
-        "note": "RABIES, HEP B, YELLOW FEVER",
+        "sticker": "YOU PAY",
         "source": "SOURCE: NHS"
       }
     },
