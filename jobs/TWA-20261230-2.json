@@ -1,0 +1,157 @@
+{
+  "video_id": "TWA-20261230-2",
+  "version": 1,
+  "status": "SCRIPT_READY",
+  "pillar": "Packing & Gear",
+  "traveler_category": [
+    "solo",
+    "couples",
+    "families",
+    "friends"
+  ],
+  "geographic_scope": "Air travellers screened by TSA",
+  "voice": "af_heart",
+  "research": {
+    "verified_on": "2026-12-30",
+    "revalidate_on": "2027-06-30",
+    "facts": [
+      {
+        "claim": "The FAA prohibits electronic cigarettes and vaping devices in checked bags.",
+        "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/electronic-cigarettes-and-vaping-devices",
+        "source_type": "government (Transportation Security Administration)"
+      },
+      {
+        "claim": "Battery-powered e-cigarettes and vaping devices may only be carried in the aircraft cabin, in carry-on baggage or on your person.",
+        "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/electronic-cigarettes-and-vaping-devices",
+        "source_type": "government (Transportation Security Administration)"
+      },
+      {
+        "claim": "If a carry-on bag is checked at the gate or planeside, remove all e-cigarette and vaping devices from it.",
+        "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/electronic-cigarettes-and-vaping-devices",
+        "source_type": "government (Transportation Security Administration)"
+      },
+      {
+        "claim": "Check with your airline for additional restrictions; the TSA officer makes the final decision at the checkpoint.",
+        "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/electronic-cigarettes-and-vaping-devices",
+        "source_type": "government (Transportation Security Administration)"
+      }
+    ],
+    "exceptions": [
+      "Airlines and other countries may have stricter rules."
+    ],
+    "risk_notes": "Rules quoted from tsa.gov; no health claims about vaping."
+  },
+  "publishing": {
+    "youtube_title": "Vape in your checked bag? Big mistake #Shorts",
+    "youtube_description": "The FAA prohibits e-cigarettes and vaping devices in checked bags. Keep them in the cabin, in your carry-on or on your person. If your carry-on gets checked at the gate, take the vape out first. And check your airline for extra rules.\n\nSource: Transportation Security Administration (tsa.gov)\n\nBetter Tips. Better Trips.\n\n#travel #traveltips #packing",
+    "facebook_caption": "Packing your vape? 🧳 Here's where it has to go, per TSA rules.\n\n#travel #traveltips #packingtips",
+    "disclosures": [
+      "Narration is AI-generated (synthetic voice). Visuals are original animation."
+    ]
+  },
+  "style": "flat",
+  "disclosure": "Narration is AI-generated (synthetic voice). Visuals are original animation.",
+  "voice_speed": 1.08,
+  "bed_volume": 0.3,
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "Packing your vape. Checked bag, or carry-on?",
+      "on_screen": "Vape check",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_hook",
+        "hero": "suitcase",
+        "context": [
+          "PACKING",
+          "YOUR VAPE"
+        ],
+        "options": [
+          [
+            "CHECKED BAG",
+            "suitcase"
+          ],
+          [
+            "CARRY-ON",
+            "backpack"
+          ]
+        ],
+        "sticker": "TSA RULES"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "Vapes and e-cigarettes are banned from checked bags.",
+      "on_screen": "Not checked",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_versus",
+        "left": [
+          "CHECKED BAG",
+          "suitcase"
+        ],
+        "right": [
+          "CARRY-ON",
+          "backpack"
+        ],
+        "loser": "left",
+        "stamp": "BANNED",
+        "note": "CABIN ONLY",
+        "source": "SOURCE: TSA"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "Keep them in the cabin, in your carry-on or on your person.",
+      "on_screen": "Cabin only",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_list",
+        "hero": "backpack",
+        "expr": "happy",
+        "items": [
+          "CARRY-ON BAG",
+          "IN YOUR POCKET",
+          "NOT CHECKED"
+        ],
+        "sticker": "CABIN",
+        "source": "SOURCE: TSA"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "Gate checking your bag? Take the vape out first. And check your airline for extra rules.",
+      "on_screen": "Gate check",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_rules",
+        "hero": "rulebook",
+        "heading": "GATE CHECK",
+        "checks": [
+          "TAKE IT OUT",
+          "KEEP IT ON YOU",
+          "ASK AIRLINE"
+        ],
+        "source": "SOURCE: TSA",
+        "sticker": "DON'T FORGET"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "Vape stays with you, not in the hold. Save this before you pack!",
+      "on_screen": "Pack right",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_cta",
+        "cast": [
+          "backpack",
+          "rulebook",
+          "suitcase"
+        ],
+        "sticker": "KEEP IT WITH YOU",
+        "note": "NEVER IN CHECKED BAGS",
+        "save": "SAVE BEFORE YOU PACK"
+      }
+    }
+  ]
+}

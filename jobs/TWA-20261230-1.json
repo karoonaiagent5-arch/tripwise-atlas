@@ -1,0 +1,157 @@
+{
+  "video_id": "TWA-20261230-1",
+  "version": 1,
+  "status": "SCRIPT_READY",
+  "pillar": "Flights & Airports",
+  "traveler_category": [
+    "solo",
+    "couples",
+    "families",
+    "friends"
+  ],
+  "geographic_scope": "Air passengers on flights covered by EU rules (Your Europe)",
+  "voice": "af_heart",
+  "research": {
+    "verified_on": "2026-12-30",
+    "revalidate_on": "2027-06-30",
+    "facts": [
+      {
+        "claim": "EU rules cover flights within the EU, flights from the EU to a non-EU country, and flights into the EU operated by an EU airline.",
+        "source": "https://europa.eu/youreurope/citizens/travel/passenger-rights/air/index_en.htm",
+        "source_type": "government (European Union, Your Europe)"
+      },
+      {
+        "claim": "If you reach your final destination 3 or more hours late you may be entitled to compensation of 250, 400 or 600 euros depending on distance, unless extraordinary circumstances caused the delay.",
+        "source": "https://europa.eu/youreurope/citizens/travel/passenger-rights/air/index_en.htm",
+        "source_type": "government (European Union, Your Europe)"
+      },
+      {
+        "claim": "Extraordinary circumstances include air traffic management decisions, political instability, adverse weather and security risks; most technical problems and internal staff strikes do not count.",
+        "source": "https://europa.eu/youreurope/citizens/travel/passenger-rights/air/index_en.htm",
+        "source_type": "government (European Union, Your Europe)"
+      },
+      {
+        "claim": "Depending on distance, delays of 2, 3 or 4 hours give a right to assistance such as meals, refreshments and phone calls; if the delay is at least 5 hours the airline must reimburse your ticket.",
+        "source": "https://europa.eu/youreurope/citizens/travel/passenger-rights/air/index_en.htm",
+        "source_type": "government (European Union, Your Europe)"
+      }
+    ],
+    "exceptions": [
+      "Some long-haul flights 3 to 4 hours late get 300 euros; see Your Europe for the exact table."
+    ],
+    "risk_notes": "Amounts and conditions from europa.eu only; no claim service promoted."
+  },
+  "publishing": {
+    "youtube_title": "Flight 3 hours late in Europe? You may get cash #Shorts",
+    "youtube_description": "Under EU rules, if your flight gets you to your final destination 3 or more hours late, you may be owed 250, 400 or 600 euros depending on distance, unless the delay was caused by extraordinary circumstances like bad weather or air traffic decisions. Most technical problems don't count. Long delays also mean meals and drinks, and after 5 hours you can get your ticket refunded. Covers flights within or leaving the EU, and flights into the EU on an EU airline.\n\nSource: Your Europe, European Union (europa.eu)\n\nBetter Tips. Better Trips.\n\n#travel #traveltips #flightdelay",
+    "facebook_caption": "Flight delayed in Europe? ✈️⏰ You might be owed up to 600 euros. Here's what the EU rules say.\n\n#travel #traveltips #flightdelay",
+    "disclosures": [
+      "Narration is AI-generated (synthetic voice). Visuals are original animation."
+    ]
+  },
+  "style": "flat",
+  "disclosure": "Narration is AI-generated (synthetic voice). Visuals are original animation.",
+  "voice_speed": 1.08,
+  "bed_volume": 0.3,
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "Your flight in Europe lands three hours late. Shrug it off, or check your rights?",
+      "on_screen": "3 hours late",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_hook",
+        "hero": "ticket",
+        "context": [
+          "FLIGHT LANDED",
+          "3 HOURS LATE"
+        ],
+        "options": [
+          [
+            "SHRUG IT OFF",
+            "backpack"
+          ],
+          [
+            "CHECK RIGHTS",
+            "rulebook"
+          ]
+        ],
+        "sticker": "EU RULES"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "Arrive three or more hours late, and you may be owed two fifty, four hundred, or six hundred euros, depending on distance.",
+      "on_screen": "Compensation",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_list",
+        "hero": "globe",
+        "expr": "happy",
+        "items": [
+          "250 EUROS",
+          "400 EUROS",
+          "600 EUROS"
+        ],
+        "sticker": "BY DISTANCE",
+        "source": "SOURCE: EUROPA.EU"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "Bad weather or air traffic decisions don't count. Most technical problems do.",
+      "on_screen": "What counts",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_versus",
+        "left": [
+          "BAD WEATHER",
+          "backpack"
+        ],
+        "right": [
+          "TECH FAULT",
+          "rulebook"
+        ],
+        "loser": "left",
+        "stamp": "NO CASH",
+        "note": "MOST TECH ISSUES COUNT",
+        "source": "SOURCE: EUROPA.EU"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "Long delays also mean meals and drinks. After five hours, you can get your ticket refunded.",
+      "on_screen": "While you wait",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_rules",
+        "hero": "rulebook",
+        "heading": "WHILE YOU WAIT",
+        "checks": [
+          "MEALS, DRINKS",
+          "5H: REFUND",
+          "KEEP RECEIPTS"
+        ],
+        "source": "SOURCE: EUROPA.EU",
+        "sticker": "ASK AIRLINE"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "Know your rights before you fly. Save this for your next trip to Europe!",
+      "on_screen": "Know your rights",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_cta",
+        "cast": [
+          "ticket",
+          "rulebook",
+          "suitcase"
+        ],
+        "sticker": "KNOW YOUR RIGHTS",
+        "note": "EU FLIGHTS ONLY",
+        "save": "SAVE FOR YOUR EU TRIP"
+      }
+    }
+  ]
+}

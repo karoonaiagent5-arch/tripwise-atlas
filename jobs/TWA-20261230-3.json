@@ -1,0 +1,162 @@
+{
+  "video_id": "TWA-20261230-3",
+  "version": 1,
+  "status": "SCRIPT_READY",
+  "pillar": "Health & Wellness",
+  "traveler_category": [
+    "solo",
+    "couples",
+    "families",
+    "friends"
+  ],
+  "geographic_scope": "UK residents getting travel vaccines (NHS)",
+  "voice": "af_heart",
+  "research": {
+    "verified_on": "2026-12-30",
+    "revalidate_on": "2027-06-30",
+    "facts": [
+      {
+        "claim": "Get advice from a travel health professional at least 4 to 6 weeks before you travel, as some vaccines need several doses or time to work.",
+        "source": "https://www.nhs.uk/conditions/travel-vaccinations/",
+        "source_type": "government (NHS, UK)"
+      },
+      {
+        "claim": "Some travel vaccines are free on the NHS from your GP surgery: cholera, polio (as part of TD/IPV), hepatitis A and typhoid.",
+        "source": "https://www.nhs.uk/conditions/travel-vaccinations/",
+        "source_type": "government (NHS, UK)"
+      },
+      {
+        "claim": "You pay for others, including hepatitis B, Japanese encephalitis, rabies, tick-borne encephalitis and yellow fever.",
+        "source": "https://www.nhs.uk/conditions/travel-vaccinations/",
+        "source_type": "government (NHS, UK)"
+      },
+      {
+        "claim": "Paid vaccines are available at private clinics, pharmacies with travel health services, or GP surgeries that offer them; yellow fever is only at certain centres.",
+        "source": "https://www.nhs.uk/conditions/travel-vaccinations/",
+        "source_type": "government (NHS, UK)"
+      },
+      {
+        "claim": "Some countries may require an International Certificate of Vaccination or Prophylaxis as proof.",
+        "source": "https://www.nhs.uk/conditions/travel-vaccinations/",
+        "source_type": "government (NHS, UK)"
+      }
+    ],
+    "exceptions": [
+      "UK NHS rules; other countries differ. Not medical advice."
+    ],
+    "risk_notes": "Lists as on nhs.uk; viewers told to talk to a travel health professional."
+  },
+  "publishing": {
+    "youtube_title": "Some travel vaccines are free in the UK #Shorts",
+    "youtube_description": "Going somewhere that needs jabs? The NHS says get advice at least 4 to 6 weeks before you travel. Cholera, polio, hepatitis A and typhoid vaccines are free from your GP. Others, like rabies, hepatitis B and yellow fever, you pay for at a clinic or pharmacy. Some countries also ask for a vaccination certificate.\n\nSource: NHS (nhs.uk)\n\nBetter Tips. Better Trips.\n\n#travel #traveltips #travelhealth",
+    "facebook_caption": "Need travel jabs? 💉 Some are free on the NHS. Here's the list and when to book.\n\n#travel #traveltips #travelhealth",
+    "disclosures": [
+      "Narration is AI-generated (synthetic voice). Visuals are original animation."
+    ]
+  },
+  "style": "flat",
+  "disclosure": "Narration is AI-generated (synthetic voice). Visuals are original animation.",
+  "voice_speed": 1.08,
+  "bed_volume": 0.3,
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "Big trip coming up. Do you need jabs, and do you pay?",
+      "on_screen": "Travel jabs",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_hook",
+        "hero": "passport",
+        "context": [
+          "BIG TRIP",
+          "NEED JABS?"
+        ],
+        "options": [
+          [
+            "LAST MINUTE",
+            "backpack"
+          ],
+          [
+            "PLAN AHEAD",
+            "rulebook"
+          ]
+        ],
+        "sticker": "THE NHS SAYS"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "Get advice at least four to six weeks before you travel. Some vaccines need several doses.",
+      "on_screen": "Book early",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_rules",
+        "hero": "rulebook",
+        "heading": "BOOK EARLY",
+        "checks": [
+          "4-6 WEEKS AHEAD",
+          "SOME NEED DOSES",
+          "ASK A NURSE"
+        ],
+        "source": "SOURCE: NHS",
+        "sticker": "PLAN AHEAD"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "Cholera, polio, hepatitis A, and typhoid vaccines are free from your GP.",
+      "on_screen": "Free on NHS",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_list",
+        "hero": "bottle",
+        "expr": "happy",
+        "items": [
+          "CHOLERA",
+          "POLIO",
+          "HEP A, TYPHOID"
+        ],
+        "sticker": "FREE",
+        "source": "SOURCE: NHS"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "Others, like rabies, hepatitis B, and yellow fever, you pay for at a clinic or pharmacy.",
+      "on_screen": "Paid jabs",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_versus",
+        "left": [
+          "FREE AT GP",
+          "rulebook"
+        ],
+        "right": [
+          "YOU PAY",
+          "bottle"
+        ],
+        "loser": "right",
+        "stamp": "PAID",
+        "note": "RABIES, HEP B, YELLOW FEVER",
+        "source": "SOURCE: NHS"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "Some countries also ask for a vaccination certificate. Save this before you book!",
+      "on_screen": "Plan ahead",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_cta",
+        "cast": [
+          "passport",
+          "rulebook",
+          "globe"
+        ],
+        "sticker": "CHECK YOUR JABS",
+        "note": "SOME NEED A CERTIFICATE",
+        "save": "SAVE BEFORE YOU BOOK"
+      }
+    }
+  ]
+}
