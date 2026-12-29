@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-28T12:13:02+00:00",
+  "at": "2026-12-29T12:12:56+00:00",
   "items": {
     "P-TWA-20261211-T1-YT-v6": {
       "url": "https://www.youtube.com/shorts/_IF1qgF5NO0",
@@ -327,10 +327,6 @@
           "status": "complete",
           "publish_status": "published",
           "publish_time": "2026-12-15T11:00:05+0000"
-        },
-        "copyright_check_status": {
-          "status": "complete",
-          "matches_found": false
         }
       },
       "error": null
@@ -361,10 +357,6 @@
           "status": "complete",
           "publish_status": "published",
           "publish_time": "2026-12-15T11:40:01+0000"
-        },
-        "copyright_check_status": {
-          "status": "complete",
-          "matches_found": false
         }
       },
       "error": null
@@ -395,10 +387,6 @@
           "status": "complete",
           "publish_status": "published",
           "publish_time": "2026-12-15T12:00:17+0000"
-        },
-        "copyright_check_status": {
-          "status": "complete",
-          "matches_found": false
         }
       },
       "error": null
@@ -1721,6 +1709,108 @@
           "status": "complete",
           "publish_status": "published",
           "publish_time": "2026-12-28T12:00:06+0000"
+        },
+        "copyright_check_status": {
+          "status": "complete",
+          "matches_found": false
+        }
+      },
+      "error": null
+    },
+    "P-TWA-20261229-1-YT-v1": {
+      "url": "https://www.youtube.com/shorts/bVUSkFn3hr4",
+      "privacyStatus": "public",
+      "publishAt": null,
+      "uploadStatus": "processed",
+      "rejectionReason": null,
+      "failureReason": null,
+      "title": "Seat belt sign off? Keep it on anyway #Shorts"
+    },
+    "P-TWA-20261229-1-FB-v1": {
+      "permalink_url": "/reel/1158227070308433/",
+      "published": true,
+      "scheduled_publish_time": null,
+      "status": {
+        "video_status": "ready",
+        "uploading_phase": {
+          "status": "complete",
+          "bytes_transferred": 6731089
+        },
+        "processing_phase": {
+          "status": "complete"
+        },
+        "publishing_phase": {
+          "status": "complete",
+          "publish_status": "published",
+          "publish_time": "2026-12-29T11:00:03+0000"
+        },
+        "copyright_check_status": {
+          "status": "complete",
+          "matches_found": false
+        }
+      },
+      "error": null
+    },
+    "P-TWA-20261229-2-YT-v1": {
+      "url": "https://www.youtube.com/shorts/inqlUyPZue8",
+      "privacyStatus": "public",
+      "publishAt": null,
+      "uploadStatus": "processed",
+      "rejectionReason": null,
+      "failureReason": null,
+      "title": "Traveling while pregnant? Do these first #Shorts"
+    },
+    "P-TWA-20261229-2-FB-v1": {
+      "permalink_url": "/reel/1900061024322658/",
+      "published": true,
+      "scheduled_publish_time": null,
+      "status": {
+        "video_status": "ready",
+        "uploading_phase": {
+          "status": "complete",
+          "bytes_transferred": 3278883
+        },
+        "processing_phase": {
+          "status": "complete"
+        },
+        "publishing_phase": {
+          "status": "complete",
+          "publish_status": "published",
+          "publish_time": "2026-12-29T11:40:00+0000"
+        },
+        "copyright_check_status": {
+          "status": "complete",
+          "matches_found": false
+        }
+      },
+      "error": null
+    },
+    "P-TWA-20261229-3-YT-v1": {
+      "url": "https://www.youtube.com/shorts/WhL4eBqseBE",
+      "privacyStatus": "public",
+      "publishAt": null,
+      "uploadStatus": "processed",
+      "rejectionReason": null,
+      "failureReason": null,
+      "title": "Free app for a faster US passport line #Shorts"
+    },
+    "P-TWA-20261229-3-FB-v1": {
+      "permalink_url": "/reel/1172037605692339/",
+      "published": true,
+      "scheduled_publish_time": null,
+      "status": {
+        "video_status": "ready",
+        "uploading_phase": {
+          "status": "complete",
+          "bytes_transferred": 13061967
+        },
+        "processing_phase": {
+          "status": "complete"
+        },
+        "publishing_phase": {
+          "status": "complete",
+          "publish_status": "published",
+          "publish_time": "2026-12-29T12:00:03+0000"
         },
         "copyright_check_status": {
           "status": "complete",
