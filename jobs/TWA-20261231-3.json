@@ -1,0 +1,162 @@
+{
+  "video_id": "TWA-20261231-3",
+  "version": 1,
+  "status": "SCRIPT_READY",
+  "pillar": "Booking & Rights",
+  "traveler_category": [
+    "solo",
+    "couples",
+    "families",
+    "friends"
+  ],
+  "geographic_scope": "Travellers booking package holidays in the EU (Your Europe)",
+  "voice": "af_heart",
+  "research": {
+    "verified_on": "2026-12-31",
+    "revalidate_on": "2027-06-30",
+    "facts": [
+      {
+        "claim": "A package is a combination of two or more different types of travel services for the same trip.",
+        "source": "https://europa.eu/youreurope/citizens/travel/holidays/package-travel/index_en.htm",
+        "source_type": "government (European Union, Your Europe)"
+      },
+      {
+        "claim": "If a price increase exceeds 8% of the total price, you can end the contract without a termination fee; increases can't be applied later than 20 days before the trip.",
+        "source": "https://europa.eu/youreurope/citizens/travel/holidays/package-travel/index_en.htm",
+        "source_type": "government (European Union, Your Europe)"
+      },
+      {
+        "claim": "If you can't travel, you can transfer the package to another person for a reasonable fee capped at the organiser's actual cost.",
+        "source": "https://europa.eu/youreurope/citizens/travel/holidays/package-travel/index_en.htm",
+        "source_type": "government (European Union, Your Europe)"
+      },
+      {
+        "claim": "In exceptional circumstances such as a natural disaster or serious security problems at the destination, you can cancel free of charge with a full refund.",
+        "source": "https://europa.eu/youreurope/citizens/travel/holidays/package-travel/index_en.htm",
+        "source_type": "government (European Union, Your Europe)"
+      },
+      {
+        "claim": "The organiser is responsible for all included services; if the organiser goes bankrupt, insolvency protection refunds your payments and repatriates you if transport was included.",
+        "source": "https://europa.eu/youreurope/citizens/travel/holidays/package-travel/index_en.htm",
+        "source_type": "government (European Union, Your Europe)"
+      }
+    ],
+    "exceptions": [
+      "Applies to packages under EU rules; normal cancellations may carry a fee."
+    ],
+    "risk_notes": "Rights as stated on europa.eu; no legal advice."
+  },
+  "publishing": {
+    "youtube_title": "Booked a package holiday in Europe? Know these rights #Shorts",
+    "youtube_description": "Under EU package travel rules, if the price goes up by more than 8%, you can cancel without a fee. Can't go? You can pass the package to someone else for a reasonable fee. A natural disaster or serious security problem at your destination means you can cancel for free with a full refund. And if the organiser goes bust, insolvency protection refunds you and gets you home.\n\nSource: Your Europe, European Union (europa.eu)\n\nBetter Tips. Better Trips.\n\n#travel #traveltips #holiday",
+    "facebook_caption": "Package holiday booked in Europe? 🏖️ Here are 4 rights the EU gives you.\n\n#travel #traveltips #holiday",
+    "disclosures": [
+      "Narration is AI-generated (synthetic voice). Visuals are original animation."
+    ]
+  },
+  "style": "flat",
+  "disclosure": "Narration is AI-generated (synthetic voice). Visuals are original animation.",
+  "voice_speed": 1.08,
+  "bed_volume": 0.3,
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "Flight plus hotel in one booking? That's a package, and it comes with rights.",
+      "on_screen": "Package deal",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_hook",
+        "hero": "suitcase",
+        "context": [
+          "FLIGHT + HOTEL",
+          "ONE BOOKING"
+        ],
+        "options": [
+          [
+            "NO RIGHTS?",
+            "backpack"
+          ],
+          [
+            "EU RIGHTS",
+            "rulebook"
+          ]
+        ],
+        "sticker": "EU RULES"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "If the price goes up by more than eight percent, you can cancel without a fee.",
+      "on_screen": "Price jump",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_versus",
+        "left": [
+          "PAY MORE",
+          "backpack"
+        ],
+        "right": [
+          "CANCEL FREE",
+          "rulebook"
+        ],
+        "loser": "left",
+        "stamp": "OVER 8%",
+        "note": "NO TERMINATION FEE",
+        "source": "SOURCE: EUROPA.EU"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "Can't go? Pass the package to someone else for a reasonable fee.",
+      "on_screen": "Can't go?",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_list",
+        "hero": "ticket",
+        "expr": "happy",
+        "items": [
+          "TRANSFER IT",
+          "TO A FRIEND",
+          "FAIR FEE ONLY"
+        ],
+        "sticker": "PASS IT ON",
+        "source": "SOURCE: EUROPA.EU"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "Disaster at your destination? Cancel free, full refund. If the organiser goes bust, you're refunded and brought home.",
+      "on_screen": "Protected",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_rules",
+        "hero": "rulebook",
+        "heading": "YOU'RE COVERED",
+        "checks": [
+          "DISASTER: REFUND",
+          "BANKRUPT: REFUND",
+          "RIDE HOME"
+        ],
+        "source": "SOURCE: EUROPA.EU",
+        "sticker": "PROTECTED"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "Book smart, travel calm. Save this for your next holiday!",
+      "on_screen": "Book smart",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_cta",
+        "cast": [
+          "suitcase",
+          "rulebook",
+          "ticket"
+        ],
+        "sticker": "KNOW YOUR RIGHTS",
+        "note": "EU PACKAGE HOLIDAYS",
+        "save": "SAVE FOR YOUR NEXT HOLIDAY"
+      }
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "video_id": "TWA-20261231-1",
+  "version": 1,
+  "status": "SCRIPT_READY",
+  "pillar": "Flights & Airports",
+  "traveler_category": [
+    "solo",
+    "couples",
+    "families",
+    "friends"
+  ],
+  "geographic_scope": "Air travellers 18+ on US domestic flights (TSA)",
+  "voice": "af_heart",
+  "research": {
+    "verified_on": "2026-12-31",
+    "revalidate_on": "2027-06-30",
+    "facts": [
+      {
+        "claim": "Starting May 7, 2025, every air traveler 18 years of age and older must show a REAL ID-compliant license or another acceptable ID to fly within the U.S.",
+        "source": "https://www.tsa.gov/real-id",
+        "source_type": "government (Transportation Security Administration)"
+      },
+      {
+        "claim": "Acceptable IDs include a REAL ID-compliant driver's license, a state-issued enhanced driver's license, a valid passport or a U.S. military ID.",
+        "source": "https://www.tsa.gov/real-id",
+        "source_type": "government (Transportation Security Administration)"
+      },
+      {
+        "claim": "REAL ID-compliant cards are marked with a star at the top of the card.",
+        "source": "https://www.tsa.gov/real-id",
+        "source_type": "government (Transportation Security Administration)"
+      },
+      {
+        "claim": "Travelers whose identity cannot be verified will not be permitted to enter the TSA security checkpoint and will not be allowed to fly.",
+        "source": "https://www.tsa.gov/real-id",
+        "source_type": "government (Transportation Security Administration)"
+      }
+    ],
+    "exceptions": [
+      "Enhanced licenses carry a flag rather than a star; check with your state agency if unsure."
+    ],
+    "risk_notes": "Rules quoted from tsa.gov; no claims about fees or processing times."
+  },
+  "publishing": {
+    "youtube_title": "No star on your license? Read this before you fly #Shorts",
+    "youtube_description": "To fly within the US, every traveler 18 and older needs a REAL ID-compliant license or another acceptable ID, like a valid passport or US military ID. REAL ID cards have a star at the top. No acceptable ID means you won't get through the TSA checkpoint.\n\nSource: Transportation Security Administration (tsa.gov)\n\nBetter Tips. Better Trips.\n\n#travel #traveltips #airport",
+    "facebook_caption": "Flying in the US? 🇺🇸 Check your license for a star ⭐ before you go. Here's what TSA accepts.\n\n#travel #traveltips #airport",
+    "disclosures": [
+      "Narration is AI-generated (synthetic voice). Visuals are original animation."
+    ]
+  },
+  "style": "flat",
+  "disclosure": "Narration is AI-generated (synthetic voice). Visuals are original animation.",
+  "voice_speed": 1.08,
+  "bed_volume": 0.3,
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "Flying in the US this year? Check your license for one small detail.",
+      "on_screen": "Check your ID",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_hook",
+        "hero": "ticket",
+        "context": [
+          "DOMESTIC FLIGHT",
+          "CHECK YOUR ID"
+        ],
+        "options": [
+          [
+            "OLD LICENSE",
+            "backpack"
+          ],
+          [
+            "REAL ID",
+            "rulebook"
+          ]
+        ],
+        "sticker": "TSA RULES"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "Every traveler eighteen and older needs a REAL ID or another accepted ID to fly within the US.",
+      "on_screen": "Who needs it",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_list",
+        "hero": "globe",
+        "expr": "happy",
+        "items": [
+          "AGE 18+",
+          "US FLIGHTS",
+          "SINCE MAY 2025"
+        ],
+        "sticker": "ALL ADULTS",
+        "source": "SOURCE: TSA"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "Accepted: a REAL ID license, an enhanced license, a valid passport, or a US military ID.",
+      "on_screen": "Accepted IDs",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_rules",
+        "hero": "passport",
+        "heading": "ACCEPTED ID",
+        "checks": [
+          "REAL ID LICENSE",
+          "PASSPORT",
+          "MILITARY ID"
+        ],
+        "source": "SOURCE: TSA",
+        "sticker": "ANY ONE"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "REAL ID cards have a star at the top. No accepted ID, no entry to the checkpoint.",
+      "on_screen": "Look for the star",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_versus",
+        "left": [
+          "NO VALID ID",
+          "backpack"
+        ],
+        "right": [
+          "STAR ON TOP",
+          "rulebook"
+        ],
+        "loser": "left",
+        "stamp": "NO ENTRY",
+        "note": "LOOK FOR THE STAR",
+        "source": "SOURCE: TSA"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "Check for the star before you pack. Save this for your next flight!",
+      "on_screen": "Star check",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_cta",
+        "cast": [
+          "ticket",
+          "passport",
+          "rulebook"
+        ],
+        "sticker": "CHECK FOR THE STAR",
+        "note": "OR BRING A PASSPORT",
+        "save": "SAVE FOR YOUR NEXT FLIGHT"
+      }
+    }
+  ]
+}

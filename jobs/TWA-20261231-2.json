@@ -1,0 +1,157 @@
+{
+  "video_id": "TWA-20261231-2",
+  "version": 1,
+  "status": "SCRIPT_READY",
+  "pillar": "Health & Wellness",
+  "traveler_category": [
+    "solo",
+    "couples",
+    "families",
+    "friends"
+  ],
+  "geographic_scope": "UK residents travelling to the EEA (NHS)",
+  "voice": "af_heart",
+  "research": {
+    "verified_on": "2026-12-31",
+    "revalidate_on": "2027-06-30",
+    "facts": [
+      {
+        "claim": "The UK Global Health Insurance Card (GHIC) lets you get necessary state healthcare in the European Economic Area on the same basis as a resident, which may be free or may require a payment.",
+        "source": "https://www.nhs.uk/using-the-nhs/healthcare-abroad/apply-for-a-free-uk-global-health-insurance-card-ghic/",
+        "source_type": "government (NHS, UK)"
+      },
+      {
+        "claim": "A UK GHIC is free and lasts for up to 5 years; avoid unofficial websites, as they may charge a fee to apply.",
+        "source": "https://www.nhs.uk/using-the-nhs/healthcare-abroad/apply-for-a-free-uk-global-health-insurance-card-ghic/",
+        "source_type": "government (NHS, UK)"
+      },
+      {
+        "claim": "It covers emergency treatment and A&E visits, treatment for long-term or pre-existing conditions, and routine maternity care.",
+        "source": "https://www.nhs.uk/using-the-nhs/healthcare-abroad/apply-for-a-free-uk-global-health-insurance-card-ghic/",
+        "source_type": "government (NHS, UK)"
+      },
+      {
+        "claim": "A GHIC does not replace travel and medical insurance, and does not cover medical repatriation or private treatment.",
+        "source": "https://www.nhs.uk/using-the-nhs/healthcare-abroad/apply-for-a-free-uk-global-health-insurance-card-ghic/",
+        "source_type": "government (NHS, UK)"
+      }
+    ],
+    "exceptions": [
+      "Valid in the EEA and some other countries; Switzerland only for certain people. Check nhs.uk."
+    ],
+    "risk_notes": "Coverage as stated on nhs.uk; not insurance advice."
+  },
+  "publishing": {
+    "youtube_title": "Free UK health card for Europe trips #Shorts",
+    "youtube_description": "Heading to Europe from the UK? The GHIC lets you get necessary state healthcare in the EEA on the same terms as locals. It's free and lasts up to 5 years, so skip unofficial sites that charge a fee. It covers emergencies, long-term conditions and routine maternity care, but it doesn't replace travel insurance and won't fly you home or pay for private care.\n\nSource: NHS (nhs.uk)\n\nBetter Tips. Better Trips.\n\n#travel #traveltips #travelhealth",
+    "facebook_caption": "Europe trip from the UK? 🇪🇺 Get the free GHIC, and don't pay a fee for it. Here's what it covers.\n\n#travel #traveltips #travelhealth",
+    "disclosures": [
+      "Narration is AI-generated (synthetic voice). Visuals are original animation."
+    ]
+  },
+  "style": "flat",
+  "disclosure": "Narration is AI-generated (synthetic voice). Visuals are original animation.",
+  "voice_speed": 1.08,
+  "bed_volume": 0.3,
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "Off to Europe from the UK. Got your free health card?",
+      "on_screen": "Health card?",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_hook",
+        "hero": "passport",
+        "context": [
+          "EUROPE TRIP",
+          "HEALTH CARD?"
+        ],
+        "options": [
+          [
+            "NO CARD",
+            "backpack"
+          ],
+          [
+            "GET A GHIC",
+            "rulebook"
+          ]
+        ],
+        "sticker": "THE NHS SAYS"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "The GHIC gets you necessary state healthcare in Europe, on the same terms as locals.",
+      "on_screen": "What it is",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_list",
+        "hero": "globe",
+        "expr": "happy",
+        "items": [
+          "STATE CARE",
+          "LIKE A LOCAL",
+          "LASTS 5 YEARS"
+        ],
+        "sticker": "IN THE EEA",
+        "source": "SOURCE: NHS"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "It's free. Skip unofficial sites that charge a fee to apply.",
+      "on_screen": "It's free",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_versus",
+        "left": [
+          "PAID SITE",
+          "backpack"
+        ],
+        "right": [
+          "NHS SITE",
+          "rulebook"
+        ],
+        "loser": "left",
+        "stamp": "AVOID",
+        "note": "THE CARD IS FREE",
+        "source": "SOURCE: NHS"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "It covers emergencies and ongoing conditions. But it doesn't replace travel insurance.",
+      "on_screen": "Know the limits",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_rules",
+        "hero": "rulebook",
+        "heading": "GHIC COVERS",
+        "checks": [
+          "EMERGENCIES",
+          "ONGOING CARE",
+          "NOT INSURANCE"
+        ],
+        "source": "SOURCE: NHS",
+        "sticker": "GET BOTH"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "Card plus insurance, then go. Save this before your Europe trip!",
+      "on_screen": "Get both",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_cta",
+        "cast": [
+          "passport",
+          "rulebook",
+          "suitcase"
+        ],
+        "sticker": "GET YOUR FREE GHIC",
+        "note": "PLUS TRAVEL INSURANCE",
+        "save": "SAVE FOR YOUR EU TRIP"
+      }
+    }
+  ]
+}
