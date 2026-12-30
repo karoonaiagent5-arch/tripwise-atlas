@@ -34,6 +34,31 @@
     "TWA-20261230-3 v1: paid-vaccine scene used a cross-out graphic; changed to a list and re-rendered as v2"
   ],
   "reminder_sent": false,
-  "closed": false,
-  "outcome": "PENDING"
+  "closed": true,
+  "outcome": "APPROVED_ALL_SCHEDULED",
+  "approval_message_id": "1a2c513c03796d55",
+  "approved_at": "2026-12-30T10:52:03+07:00",
+  "scheduled": [
+    {
+      "video_id": "TWA-20261230-1",
+      "version": 1,
+      "slot_time": "2026-12-30T18:00:00+07:00",
+      "youtube_id": "P1PGzLOoxv8",
+      "facebook_reel_id": "918908087971697"
+    },
+    {
+      "video_id": "TWA-20261230-2",
+      "version": 1,
+      "slot_time": "2026-12-30T18:40:00+07:00",
+      "youtube_id": "CLFLTNuBNsQ",
+      "facebook_reel_id": "2518457562311083"
+    },
+    {
+      "video_id": "TWA-20261230-3",
+      "version": 2,
+      "slot_time": "2026-12-30T19:00:00+07:00",
+      "youtube_id": "XOrg-9I_V6E",
+      "facebook_reel_id": "1622039833304601"
+    }
+  ]
 }
