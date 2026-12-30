@@ -1,0 +1,40 @@
+{
+  "batch_id": "B-20261231",
+  "date": "2026-12-31",
+  "sent_at": "2026-12-31T06:50:17+07:00",
+  "sent_from": "karoonaiagent@gmail.com",
+  "sent_to": "karoonaiagent5@gmail.com",
+  "gmail_message_id": "1a2c95c795b8077f",
+  "gmail_thread_id": "1a2c95c795b8077f",
+  "deadline": "2026-12-31T15:00:00+07:00",
+  "videos": [
+    {
+      "video_id": "TWA-20261231-1",
+      "version": 1,
+      "slot": 1,
+      "music": "futurebass",
+      "theme": "vintage"
+    },
+    {
+      "video_id": "TWA-20261231-2",
+      "version": 2,
+      "slot": 2,
+      "music": "sneaky_clar",
+      "theme": "pop"
+    },
+    {
+      "video_id": "TWA-20261231-3",
+      "version": 1,
+      "slot": 3,
+      "music": "sneaky_lofi",
+      "theme": "paper"
+    }
+  ],
+  "incidents": [
+    "Render job waited ~50 min in the GitHub runner queue",
+    "TWA-20261231-2 v1: ticked 'NOT INSURANCE' inside 'GHIC COVERS' list was confusing; re-rendered as v2"
+  ],
+  "reminder_sent": false,
+  "closed": false,
+  "outcome": "PENDING"
+}
