@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-29T12:12:56+00:00",
+  "at": "2026-12-30T12:13:14+00:00",
   "items": {
     "P-TWA-20261211-T1-YT-v6": {
       "url": "https://www.youtube.com/shorts/_IF1qgF5NO0",
@@ -417,10 +417,6 @@
           "status": "complete",
           "publish_status": "published",
           "publish_time": "2026-12-16T11:00:00+0000"
-        },
-        "copyright_check_status": {
-          "status": "complete",
-          "matches_found": false
         }
       },
       "error": null
@@ -451,10 +447,6 @@
           "status": "complete",
           "publish_status": "published",
           "publish_time": "2026-12-16T11:40:01+0000"
-        },
-        "copyright_check_status": {
-          "status": "complete",
-          "matches_found": false
         }
       },
       "error": null
@@ -485,10 +477,6 @@
           "status": "complete",
           "publish_status": "published",
           "publish_time": "2026-12-16T12:00:00+0000"
-        },
-        "copyright_check_status": {
-          "status": "complete",
-          "matches_found": false
         }
       },
       "error": null
@@ -1811,6 +1799,108 @@
           "status": "complete",
           "publish_status": "published",
           "publish_time": "2026-12-29T12:00:03+0000"
+        },
+        "copyright_check_status": {
+          "status": "complete",
+          "matches_found": false
+        }
+      },
+      "error": null
+    },
+    "P-TWA-20261230-1-YT-v1": {
+      "url": "https://www.youtube.com/shorts/P1PGzLOoxv8",
+      "privacyStatus": "public",
+      "publishAt": null,
+      "uploadStatus": "processed",
+      "rejectionReason": null,
+      "failureReason": null,
+      "title": "Flight 3 hours late in Europe? You may get cash #Shorts"
+    },
+    "P-TWA-20261230-1-FB-v1": {
+      "permalink_url": "/reel/918908087971697/",
+      "published": true,
+      "scheduled_publish_time": null,
+      "status": {
+        "video_status": "ready",
+        "uploading_phase": {
+          "status": "complete",
+          "bytes_transferred": 3903383
+        },
+        "processing_phase": {
+          "status": "complete"
+        },
+        "publishing_phase": {
+          "status": "complete",
+          "publish_status": "published",
+          "publish_time": "2026-12-30T11:00:16+0000"
+        },
+        "copyright_check_status": {
+          "status": "complete",
+          "matches_found": false
+        }
+      },
+      "error": null
+    },
+    "P-TWA-20261230-2-YT-v1": {
+      "url": "https://www.youtube.com/shorts/CLFLTNuBNsQ",
+      "privacyStatus": "public",
+      "publishAt": null,
+      "uploadStatus": "processed",
+      "rejectionReason": null,
+      "failureReason": null,
+      "title": "Vape in your checked bag? Big mistake #Shorts"
+    },
+    "P-TWA-20261230-2-FB-v1": {
+      "permalink_url": "/reel/2518457562311083/",
+      "published": true,
+      "scheduled_publish_time": null,
+      "status": {
+        "video_status": "ready",
+        "uploading_phase": {
+          "status": "complete",
+          "bytes_transferred": 9060683
+        },
+        "processing_phase": {
+          "status": "complete"
+        },
+        "publishing_phase": {
+          "status": "complete",
+          "publish_status": "published",
+          "publish_time": "2026-12-30T11:40:01+0000"
+        },
+        "copyright_check_status": {
+          "status": "complete",
+          "matches_found": false
+        }
+      },
+      "error": null
+    },
+    "P-TWA-20261230-3-YT-v2": {
+      "url": "https://www.youtube.com/shorts/XOrg-9I_V6E",
+      "privacyStatus": "public",
+      "publishAt": null,
+      "uploadStatus": "processed",
+      "rejectionReason": null,
+      "failureReason": null,
+      "title": "Some travel vaccines are free in the UK #Shorts"
+    },
+    "P-TWA-20261230-3-FB-v2": {
+      "permalink_url": "/reel/1622039833304601/",
+      "published": true,
+      "scheduled_publish_time": null,
+      "status": {
+        "video_status": "ready",
+        "uploading_phase": {
+          "status": "complete",
+          "bytes_transferred": 7623590
+        },
+        "processing_phase": {
+          "status": "complete"
+        },
+        "publishing_phase": {
+          "status": "complete",
+          "publish_status": "published",
+          "publish_time": "2026-12-30T12:00:09+0000"
         },
         "copyright_check_status": {
           "status": "complete",
