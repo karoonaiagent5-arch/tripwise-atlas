@@ -1,6 +1,6 @@
 {
   "video_id": "TWA-20261231-2",
-  "version": 1,
+  "version": 2,
   "status": "SCRIPT_READY",
   "pillar": "Health & Wellness",
   "traveler_category": [
@@ -130,10 +130,10 @@
         "checks": [
           "EMERGENCIES",
           "ONGOING CARE",
-          "NOT INSURANCE"
+          "MATERNITY CARE"
         ],
         "source": "SOURCE: NHS",
-        "sticker": "GET BOTH"
+        "sticker": "NOT INSURANCE"
       }
     },
     {
