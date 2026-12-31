@@ -1,0 +1,162 @@
+{
+  "video_id": "TWA-20270101-1",
+  "version": 1,
+  "status": "SCRIPT_READY",
+  "pillar": "Family & Pets",
+  "traveler_category": [
+    "solo",
+    "couples",
+    "families",
+    "friends"
+  ],
+  "geographic_scope": "EU residents travelling with a dog, cat or ferret between EU countries (Your Europe)",
+  "voice": "af_heart",
+  "research": {
+    "verified_on": "2027-01-01",
+    "revalidate_on": "2027-07-01",
+    "facts": [
+      {
+        "claim": "A European pet passport is mandatory for travel between EU countries and is issued only to pet owners resident in the EU.",
+        "source": "https://europa.eu/youreurope/citizens/travel/carry/animal-plant/index_en.htm",
+        "source_type": "government (European Union, Your Europe)"
+      },
+      {
+        "claim": "Your pet must be microchipped before the rabies vaccination, and must be at least 12 weeks old for its first rabies vaccination.",
+        "source": "https://europa.eu/youreurope/citizens/travel/carry/animal-plant/index_en.htm",
+        "source_type": "government (European Union, Your Europe)"
+      },
+      {
+        "claim": "After the first rabies vaccination you must wait at least 21 days before travelling with your pet.",
+        "source": "https://europa.eu/youreurope/citizens/travel/carry/animal-plant/index_en.htm",
+        "source_type": "government (European Union, Your Europe)"
+      },
+      {
+        "claim": "Dogs going to Finland, Ireland, Malta, Norway or Northern Ireland need tapeworm treatment 1 to 5 days before travel.",
+        "source": "https://europa.eu/youreurope/citizens/travel/carry/animal-plant/index_en.htm",
+        "source_type": "government (European Union, Your Europe)"
+      },
+      {
+        "claim": "You can travel with up to five pets.",
+        "source": "https://europa.eu/youreurope/citizens/travel/carry/animal-plant/index_en.htm",
+        "source_type": "government (European Union, Your Europe)"
+      }
+    ],
+    "exceptions": [
+      "Rules for travel between EU countries; entry from outside the EU differs."
+    ],
+    "risk_notes": "Rules as on europa.eu; no vet or medical claims beyond the page."
+  },
+  "publishing": {
+    "youtube_title": "Taking your dog across Europe? Do this first #Shorts",
+    "youtube_description": "Travelling between EU countries with your dog, cat or ferret? You need a European pet passport. Your pet must be microchipped before its rabies jab, and after the first jab you wait at least 21 days before travelling. Heading to Finland, Ireland, Malta, Norway or Northern Ireland with a dog? Tapeworm treatment 1 to 5 days before you go.\n\nSource: Your Europe, European Union (europa.eu)\n\nBetter Tips. Better Trips.\n\n#travel #traveltips #travelwithpets",
+    "facebook_caption": "Road trip across Europe with your dog? 🐶🇪🇺 Here's the order to do things in, per EU rules.\n\n#travel #traveltips #travelwithpets",
+    "disclosures": [
+      "Narration is AI-generated (synthetic voice). Visuals are original animation."
+    ]
+  },
+  "style": "flat",
+  "disclosure": "Narration is AI-generated (synthetic voice). Visuals are original animation.",
+  "voice_speed": 1.08,
+  "bed_volume": 0.3,
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "Road trip across Europe with your dog. Just hop in the car?",
+      "on_screen": "Pet trip",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_hook",
+        "hero": "suitcase",
+        "context": [
+          "EU ROAD TRIP",
+          "WITH YOUR PET"
+        ],
+        "options": [
+          [
+            "JUST GO",
+            "backpack"
+          ],
+          [
+            "PET PASSPORT",
+            "passport"
+          ]
+        ],
+        "sticker": "EU RULES"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "You need a European pet passport to travel between EU countries.",
+      "on_screen": "Pet passport",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_rules",
+        "hero": "passport",
+        "heading": "BEFORE YOU GO",
+        "checks": [
+          "PET PASSPORT",
+          "MICROCHIP",
+          "RABIES JAB"
+        ],
+        "source": "SOURCE: EUROPA.EU",
+        "sticker": "IN THIS ORDER"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "Microchip first, then the rabies jab. After the first jab, wait at least twenty one days.",
+      "on_screen": "Timing",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_list",
+        "hero": "pin",
+        "expr": "happy",
+        "items": [
+          "1. MICROCHIP",
+          "2. RABIES JAB",
+          "3. WAIT 21 DAYS"
+        ],
+        "sticker": "PLAN AHEAD",
+        "source": "SOURCE: EUROPA.EU"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "Taking a dog to Finland, Ireland, Malta, Norway or Northern Ireland? Tapeworm treatment one to five days before.",
+      "on_screen": "Some countries",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_versus",
+        "left": [
+          "NO TREATMENT",
+          "backpack"
+        ],
+        "right": [
+          "1-5 DAYS BEFORE",
+          "rulebook"
+        ],
+        "loser": "left",
+        "stamp": "NOT ALLOWED",
+        "note": "DOGS: TAPEWORM PILL",
+        "source": "SOURCE: EUROPA.EU"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "Plan early, travel together. Save this for your next pet trip!",
+      "on_screen": "Travel together",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_cta",
+        "cast": [
+          "passport",
+          "suitcase",
+          "pin"
+        ],
+        "sticker": "PLAN 21+ DAYS AHEAD",
+        "note": "UP TO 5 PETS",
+        "save": "SAVE FOR YOUR PET TRIP"
+      }
+    }
+  ]
+}

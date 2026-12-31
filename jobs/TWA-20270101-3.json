@@ -1,0 +1,157 @@
+{
+  "video_id": "TWA-20270101-3",
+  "version": 1,
+  "status": "SCRIPT_READY",
+  "pillar": "Family & Pets",
+  "traveler_category": [
+    "solo",
+    "couples",
+    "families",
+    "friends"
+  ],
+  "geographic_scope": "Families flying through US airport security (TSA)",
+  "voice": "af_heart",
+  "research": {
+    "verified_on": "2027-01-01",
+    "revalidate_on": "2027-07-01",
+    "facts": [
+      {
+        "claim": "Formula, breast milk and baby food in quantities greater than 3.4 ounces or 100 milliliters are allowed in carry-on baggage and do not need to fit within a quart-sized bag.",
+        "source": "https://www.tsa.gov/travel/special-procedures/traveling-children",
+        "source_type": "government (Transportation Security Administration)"
+      },
+      {
+        "claim": "Inform the TSA officer at the beginning of screening, and remove these items from your carry-on to be screened separately.",
+        "source": "https://www.tsa.gov/travel/special-procedures/traveling-children",
+        "source_type": "government (Transportation Security Administration)"
+      },
+      {
+        "claim": "Ice packs, freezer packs and frozen gel packs needed to cool formula or breast milk are allowed in carry-ons.",
+        "source": "https://www.tsa.gov/travel/special-procedures/traveling-children",
+        "source_type": "government (Transportation Security Administration)"
+      },
+      {
+        "claim": "Children 12 and under can leave their shoes, light jackets and headwear on during screening.",
+        "source": "https://www.tsa.gov/travel/special-procedures/traveling-children",
+        "source_type": "government (Transportation Security Administration)"
+      }
+    ],
+    "exceptions": [
+      "Officers may need to screen these items further; check tsa.gov."
+    ],
+    "risk_notes": "Rules quoted from tsa.gov."
+  },
+  "publishing": {
+    "youtube_title": "Flying with a baby? Formula isn't limited to 3.4 oz #Shorts",
+    "youtube_description": "Flying with a little one through US security? TSA allows formula, breast milk and baby food over 3.4 ounces in your carry-on, and it doesn't have to fit in the quart bag. Tell the officer at the start and take them out to be screened separately. Ice packs to keep them cool are allowed too, and kids 12 and under can keep their shoes on.\n\nSource: Transportation Security Administration (tsa.gov)\n\nBetter Tips. Better Trips.\n\n#travel #traveltips #familytravel",
+    "facebook_caption": "Flying with a baby? 👶🍼 Formula and breast milk aren't stuck at 3.4 oz. Here's how TSA screening works.\n\n#travel #traveltips #familytravel",
+    "disclosures": [
+      "Narration is AI-generated (synthetic voice). Visuals are original animation."
+    ]
+  },
+  "style": "flat",
+  "disclosure": "Narration is AI-generated (synthetic voice). Visuals are original animation.",
+  "voice_speed": 1.08,
+  "bed_volume": 0.3,
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "Flying with a baby. Does the formula have to fit the tiny liquids bag?",
+      "on_screen": "Baby on board",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_hook",
+        "hero": "bottle",
+        "context": [
+          "FLYING WITH",
+          "A BABY"
+        ],
+        "options": [
+          [
+            "TINY BAG ONLY",
+            "backpack"
+          ],
+          [
+            "MORE ALLOWED",
+            "rulebook"
+          ]
+        ],
+        "sticker": "TSA RULES"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "Formula, breast milk and baby food over three point four ounces are allowed, and they don't need the quart bag.",
+      "on_screen": "More allowed",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_versus",
+        "left": [
+          "3.4 OZ LIMIT",
+          "backpack"
+        ],
+        "right": [
+          "MORE ALLOWED",
+          "bottle"
+        ],
+        "loser": "left",
+        "stamp": "NOT FOR BABY",
+        "note": "NO QUART BAG NEEDED",
+        "source": "SOURCE: TSA"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "Tell the officer at the start, and take them out to be screened separately.",
+      "on_screen": "At security",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_rules",
+        "hero": "rulebook",
+        "heading": "AT SECURITY",
+        "checks": [
+          "TELL OFFICER",
+          "TAKE THEM OUT",
+          "SCREEN APART"
+        ],
+        "source": "SOURCE: TSA",
+        "sticker": "SPEAK UP"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "Ice packs to keep them cool are allowed. And kids twelve and under can keep their shoes on.",
+      "on_screen": "Bonus",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_list",
+        "hero": "backpack",
+        "expr": "happy",
+        "items": [
+          "ICE PACKS OK",
+          "GEL PACKS OK",
+          "KIDS: SHOES ON"
+        ],
+        "sticker": "EASIER",
+        "source": "SOURCE: TSA"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "Pack it, declare it, fly easy. Save this for your family trip!",
+      "on_screen": "Fly easy",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_cta",
+        "cast": [
+          "bottle",
+          "rulebook",
+          "suitcase"
+        ],
+        "sticker": "TELL THE OFFICER",
+        "note": "FORMULA AND MILK OK",
+        "save": "SAVE FOR YOUR FAMILY TRIP"
+      }
+    }
+  ]
+}

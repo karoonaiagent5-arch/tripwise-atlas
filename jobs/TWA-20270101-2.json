@@ -1,0 +1,162 @@
+{
+  "video_id": "TWA-20270101-2",
+  "version": 1,
+  "status": "SCRIPT_READY",
+  "pillar": "Health & Wellness",
+  "traveler_category": [
+    "solo",
+    "couples",
+    "families",
+    "friends"
+  ],
+  "geographic_scope": "Travellers to countries with malaria (NHS)",
+  "voice": "af_heart",
+  "research": {
+    "verified_on": "2027-01-01",
+    "revalidate_on": "2027-07-01",
+    "facts": [
+      {
+        "claim": "Get advice from a GP, nurse, pharmacist or travel clinic before you go, ideally at least 4 to 6 weeks before you travel, though last-minute advice is still possible.",
+        "source": "https://www.nhs.uk/conditions/malaria/",
+        "source_type": "government (NHS, UK)"
+      },
+      {
+        "claim": "Use insect repellent on your skin that is 50% DEET-based.",
+        "source": "https://www.nhs.uk/conditions/malaria/",
+        "source_type": "government (NHS, UK)"
+      },
+      {
+        "claim": "Sleep under mosquito nets treated with insecticide.",
+        "source": "https://www.nhs.uk/conditions/malaria/",
+        "source_type": "government (NHS, UK)"
+      },
+      {
+        "claim": "Wear long-sleeved clothing and trousers in the evening, when mosquitoes are most active.",
+        "source": "https://www.nhs.uk/conditions/malaria/",
+        "source_type": "government (NHS, UK)"
+      },
+      {
+        "claim": "Get urgent advice if you have malaria symptoms and have travelled to a country where malaria is found in the last 12 months; symptoms may not appear for months after travel.",
+        "source": "https://www.nhs.uk/conditions/malaria/",
+        "source_type": "government (NHS, UK)"
+      }
+    ],
+    "exceptions": [
+      "Not medical advice; talk to a health professional about antimalarial tablets."
+    ],
+    "risk_notes": "Advice as on nhs.uk; no dosing or drug names."
+  },
+  "publishing": {
+    "youtube_title": "Going somewhere with malaria? 4 NHS tips #Shorts",
+    "youtube_description": "The NHS says get travel advice 4 to 6 weeks before you go somewhere with malaria. Use a 50% DEET repellent, sleep under an insecticide-treated net, and cover your arms and legs in the evening when mosquitoes are most active. Feel ill within 12 months of your trip? Get urgent advice and say where you travelled.\n\nSource: NHS (nhs.uk)\n\nBetter Tips. Better Trips.\n\n#travel #traveltips #travelhealth",
+    "facebook_caption": "Heading somewhere with malaria? 🦟 Here are the NHS basics to pack and plan.\n\n#travel #traveltips #travelhealth",
+    "disclosures": [
+      "Narration is AI-generated (synthetic voice). Visuals are original animation."
+    ]
+  },
+  "style": "flat",
+  "disclosure": "Narration is AI-generated (synthetic voice). Visuals are original animation.",
+  "voice_speed": 1.08,
+  "bed_volume": 0.3,
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "Trip to a malaria area. Just pack some bug spray?",
+      "on_screen": "Malaria trip",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_hook",
+        "hero": "backpack",
+        "context": [
+          "MALARIA AREA",
+          "TRIP BOOKED"
+        ],
+        "options": [
+          [
+            "JUST SPRAY",
+            "bottle"
+          ],
+          [
+            "GET ADVICE",
+            "rulebook"
+          ]
+        ],
+        "sticker": "THE NHS SAYS"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "Get advice from your GP, pharmacist or travel clinic, ideally four to six weeks before you go.",
+      "on_screen": "Get advice",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_rules",
+        "hero": "rulebook",
+        "heading": "BEFORE YOU GO",
+        "checks": [
+          "SEE GP OR CLINIC",
+          "4-6 WEEKS AHEAD",
+          "ASK ABOUT PILLS"
+        ],
+        "source": "SOURCE: NHS",
+        "sticker": "PLAN EARLY"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "Use a fifty percent DEET repellent, sleep under a treated net, and cover up in the evening.",
+      "on_screen": "Stop the bites",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_list",
+        "hero": "bottle",
+        "expr": "happy",
+        "items": [
+          "50% DEET",
+          "TREATED NET",
+          "LONG SLEEVES"
+        ],
+        "sticker": "NO BITES",
+        "source": "SOURCE: NHS"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "Feel ill within twelve months of your trip? Get urgent advice and say where you went.",
+      "on_screen": "After the trip",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_versus",
+        "left": [
+          "WAIT IT OUT",
+          "backpack"
+        ],
+        "right": [
+          "GET HELP FAST",
+          "rulebook"
+        ],
+        "loser": "left",
+        "stamp": "DON'T WAIT",
+        "note": "UP TO 12 MONTHS AFTER",
+        "source": "SOURCE: NHS"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "Plan ahead and stop the bites. Save this before your trip!",
+      "on_screen": "Stay safe",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_cta",
+        "cast": [
+          "rulebook",
+          "bottle",
+          "backpack"
+        ],
+        "sticker": "STOP THE BITES",
+        "note": "GET ADVICE 4-6 WEEKS AHEAD",
+        "save": "SAVE BEFORE YOUR TRIP"
+      }
+    }
+  ]
+}
