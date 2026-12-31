@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-30T12:13:14+00:00",
+  "at": "2026-12-31T12:13:21+00:00",
   "items": {
     "P-TWA-20261211-T1-YT-v6": {
       "url": "https://www.youtube.com/shorts/_IF1qgF5NO0",
@@ -507,10 +507,6 @@
           "status": "complete",
           "publish_status": "published",
           "publish_time": "2026-12-17T11:00:01+0000"
-        },
-        "copyright_check_status": {
-          "status": "complete",
-          "matches_found": false
         }
       },
       "error": null
@@ -541,10 +537,6 @@
           "status": "complete",
           "publish_status": "published",
           "publish_time": "2026-12-17T11:40:01+0000"
-        },
-        "copyright_check_status": {
-          "status": "complete",
-          "matches_found": false
         }
       },
       "error": null
@@ -575,10 +567,6 @@
           "status": "complete",
           "publish_status": "published",
           "publish_time": "2026-12-17T12:00:42+0000"
-        },
-        "copyright_check_status": {
-          "status": "complete",
-          "matches_found": false
         }
       },
       "error": null
@@ -1901,6 +1889,108 @@
           "status": "complete",
           "publish_status": "published",
           "publish_time": "2026-12-30T12:00:09+0000"
+        },
+        "copyright_check_status": {
+          "status": "complete",
+          "matches_found": false
+        }
+      },
+      "error": null
+    },
+    "P-TWA-20261231-1-YT-v1": {
+      "url": "https://www.youtube.com/shorts/aQ4-BkUGwcc",
+      "privacyStatus": "public",
+      "publishAt": null,
+      "uploadStatus": "processed",
+      "rejectionReason": null,
+      "failureReason": null,
+      "title": "No star on your license? Read this before you fly #Shorts"
+    },
+    "P-TWA-20261231-1-FB-v1": {
+      "permalink_url": "/reel/1019639627477354/",
+      "published": true,
+      "scheduled_publish_time": null,
+      "status": {
+        "video_status": "ready",
+        "uploading_phase": {
+          "status": "complete",
+          "bytes_transferred": 12775049
+        },
+        "processing_phase": {
+          "status": "complete"
+        },
+        "publishing_phase": {
+          "status": "complete",
+          "publish_status": "published",
+          "publish_time": "2026-12-31T11:00:04+0000"
+        },
+        "copyright_check_status": {
+          "status": "complete",
+          "matches_found": false
+        }
+      },
+      "error": null
+    },
+    "P-TWA-20261231-2-YT-v2": {
+      "url": "https://www.youtube.com/shorts/BSeICzzC4U4",
+      "privacyStatus": "public",
+      "publishAt": null,
+      "uploadStatus": "processed",
+      "rejectionReason": null,
+      "failureReason": null,
+      "title": "Free UK health card for Europe trips #Shorts"
+    },
+    "P-TWA-20261231-2-FB-v2": {
+      "permalink_url": "/reel/1517186740595537/",
+      "published": true,
+      "scheduled_publish_time": null,
+      "status": {
+        "video_status": "ready",
+        "uploading_phase": {
+          "status": "complete",
+          "bytes_transferred": 6401192
+        },
+        "processing_phase": {
+          "status": "complete"
+        },
+        "publishing_phase": {
+          "status": "complete",
+          "publish_status": "published",
+          "publish_time": "2026-12-31T11:40:00+0000"
+        },
+        "copyright_check_status": {
+          "status": "complete",
+          "matches_found": false
+        }
+      },
+      "error": null
+    },
+    "P-TWA-20261231-3-YT-v1": {
+      "url": "https://www.youtube.com/shorts/LeUcbc97UBY",
+      "privacyStatus": "public",
+      "publishAt": null,
+      "uploadStatus": "processed",
+      "rejectionReason": null,
+      "failureReason": null,
+      "title": "Booked a package holiday in Europe? Know these rights #Shorts"
+    },
+    "P-TWA-20261231-3-FB-v1": {
+      "permalink_url": "/reel/1162734913400364/",
+      "published": true,
+      "scheduled_publish_time": null,
+      "status": {
+        "video_status": "ready",
+        "uploading_phase": {
+          "status": "complete",
+          "bytes_transferred": 3581801
+        },
+        "processing_phase": {
+          "status": "complete"
+        },
+        "publishing_phase": {
+          "status": "complete",
+          "publish_status": "published",
+          "publish_time": "2026-12-31T12:00:33+0000"
         },
         "copyright_check_status": {
           "status": "complete",
