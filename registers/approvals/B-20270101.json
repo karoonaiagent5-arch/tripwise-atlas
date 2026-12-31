@@ -1,0 +1,40 @@
+{
+  "batch_id": "B-20270101",
+  "date": "2027-01-01",
+  "sent_at": "2027-01-01T06:10:09+07:00",
+  "sent_from": "karoonaiagent@gmail.com",
+  "sent_to": "karoonaiagent5@gmail.com",
+  "gmail_message_id": "1a2ce5e167322caf",
+  "gmail_thread_id": "1a2ce5e167322caf",
+  "deadline": "2027-01-01T15:00:00+07:00",
+  "videos": [
+    {
+      "video_id": "TWA-20270101-1",
+      "version": 2,
+      "slot": 1,
+      "music": "sneaky",
+      "theme": "pop"
+    },
+    {
+      "video_id": "TWA-20270101-2",
+      "version": 1,
+      "slot": 2,
+      "music": "tropical",
+      "theme": "paper"
+    },
+    {
+      "video_id": "TWA-20270101-3",
+      "version": 2,
+      "slot": 3,
+      "music": "sneaky_glock",
+      "theme": "vintage"
+    }
+  ],
+  "incidents": [
+    "TWA-20270101-1 v1: list showed double numbering; v2",
+    "TWA-20270101-3 v1: stamp 'NOT FOR BABY' ambiguous, changed to 'EXEMPT'; v2"
+  ],
+  "reminder_sent": false,
+  "closed": false,
+  "outcome": "PENDING"
+}
