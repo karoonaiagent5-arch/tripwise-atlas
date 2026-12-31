@@ -35,6 +35,31 @@
     "TWA-20261231-2 v1: ticked 'NOT INSURANCE' inside 'GHIC COVERS' list was confusing; re-rendered as v2"
   ],
   "reminder_sent": false,
-  "closed": false,
-  "outcome": "PENDING"
+  "closed": true,
+  "outcome": "APPROVED_ALL_SCHEDULED",
+  "approval_message_id": "1a2ca15d893a7db9",
+  "approved_at": "2026-12-31T10:12:26+07:00",
+  "scheduled": [
+    {
+      "video_id": "TWA-20261231-1",
+      "version": 1,
+      "slot_time": "2026-12-31T18:00:00+07:00",
+      "youtube_id": "aQ4-BkUGwcc",
+      "facebook_reel_id": "1019639627477354"
+    },
+    {
+      "video_id": "TWA-20261231-2",
+      "version": 2,
+      "slot_time": "2026-12-31T18:40:00+07:00",
+      "youtube_id": "BSeICzzC4U4",
+      "facebook_reel_id": "1517186740595537"
+    },
+    {
+      "video_id": "TWA-20261231-3",
+      "version": 1,
+      "slot_time": "2026-12-31T19:00:00+07:00",
+      "youtube_id": "LeUcbc97UBY",
+      "facebook_reel_id": "1162734913400364"
+    }
+  ]
 }
