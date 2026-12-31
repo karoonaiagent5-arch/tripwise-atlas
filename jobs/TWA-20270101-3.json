@@ -1,6 +1,6 @@
 {
   "video_id": "TWA-20270101-3",
-  "version": 1,
+  "version": 2,
   "status": "SCRIPT_READY",
   "pillar": "Family & Pets",
   "traveler_category": [
@@ -95,7 +95,7 @@
           "bottle"
         ],
         "loser": "left",
-        "stamp": "NOT FOR BABY",
+        "stamp": "EXEMPT",
         "note": "NO QUART BAG NEEDED",
         "source": "SOURCE: TSA"
       }

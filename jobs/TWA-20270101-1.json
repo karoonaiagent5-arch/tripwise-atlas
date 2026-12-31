@@ -1,6 +1,6 @@
 {
   "video_id": "TWA-20270101-1",
-  "version": 1,
+  "version": 2,
   "status": "SCRIPT_READY",
   "pillar": "Family & Pets",
   "traveler_category": [
@@ -112,9 +112,9 @@
         "hero": "pin",
         "expr": "happy",
         "items": [
-          "1. MICROCHIP",
-          "2. RABIES JAB",
-          "3. WAIT 21 DAYS"
+          "MICROCHIP",
+          "RABIES JAB",
+          "WAIT 21 DAYS"
         ],
         "sticker": "PLAN AHEAD",
         "source": "SOURCE: EUROPA.EU"
