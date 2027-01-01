@@ -1,6 +1,6 @@
 {
   "video_id": "TWA-20270102-1",
-  "version": 1,
+  "version": 2,
   "status": "SCRIPT_READY",
   "pillar": "Visas & Entry",
   "traveler_category": [
@@ -148,7 +148,7 @@
           "rulebook",
           "suitcase"
         ],
-        "sticker": "CARRY REAL ID",
+        "sticker": "ID IN YOUR BAG",
         "note": "PASSPORT OR ID CARD",
         "save": "SAVE FOR YOUR EU TRIP"
       }
