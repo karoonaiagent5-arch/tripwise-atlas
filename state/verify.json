@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T12:13:21+00:00",
+  "at": "2027-01-01T12:13:11+00:00",
   "items": {
     "P-TWA-20261211-T1-YT-v6": {
       "url": "https://www.youtube.com/shorts/_IF1qgF5NO0",
@@ -597,10 +597,6 @@
           "status": "complete",
           "publish_status": "published",
           "publish_time": "2026-12-18T11:00:09+0000"
-        },
-        "copyright_check_status": {
-          "status": "complete",
-          "matches_found": false
         }
       },
       "error": null
@@ -631,10 +627,6 @@
           "status": "complete",
           "publish_status": "published",
           "publish_time": "2026-12-18T11:40:00+0000"
-        },
-        "copyright_check_status": {
-          "status": "complete",
-          "matches_found": false
         }
       },
       "error": null
@@ -665,10 +657,6 @@
           "status": "complete",
           "publish_status": "published",
           "publish_time": "2026-12-18T12:00:15+0000"
-        },
-        "copyright_check_status": {
-          "status": "complete",
-          "matches_found": false
         }
       },
       "error": null
@@ -1991,6 +1979,108 @@
           "status": "complete",
           "publish_status": "published",
           "publish_time": "2026-12-31T12:00:33+0000"
+        },
+        "copyright_check_status": {
+          "status": "complete",
+          "matches_found": false
+        }
+      },
+      "error": null
+    },
+    "P-TWA-20270101-1-YT-v2": {
+      "url": "https://www.youtube.com/shorts/F26e1ViyLOA",
+      "privacyStatus": "public",
+      "publishAt": null,
+      "uploadStatus": "processed",
+      "rejectionReason": null,
+      "failureReason": null,
+      "title": "Taking your dog across Europe? Do this first #Shorts"
+    },
+    "P-TWA-20270101-1-FB-v2": {
+      "permalink_url": "/reel/1916051989565484/",
+      "published": true,
+      "scheduled_publish_time": null,
+      "status": {
+        "video_status": "ready",
+        "uploading_phase": {
+          "status": "complete",
+          "bytes_transferred": 6732722
+        },
+        "processing_phase": {
+          "status": "complete"
+        },
+        "publishing_phase": {
+          "status": "complete",
+          "publish_status": "published",
+          "publish_time": "2027-01-01T11:00:01+0000"
+        },
+        "copyright_check_status": {
+          "status": "complete",
+          "matches_found": false
+        }
+      },
+      "error": null
+    },
+    "P-TWA-20270101-2-YT-v1": {
+      "url": "https://www.youtube.com/shorts/hhPswsTC3h4",
+      "privacyStatus": "public",
+      "publishAt": null,
+      "uploadStatus": "processed",
+      "rejectionReason": null,
+      "failureReason": null,
+      "title": "Going somewhere with malaria? 4 NHS tips #Shorts"
+    },
+    "P-TWA-20270101-2-FB-v1": {
+      "permalink_url": "/reel/1811792060532605/",
+      "published": true,
+      "scheduled_publish_time": null,
+      "status": {
+        "video_status": "ready",
+        "uploading_phase": {
+          "status": "complete",
+          "bytes_transferred": 3343874
+        },
+        "processing_phase": {
+          "status": "complete"
+        },
+        "publishing_phase": {
+          "status": "complete",
+          "publish_status": "published",
+          "publish_time": "2027-01-01T11:40:01+0000"
+        },
+        "copyright_check_status": {
+          "status": "complete",
+          "matches_found": false
+        }
+      },
+      "error": null
+    },
+    "P-TWA-20270101-3-YT-v2": {
+      "url": "https://www.youtube.com/shorts/o9WMfE7vDUw",
+      "privacyStatus": "public",
+      "publishAt": null,
+      "uploadStatus": "processed",
+      "rejectionReason": null,
+      "failureReason": null,
+      "title": "Flying with a baby? Formula isn't limited to 3.4 oz #Shorts"
+    },
+    "P-TWA-20270101-3-FB-v2": {
+      "permalink_url": "/reel/1191493040359713/",
+      "published": true,
+      "scheduled_publish_time": null,
+      "status": {
+        "video_status": "ready",
+        "uploading_phase": {
+          "status": "complete",
+          "bytes_transferred": 11908570
+        },
+        "processing_phase": {
+          "status": "complete"
+        },
+        "publishing_phase": {
+          "status": "complete",
+          "publish_status": "published",
+          "publish_time": "2027-01-01T12:00:15+0000"
         },
         "copyright_check_status": {
           "status": "complete",
