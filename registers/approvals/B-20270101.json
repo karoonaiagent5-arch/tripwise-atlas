@@ -35,6 +35,31 @@
     "TWA-20270101-3 v1: stamp 'NOT FOR BABY' ambiguous, changed to 'EXEMPT'; v2"
   ],
   "reminder_sent": false,
-  "closed": false,
-  "outcome": "PENDING"
+  "closed": true,
+  "outcome": "APPROVED_ALL_SCHEDULED",
+  "approval_message_id": "1a2cf10d99ceb25f",
+  "approved_at": "2027-01-01T09:25:04+07:00",
+  "scheduled": [
+    {
+      "video_id": "TWA-20270101-1",
+      "version": 2,
+      "slot_time": "2027-01-01T18:00:00+07:00",
+      "youtube_id": "F26e1ViyLOA",
+      "facebook_reel_id": "1916051989565484"
+    },
+    {
+      "video_id": "TWA-20270101-2",
+      "version": 1,
+      "slot_time": "2027-01-01T18:40:00+07:00",
+      "youtube_id": "hhPswsTC3h4",
+      "facebook_reel_id": "1811792060532605"
+    },
+    {
+      "video_id": "TWA-20270101-3",
+      "version": 2,
+      "slot_time": "2027-01-01T19:00:00+07:00",
+      "youtube_id": "o9WMfE7vDUw",
+      "facebook_reel_id": "1191493040359713"
+    }
+  ]
 }
