@@ -1,0 +1,157 @@
+{
+  "video_id": "TWA-20270102-1",
+  "version": 1,
+  "status": "SCRIPT_READY",
+  "pillar": "Visas & Entry",
+  "traveler_category": [
+    "solo",
+    "couples",
+    "families",
+    "friends"
+  ],
+  "geographic_scope": "EU citizens travelling within the EU and Schengen (Your Europe)",
+  "voice": "af_heart",
+  "research": {
+    "verified_on": "2027-01-02",
+    "revalidate_on": "2027-07-02",
+    "facts": [
+      {
+        "claim": "EU nationals can travel within the EU and to Iceland, Liechtenstein, Norway and Switzerland with either a valid passport or a national ID card, valid on the day of travel.",
+        "source": "https://europa.eu/youreurope/citizens/travel/entry-exit/eu-citizen/index_en.htm",
+        "source_type": "government (European Union, Your Europe)"
+      },
+      {
+        "claim": "Driving licences and post, bank or tax cards are not travel documents and may be refused as proof of identity.",
+        "source": "https://europa.eu/youreurope/citizens/travel/entry-exit/eu-citizen/index_en.htm",
+        "source_type": "government (European Union, Your Europe)"
+      },
+      {
+        "claim": "Children need their own passport or ID card.",
+        "source": "https://europa.eu/youreurope/citizens/travel/entry-exit/eu-citizen/index_en.htm",
+        "source_type": "government (European Union, Your Europe)"
+      },
+      {
+        "claim": "Internal Schengen checks are normally absent, but countries can reintroduce temporary border controls, and police can carry out ID checks; carrying a passport or ID card is strongly recommended.",
+        "source": "https://europa.eu/youreurope/citizens/travel/entry-exit/eu-citizen/index_en.htm",
+        "source_type": "government (European Union, Your Europe)"
+      }
+    ],
+    "exceptions": [
+      "Cyprus and Ireland require a passport or ID card when travelling from Schengen countries."
+    ],
+    "risk_notes": "Rules paraphrased from europa.eu; no legal advice."
+  },
+  "publishing": {
+    "youtube_title": "Driving licence as ID in Europe? Not so fast #Shorts",
+    "youtube_description": "EU citizens can travel around the EU with a valid passport or national ID card. A driving licence or bank card doesn't count as a travel document and can be refused. Kids need their own ID. And even in Schengen, border checks can come back and police can check ID, so always carry your passport or ID card.\n\nSource: Your Europe, European Union (europa.eu)\n\nBetter Tips. Better Trips.\n\n#travel #traveltips #europe",
+    "facebook_caption": "Travelling around Europe? 🇪🇺 Your driving licence isn't a travel document. Here's what to carry.\n\n#travel #traveltips #europe",
+    "disclosures": [
+      "Narration is AI-generated (synthetic voice). Visuals are original animation."
+    ]
+  },
+  "style": "flat",
+  "disclosure": "Narration is AI-generated (synthetic voice). Visuals are original animation.",
+  "voice_speed": 1.08,
+  "bed_volume": 0.3,
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "Hopping between EU countries. Is your driving licence enough?",
+      "on_screen": "Which ID?",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_hook",
+        "hero": "passport",
+        "context": [
+          "EU TRIP",
+          "WHICH ID?"
+        ],
+        "options": [
+          [
+            "DRIVING LICENCE",
+            "backpack"
+          ],
+          [
+            "PASSPORT OR ID",
+            "passport"
+          ]
+        ],
+        "sticker": "EU RULES"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "EU citizens need a valid passport or national ID card, valid on the day you travel.",
+      "on_screen": "What counts",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_list",
+        "hero": "passport",
+        "expr": "happy",
+        "items": [
+          "PASSPORT",
+          "NATIONAL ID CARD",
+          "VALID ON THE DAY"
+        ],
+        "sticker": "EITHER ONE",
+        "source": "SOURCE: EUROPA.EU"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "A driving licence or bank card is not a travel document, and can be refused.",
+      "on_screen": "Not ID",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_versus",
+        "left": [
+          "DRIVING LICENCE",
+          "backpack"
+        ],
+        "right": [
+          "ID CARD",
+          "passport"
+        ],
+        "loser": "left",
+        "stamp": "NOT VALID",
+        "note": "BANK CARDS DON'T COUNT",
+        "source": "SOURCE: EUROPA.EU"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "Kids need their own ID. And border checks can come back, so always carry yours.",
+      "on_screen": "Always carry it",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_rules",
+        "hero": "rulebook",
+        "heading": "ALWAYS",
+        "checks": [
+          "CARRY YOUR ID",
+          "KIDS: OWN ID",
+          "CHECKS CAN RETURN"
+        ],
+        "source": "SOURCE: EUROPA.EU",
+        "sticker": "EVEN IN SCHENGEN"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "Passport or ID card, always in your bag. Save this for your next EU trip!",
+      "on_screen": "Pack your ID",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_cta",
+        "cast": [
+          "passport",
+          "rulebook",
+          "suitcase"
+        ],
+        "sticker": "CARRY REAL ID",
+        "note": "PASSPORT OR ID CARD",
+        "save": "SAVE FOR YOUR EU TRIP"
+      }
+    }
+  ]
+}

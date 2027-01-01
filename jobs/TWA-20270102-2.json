@@ -1,0 +1,157 @@
+{
+  "video_id": "TWA-20270102-2",
+  "version": 1,
+  "status": "SCRIPT_READY",
+  "pillar": "Health & Wellness",
+  "traveler_category": [
+    "solo",
+    "couples",
+    "families",
+    "friends"
+  ],
+  "geographic_scope": "Walkers and hikers in tick areas (NHS)",
+  "voice": "af_heart",
+  "research": {
+    "verified_on": "2027-01-02",
+    "revalidate_on": "2027-07-02",
+    "facts": [
+      {
+        "claim": "High-risk places for ticks include grassy and wooded areas in southern England and the Scottish Highlands.",
+        "source": "https://www.nhs.uk/conditions/lyme-disease/",
+        "source_type": "government (NHS, UK)"
+      },
+      {
+        "claim": "Cover your skin and tuck trousers into socks, use insect repellent on clothes and skin (DEET products are best), stay on clear paths, and regularly check for ticks.",
+        "source": "https://www.nhs.uk/conditions/lyme-disease/",
+        "source_type": "government (NHS, UK)"
+      },
+      {
+        "claim": "Remove a tick with fine-tipped tweezers or a tick-removal tool, grasping it as close to the skin as possible and pulling slowly upwards without squeezing or crushing it.",
+        "source": "https://www.nhs.uk/conditions/lyme-disease/",
+        "source_type": "government (NHS, UK)"
+      },
+      {
+        "claim": "Ask for an urgent GP appointment or contact NHS 111 if, within 3 months of a tick bite or visiting a tick area, you have flu-like symptoms or a round or oval rash, which may look like a bullseye.",
+        "source": "https://www.nhs.uk/conditions/lyme-disease/",
+        "source_type": "government (NHS, UK)"
+      }
+    ],
+    "exceptions": [
+      "UK NHS guidance; not medical advice."
+    ],
+    "risk_notes": "Advice as on nhs.uk; no treatment claims."
+  },
+  "publishing": {
+    "youtube_title": "Hiking in grass or woods? Do a tick check #Shorts",
+    "youtube_description": "Ticks live in grassy and wooded areas. The NHS says cover up, tuck trousers into socks, use a DEET repellent, stick to paths and check your skin. Found one? Use fine-tipped tweezers, grab it close to the skin and pull slowly up without squeezing. A round rash or flu-like symptoms within 3 months? See your GP or call NHS 111.\n\nSource: NHS (nhs.uk)\n\nBetter Tips. Better Trips.\n\n#travel #traveltips #hiking",
+    "facebook_caption": "Walking holiday coming up? 🥾 Here's the NHS way to avoid and remove ticks.\n\n#travel #traveltips #hiking",
+    "disclosures": [
+      "Narration is AI-generated (synthetic voice). Visuals are original animation."
+    ]
+  },
+  "style": "flat",
+  "disclosure": "Narration is AI-generated (synthetic voice). Visuals are original animation.",
+  "voice_speed": 1.08,
+  "bed_volume": 0.3,
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "Hiking through tall grass and woods. Ticks? Never crossed your mind?",
+      "on_screen": "Tick check",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_hook",
+        "hero": "backpack",
+        "context": [
+          "WOODS & GRASS",
+          "HIKE DAY"
+        ],
+        "options": [
+          [
+            "JUST HIKE",
+            "suitcase"
+          ],
+          [
+            "TICK CHECK",
+            "rulebook"
+          ]
+        ],
+        "sticker": "THE NHS SAYS"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "Cover up, tuck trousers into socks, use a DEET repellent, and stick to paths.",
+      "on_screen": "Avoid bites",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_rules",
+        "hero": "rulebook",
+        "heading": "ON THE TRAIL",
+        "checks": [
+          "COVER UP",
+          "DEET REPELLENT",
+          "STAY ON PATHS"
+        ],
+        "source": "SOURCE: NHS",
+        "sticker": "CHECK SKIN"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "Found one? Use fine tipped tweezers, grab it close to the skin, and pull slowly up.",
+      "on_screen": "Remove it",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_list",
+        "hero": "pin",
+        "expr": "happy",
+        "items": [
+          "FINE TWEEZERS",
+          "CLOSE TO SKIN",
+          "PULL SLOWLY UP"
+        ],
+        "sticker": "NO SQUEEZING",
+        "source": "SOURCE: NHS"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "A round rash or flu-like symptoms within three months? See your GP or call NHS one one one.",
+      "on_screen": "Watch for signs",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_versus",
+        "left": [
+          "IGNORE IT",
+          "backpack"
+        ],
+        "right": [
+          "CALL GP OR 111",
+          "rulebook"
+        ],
+        "loser": "left",
+        "stamp": "DON'T WAIT",
+        "note": "ROUND RASH OR FLU SIGNS",
+        "source": "SOURCE: NHS"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "Check your skin after every hike. Save this for your next trail!",
+      "on_screen": "Check after",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_cta",
+        "cast": [
+          "backpack",
+          "rulebook",
+          "pin"
+        ],
+        "sticker": "DO A TICK CHECK",
+        "note": "AFTER EVERY HIKE",
+        "save": "SAVE FOR YOUR NEXT HIKE"
+      }
+    }
+  ]
+}

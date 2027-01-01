@@ -1,0 +1,157 @@
+{
+  "video_id": "TWA-20270102-3",
+  "version": 1,
+  "status": "SCRIPT_READY",
+  "pillar": "Flights & Airports",
+  "traveler_category": [
+    "solo",
+    "couples",
+    "families",
+    "friends"
+  ],
+  "geographic_scope": "Travellers with disabilities or medical conditions at US airports (TSA)",
+  "voice": "af_heart",
+  "research": {
+    "verified_on": "2027-01-02",
+    "revalidate_on": "2027-07-02",
+    "facts": [
+      {
+        "claim": "TSA Cares is designed to assist travelers with disabilities and medical conditions, and others who need extra screening help.",
+        "source": "https://www.tsa.gov/travel/passenger-support",
+        "source_type": "government (Transportation Security Administration)"
+      },
+      {
+        "claim": "TSA strongly recommends contacting TSA Cares at least 72 hours before a scheduled departure, at (855) 787-2227.",
+        "source": "https://www.tsa.gov/travel/passenger-support",
+        "source_type": "government (Transportation Security Administration)"
+      },
+      {
+        "claim": "Through TSA Cares you can request a Passenger Support Specialist, a TSA officer with specialized training; this does not exempt you from screening.",
+        "source": "https://www.tsa.gov/travel/passenger-support",
+        "source_type": "government (Transportation Security Administration)"
+      },
+      {
+        "claim": "It can help travelers with mobility aids, implanted devices, service animals, or medically necessary liquids over 3.4 oz.",
+        "source": "https://www.tsa.gov/travel/passenger-support",
+        "source_type": "government (Transportation Security Administration)"
+      }
+    ],
+    "exceptions": [
+      "Hours vary on weekdays and weekends; see tsa.gov."
+    ],
+    "risk_notes": "Details quoted from tsa.gov."
+  },
+  "publishing": {
+    "youtube_title": "Need help at airport security? Call TSA Cares #Shorts",
+    "youtube_description": "Travelling with a disability or medical condition in the US? TSA Cares can help with screening. Call at least 72 hours before your flight on (855) 787-2227, and you can ask for a Passenger Support Specialist, a specially trained TSA officer. It covers mobility aids, implanted devices, service animals and medical liquids over 3.4 oz.\n\nSource: Transportation Security Administration (tsa.gov)\n\nBetter Tips. Better Trips.\n\n#travel #traveltips #accessibletravel",
+    "facebook_caption": "Worried about airport security with a medical condition? ♿ TSA Cares can help. Here's how.\n\n#travel #traveltips #accessibletravel",
+    "disclosures": [
+      "Narration is AI-generated (synthetic voice). Visuals are original animation."
+    ]
+  },
+  "style": "flat",
+  "disclosure": "Narration is AI-generated (synthetic voice). Visuals are original animation.",
+  "voice_speed": 1.08,
+  "bed_volume": 0.3,
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "Wheelchair, implant, or medical liquids? Airport security doesn't have to be stressful.",
+      "on_screen": "Need help?",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_hook",
+        "hero": "ticket",
+        "context": [
+          "EXTRA NEEDS",
+          "AT SECURITY"
+        ],
+        "options": [
+          [
+            "STRESS",
+            "backpack"
+          ],
+          [
+            "TSA CARES",
+            "rulebook"
+          ]
+        ],
+        "sticker": "FREE HELP"
+      }
+    },
+    {
+      "id": 2,
+      "narration": "TSA Cares helps travelers with disabilities and medical conditions.",
+      "on_screen": "Who it helps",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_list",
+        "hero": "globe",
+        "expr": "happy",
+        "items": [
+          "MOBILITY AIDS",
+          "IMPLANTS",
+          "MEDICAL LIQUIDS"
+        ],
+        "sticker": "AND MORE",
+        "source": "SOURCE: TSA"
+      }
+    },
+    {
+      "id": 3,
+      "narration": "Call at least seventy two hours before your flight.",
+      "on_screen": "Call ahead",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_versus",
+        "left": [
+          "AT THE GATE",
+          "backpack"
+        ],
+        "right": [
+          "72H BEFORE",
+          "rulebook"
+        ],
+        "loser": "left",
+        "stamp": "TOO LATE",
+        "note": "CALL TSA CARES EARLY",
+        "source": "SOURCE: TSA"
+      }
+    },
+    {
+      "id": 4,
+      "narration": "Ask for a Passenger Support Specialist, a specially trained officer. You still go through screening.",
+      "on_screen": "Get support",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_rules",
+        "hero": "rulebook",
+        "heading": "ON THE CALL",
+        "checks": [
+          "SHARE YOUR NEEDS",
+          "ASK FOR A PSS",
+          "STILL SCREENED"
+        ],
+        "source": "SOURCE: TSA",
+        "sticker": "TRAINED HELP"
+      }
+    },
+    {
+      "id": 5,
+      "narration": "Call ahead, fly easier. Save this or share it with someone who needs it!",
+      "on_screen": "Fly easier",
+      "fallback_color": "#142D3B",
+      "graphic": {
+        "type": "obj_cta",
+        "cast": [
+          "ticket",
+          "rulebook",
+          "suitcase"
+        ],
+        "sticker": "CALL 72H AHEAD",
+        "note": "TSA CARES",
+        "save": "SAVE AND SHARE"
+      }
+    }
+  ]
+}
