@@ -1,0 +1,32 @@
+[
+  {
+    "asset_id": "pixabay-209456",
+    "source": "Pixabay",
+    "source_url": "https://pixabay.com/videos/id-209456/",
+    "creator": "adria_moreno",
+    "license": "Pixabay Content License",
+    "license_url": "https://pixabay.com/service/license-summary/",
+    "commercial_ok": true,
+    "attribution_required": false,
+    "downloaded_on": "2026-12-11",
+    "tags": "flower market, florist, bouquet, rose, red rose, flower, payment terminal, card payment, contactless payment, cashless payment, customer, vendor, hand, purchase, retail, shopping, flower shop, floral arrangement, pink, red",
+    "query": "card payment terminal",
+    "resolution": "1920x1080",
+    "restrictions": "No standalone redistribution; no commercial use of recognisable trademarks; check recognisable people"
+  },
+  {
+    "asset_id": "pixabay-99429",
+    "source": "Pixabay",
+    "source_url": "https://pixabay.com/videos/id-99429/",
+    "creator": "Engin_Akyurt",
+    "license": "Pixabay Content License",
+    "license_url": "https://pixabay.com/service/license-summary/",
+    "commercial_ok": true,
+    "attribution_required": false,
+    "downloaded_on": "2026-12-11",
+    "tags": "Antalya, Turkey, mosque, minaret, square, city, architecture, historic, Islamic, urban, palm tree, tree, autumn, person, walking, tourist, tourism, travel, public space, park, urban greenery, overcast sky, landmark, old town",
+    "query": "tourist city walking",
+    "resolution": "3840x2160",
+    "restrictions": "No standalone redistribution; no commercial use of recognisable trademarks; check recognisable people"
+  }
+]
