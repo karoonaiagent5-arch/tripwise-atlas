@@ -34,6 +34,31 @@
     "TWA-20270102-1 v1: CTA sticker 'CARRY REAL ID' could be confused with US REAL ID; changed before review, v2"
   ],
   "reminder_sent": false,
-  "closed": false,
-  "outcome": "PENDING"
+  "closed": true,
+  "outcome": "APPROVED_ALL_SCHEDULED",
+  "approval_message_id": "1a2d44a5f0685968",
+  "approved_at": "2027-01-02T09:46:01+07:00",
+  "scheduled": [
+    {
+      "video_id": "TWA-20270102-1",
+      "version": 2,
+      "slot_time": "2027-01-02T18:00:00+07:00",
+      "youtube_id": "UbIMV8FjGJ8",
+      "facebook_reel_id": "4662583070735922"
+    },
+    {
+      "video_id": "TWA-20270102-2",
+      "version": 1,
+      "slot_time": "2027-01-02T18:40:00+07:00",
+      "youtube_id": "aa1u_QYSw_k",
+      "facebook_reel_id": "1745407797120439"
+    },
+    {
+      "video_id": "TWA-20270102-3",
+      "version": 1,
+      "slot_time": "2027-01-02T19:00:00+07:00",
+      "youtube_id": "ysslN26iWQk",
+      "facebook_reel_id": "1845732483363638"
+    }
+  ]
 }
