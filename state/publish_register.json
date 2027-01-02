@@ -1335,6 +1335,26 @@
       "state": "SCHEDULED",
       "found_existing": false,
       "publish_at": "2027-01-02T18:40:00+07:00"
+    },
+    "P-TWA-20270102-3-YT-v1": {
+      "status": "done",
+      "at": "2027-01-02T04:13:16+00:00",
+      "mode": "live",
+      "approval_message_id": "1a2d44a5f0685968",
+      "platform_id": "ysslN26iWQk",
+      "privacy": "private",
+      "publish_at": "2027-01-02T12:00:00Z",
+      "found_existing": false
+    },
+    "P-TWA-20270102-3-FB-v1": {
+      "status": "done",
+      "at": "2027-01-02T04:13:46+00:00",
+      "mode": "live",
+      "approval_message_id": "1a2d44a5f0685968",
+      "platform_id": "1845732483363638",
+      "state": "SCHEDULED",
+      "found_existing": false,
+      "publish_at": "2027-01-02T19:00:00+07:00"
     }
   }
 }
